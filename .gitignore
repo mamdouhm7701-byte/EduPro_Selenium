@@ -1,0 +1,8 @@
+/target/
+/allure-results/
+/allure-report/
+/config/application.local.properties
+/.idea/
+/.superpowers/
+*.log
+*.iml
