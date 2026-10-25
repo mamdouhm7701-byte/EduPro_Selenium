@@ -22,14 +22,19 @@ public abstract class MasterPage {
     }
     @Step("فتح شاشة البيانات") public void open() {
         String url=settings.baseUrl()+"/#/"+route;
-        if(driver.getCurrentUrl().equals(url)) driver.navigate().refresh(); else driver.get(url);
-        actions.waits.visibleElement(By.cssSelector("button[data-action-type='new']"));
+        if(!driver.getCurrentUrl().equals(url)) driver.get(url);
+        driver.navigate().refresh();
+        actions.waits.visibleElement(By.xpath("//button[@data-action-type='new'][normalize-space()='إضافة']"));
+        actions.waits.visibleElement(By.cssSelector("table tbody"));
         actions.waits.settled();
     }
     @Step("فتح نموذج الإضافة") public void beginAdd() {
-        actions.click(By.cssSelector("button[data-action-type='new']"));
-        actions.waits.visibleElement(By.cssSelector("#sidebar-edit input#arabicName, #sidebar-edit input[name='arabicName']"));
-        actions.waits.until.until(d -> (Boolean)((JavascriptExecutor)d).executeScript("return !document.querySelector('#sidebar-edit').getAnimations({subtree:true}).some(a=>a.playState==='running')"));
+        actions.click(By.xpath("//button[@data-action-type='new'][normalize-space()='إضافة']"));
+        awaitForm();
+    }
+    protected void awaitForm() {
+        actions.waits.visibleElement(By.cssSelector("[role='dialog'] input#arabicName,[role='dialog'] input[name='arabicName']"));
+        actions.waits.until.until(d -> (Boolean)((JavascriptExecutor)d).executeScript("return !Array.from(document.querySelectorAll('[role=dialog]')).some(e=>e.getAnimations({subtree:true}).some(a=>a.playState==='running'))"));
     }
     @Step("إدخال بيانات النموذج") public void fill(MasterData data) {
         data.fields().forEach(fields::type);
@@ -39,8 +44,13 @@ public abstract class MasterPage {
         actions.click(By.cssSelector("button[data-action-type='save']")); feedback.awaitSuccess();
     }
     @Step("إضافة سجل من الواجهة") public void add(MasterData data) { beginAdd(); fill(data); save(); }
-    @Step("تعديل السجل المحدد من الواجهة") public void editExact(String name, MasterData data) {records.editExact(name);fill(data);save();}
+    @Step("تعديل السجل المحدد من الواجهة") public void editExact(String name, MasterData data) {
+        records.editExact(name);awaitForm();
+        actions.waits.until.until(d -> fields.read("arabicName").equals(name));
+        fill(data);save();
+    }
     @Step("حذف السجل المحدد من الواجهة") public void deleteExact(String name) {records.deleteExact(name);feedback.confirmDelete();}
     public boolean containsExact(String name) {return records.containsExact(name);}
+    public boolean waitForExact(String name) {return records.waitForExact(name);}
     public void closeWithoutSaving() { actions.click(By.xpath("//button[normalize-space()='إغلاق']")); }
 }

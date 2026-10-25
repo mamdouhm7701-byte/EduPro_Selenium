@@ -4,5 +4,6 @@
 /config/application.local.properties
 /.idea/
 /.superpowers/
+/.allure/
 *.log
 *.iml

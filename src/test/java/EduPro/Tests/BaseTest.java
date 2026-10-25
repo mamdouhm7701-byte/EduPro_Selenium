@@ -26,12 +26,25 @@ public abstract class BaseTest {
             context=new SessionContextPage(driver,settings).prepare(settings.branch());
             Allure.addAttachment("سياق العمل",context.toString());
         } catch(RuntimeException | AssertionError e) {
-            captureFailure(); driver.quit(); driver=null; throw e;
+            try {captureFailure();}catch(RuntimeException diagnostic) {e.addSuppressed(diagnostic);}
+            finally {try {driver.quit();}catch(RuntimeException closing) {e.addSuppressed(closing);}finally {driver=null;}}
+            throw e;
         }
     }
     @AfterMethod(alwaysRun=true)
-    public void recordFailure(ITestResult result) { if(!result.isSuccess()) captureFailure(); }
+    public void recordFailure(ITestResult result) {
+        if(!result.isSuccess()) {
+            try {captureFailure();}
+            catch(RuntimeException diagnostic) {if(result.getThrowable()!=null)result.getThrowable().addSuppressed(diagnostic);}
+        }
+    }
     private void captureFailure() {
+        if(driver instanceof JavascriptExecutor script) {
+            Object fields=script.executeScript("return JSON.stringify(Array.from(document.querySelectorAll('.content-body input,.content-body textarea')).map(e=>({tag:e.tagName,id:e.id,name:e.name,placeholder:e.placeholder,readonly:e.readOnly,disabled:e.disabled,shown:!!e.getClientRects().length})))");
+            Allure.addAttachment("بيانات محددات الحقول",String.valueOf(fields));
+            Object buttons=script.executeScript("return JSON.stringify(Array.from(document.querySelectorAll('.content-body tbody tr')).filter(r=>r.textContent.includes('EDUPRO_AUTO_')).map(r=>({actions:Array.from(r.querySelectorAll('button,svg')).map(e=>({tag:e.tagName,id:e.id,action:e.getAttribute('data-action-type'),classes:e.getAttribute('class'),shown:!!e.getClientRects().length,rect:JSON.stringify(e.getBoundingClientRect().toJSON())}))})))");
+            Allure.addAttachment("محددات إجراءات السجلات المملوكة",String.valueOf(buttons));
+        }
         if(driver instanceof TakesScreenshot shot)
             Allure.addAttachment("صورة الفشل","image/png",new ByteArrayInputStream(shot.getScreenshotAs(OutputType.BYTES)),"png");
     }

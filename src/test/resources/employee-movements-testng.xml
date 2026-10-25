@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro EmployeeMovements" parallel="classes" thread-count="2" configfailurepolicy="continue">
+  <test name="EmployeeMovements"><groups><run><include name="ui"/></run></groups><classes>
+    <class name="EduPro.Tests.EmployeeMovements.VacationRequestTest"/>
+    <class name="EduPro.Tests.EmployeeMovements.BenefitDeductionTest"/>
+    <class name="EduPro.Tests.EmployeeMovements.AdvancePaymentTest"/>
+    <class name="EduPro.Tests.EmployeeMovements.PayrollOverviewTest"/>
+  </classes></test>
+</suite>

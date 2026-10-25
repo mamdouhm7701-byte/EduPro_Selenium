@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro Purchases" parallel="classes" thread-count="2" configfailurepolicy="continue">
+  <test name="Purchases"><groups><run><include name="ui"/></run></groups><classes>
+    <class name="EduPro.Tests.Purchases.WarehouseTest"/>
+    <class name="EduPro.Tests.Purchases.PurchaseInvoiceTest"/>
+  </classes></test>
+</suite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro GeneralCodes" parallel="classes" thread-count="2" configfailurepolicy="continue">
+  <test name="GeneralCodes"><groups><run><include name="ui"/></run></groups><classes>
+    <class name="EduPro.Tests.GeneralCodes.IncomeTest"/>
+    <class name="EduPro.Tests.GeneralCodes.ExpenseTest"/>
+    <class name="EduPro.Tests.GeneralCodes.DiscountTest"/>
+    <class name="EduPro.Tests.GeneralCodes.BankTest"/>
+    <class name="EduPro.Tests.GeneralCodes.PaymentMethodTest"/>
+    <class name="EduPro.Tests.GeneralCodes.SafeTest"/>
+    <class name="EduPro.Tests.GeneralCodes.SupplierTest"/>
+    <class name="EduPro.Tests.GeneralCodes.AreaTest"/>
+    <class name="EduPro.Tests.GeneralCodes.DriverTest"/>
+    <class name="EduPro.Tests.GeneralCodes.BusTest"/>
+  </classes></test>
+</suite>

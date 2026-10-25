@@ -14,24 +14,31 @@ public abstract class MasterScenarioTest extends BaseTest {
     @AfterMethod(alwaysRun=true) public void cleanupScenario() {if(fixtures!=null) {fixtures.close();fixtures=null;}}
     protected void addAndVerify(MasterPage page,String kind,String endpoint) {
         var record=fixtures.reserve(endpoint,kind+"-add");
-        var data=new MasterFixtures(fixtures).prepare(kind,record.name());
-        page.open();page.add(data.ui());
+        var data=new MasterFixtures(fixtures,context).prepare(kind,record.name());
+        page.open();page.beginAdd();
+        var observer=new SaveObserver(driver);observer.watch(fixtures.saveIdentity(record));
+        page.fill(data.ui());fixtures.retainUncertainSave(record);
+        try {page.save();}
+        catch(RuntimeException failure) {
+            if(observer.definitelyUnwritten())fixtures.releaseUnwritten(record);
+            throw failure;
+        }
         var saved=fixtures.awaitRecord(record);
         Assert.assertEquals(saved.path("arabicName").asText(),record.name());
         Assert.assertEquals(saved.path("englishName").asText(),record.name());
-        page.open();Assert.assertTrue(page.containsExact(record.name()),"Saved record must appear after refresh");
+        page.open();Assert.assertTrue(page.waitForExact(record.name()),"Saved record must appear after refresh");
     }
     protected void editAndVerify(MasterPage page,String kind,String endpoint) {
-        var data=new MasterFixtures(fixtures).prepare(kind,"fixture");
+        var data=new MasterFixtures(fixtures,context).prepare(kind,"fixture");
         var record=fixtures.createMaster(endpoint,kind+"-edit",data.extras());
         String changed=record.name()+"_EDIT";
         page.open();page.editExact(record.name(),MasterData.named(changed));
         Assert.assertEquals(fixtures.read(record).path("arabicName").asText(),changed);
         Assert.assertEquals(fixtures.read(record).path("englishName").asText(),changed);
-        page.open();Assert.assertTrue(page.containsExact(changed),"Updated record must survive refresh");
+        page.open();Assert.assertTrue(page.waitForExact(changed),"Updated record must survive refresh");
     }
     protected void deleteAndVerify(MasterPage page,String kind,String endpoint) {
-        var data=new MasterFixtures(fixtures).prepare(kind,"fixture");
+        var data=new MasterFixtures(fixtures,context).prepare(kind,"fixture");
         var record=fixtures.createMaster(endpoint,kind+"-delete",data.extras());
         page.open();page.deleteExact(record.name());fixtures.awaitDeleted(record);
         page.open();Assert.assertFalse(page.containsExact(record.name()),"Deleted record must stay absent after refresh");

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro Inventory" parallel="classes" thread-count="2" configfailurepolicy="continue">
+  <test name="Inventory"><groups><run><include name="ui"/></run></groups><classes>
+    <class name="EduPro.Tests.Inventory.StocktakingTest"/>
+    <class name="EduPro.Tests.Inventory.ShortageAdjustmentTest"/>
+    <class name="EduPro.Tests.Inventory.OverflowAdjustmentTest"/>
+  </classes></test>
+</suite>

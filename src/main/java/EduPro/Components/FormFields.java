@@ -10,18 +10,21 @@ public class FormFields {
     public FormFields(WebDriver driver, Settings settings) { this.driver=driver; actions=new ElementActions(driver,settings); }
     private By input(String name) {
         String literal=ElementActions.xpathLiteral(name);
-        return By.xpath("//*[self::input or self::textarea][@name="+literal+" or @id="+literal+"]");
+        return By.xpath("//*[self::input or self::textarea][@name="+literal+" or @id="+literal+"] | //fieldset[@name="+literal+" or @label-text="+literal+"]//input[not(@type='hidden')]");
     }
     public void type(String name,String value) { actions.type(input(name),value); }
     public String read(String name) { return actions.value(input(name)); }
     public void select(String name,String exactText) {
+        exactText=exactText.replace('\u00a0',' ').strip().replaceAll("\\s+"," ");
         String literal=ElementActions.xpathLiteral(name);
-        By control=By.xpath("//div[contains(concat(' ',@class,' '),' v-select ')][@name="+literal+" or @label-text="+literal+"]//input[@role='combobox'] | //div[contains(concat(' ',@class,' '),' v-select ')][@name="+literal+" or @label-text="+literal+"]//input[contains(@class,'vs__search')]");
+        By control=By.xpath("//div[contains(concat(' ',@class,' '),' v-select ')][@name="+literal+" or @label-text="+literal+"]//input[contains(@class,'vs__search')] | //fieldset[@name="+literal+"]//div[contains(@class,'v-select')]//input[contains(@class,'vs__search')] | //label[@for="+literal+"]/following-sibling::fieldset//div[contains(@class,'v-select')]//input[contains(@class,'vs__search')]");
         actions.click(control);
-        WebElement input=actions.waits.visibleElement(control);
-        input.sendKeys(exactText);
-        By option=By.xpath("//li[@role='option'][normalize-space(.)="+ElementActions.xpathLiteral(exactText)+"]");
+        actions.type(control,exactText);
+        By option=By.xpath("//li[@role='option'][normalize-space(.)="+ElementActions.xpathLiteral(exactText)+" or contains(normalize-space(.),"+ElementActions.xpathLiteral(exactText)+")]");
         actions.click(option);
-        input.sendKeys(Keys.TAB);
+    }
+    public void date(String name,java.time.LocalDate date) {
+        type(name,date.format(java.time.format.DateTimeFormatter.ofPattern("yyyy/MM/dd")));
+        actions.waits.visibleElement(input(name)).sendKeys(Keys.TAB,Keys.ESCAPE);
     }
 }

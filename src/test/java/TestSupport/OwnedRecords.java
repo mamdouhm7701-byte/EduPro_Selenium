@@ -9,36 +9,169 @@ import org.openqa.selenium.support.ui.FluentWait;
 public class OwnedRecords implements AutoCloseable {
     private final ApiSession api;
     private final List<OwnedRecord> owned=new ArrayList<>();
-    private final Path journal=Path.of("target","fixture-journals",UUID.randomUUID()+".json");
-    public OwnedRecords(ApiSession api) {this.api=api;}
+    private final Set<OwnedRecord> confirmed=new HashSet<>();
+    private final Set<OwnedRecord> uncertain=new HashSet<>();
+    private final Map<OwnedRecord,Integer> ids=new HashMap<>();
+    private record OwnerReference(String field,int id,OwnedRecord owner) {}
+    private final Map<OwnedRecord,OwnerReference> references=new HashMap<>();
+    private final Path journal;
+    public OwnedRecords(ApiSession api) {this(api,Path.of("target","fixture-journals",UUID.randomUUID()+".json"));}
+    private OwnedRecords(ApiSession api,Path journal) {this.api=api;this.journal=journal;}
+    public static OwnedRecords loadForRecovery(ApiSession api,Path requested) {
+        try {
+            Path base=Path.of("target","fixture-journals").toRealPath();
+            Path journal=(requested.isAbsolute()?requested:base.resolve(requested)).toRealPath();
+            if(!journal.startsWith(base) || !journal.getFileName().toString().matches("[0-9a-f-]{36}\\.json"))
+                throw new IllegalArgumentException("Recovery requires this project's fixture journal");
+            JsonNode root=ApiSession.JSON.readTree(journal.toFile());
+            if(root.isArray()) {
+                String declared=System.getProperty("edupro.recovery.legacyContext","");
+                var current=api.journalContext();
+                if(!declared.equals(current.get("branchId")+":"+current.get("fiscalYear")))
+                    throw new IllegalArgumentException("Legacy recovery requires an explicit matching branch:period declaration");
+            } else if(!root.path("context").equals(ApiSession.JSON.valueToTree(api.journalContext())))
+                throw new IllegalArgumentException("Journal belongs to a different API, branch or fiscal period");
+            var result=new OwnedRecords(api,journal);
+            JsonNode entries=root.isArray()?root:root.path("records");
+            if(!entries.isArray())throw new IllegalArgumentException("Invalid journal records");
+            for(JsonNode entry:entries) {
+                String endpoint=entry.path("endpoint").asText(),marker=entry.path("marker").asText(),name=entry.path("name").asText(),field=entry.path("identityField").asText("arabicName");
+                if(!RecoveryScopes.allowed(endpoint) || !marker.matches("EDUPRO_AUTO_[0-9a-f]{12}") || !name.startsWith(marker+"_") || !Set.of("notes","arabicName").contains(field))
+                    throw new IllegalArgumentException("Journal identity or endpoint is outside the owned test scope");
+                var record=new OwnedRecord(endpoint,name,marker,field);result.owned.add(record);
+                if(entry.path("uncertain").asBoolean())result.uncertain.add(record);
+                int id=entry.path("id").asInt();if(id>0)result.ids.put(record,id);
+                if(entry.path("verified").asBoolean())result.confirmed.add(record);
+                if(entry.has("ownerField")) {
+                    String ownerField=entry.path("ownerField").asText(),ownerEndpoint=entry.path("ownerEndpoint").asText(),ownerMarker=entry.path("ownerMarker").asText();
+                    var expected=Map.of("employeeId","Employees","studentId","Students","/lines/0/itemId","Items");
+                    int ownerId=entry.path("ownerId").asInt();
+                    if(!ownerEndpoint.equals(expected.get(ownerField)) || ownerId<=0 || !ownerMarker.matches("EDUPRO_AUTO_[0-9a-f]{12}"))throw new IllegalArgumentException("Invalid ownership reference");
+                    var owner=new OwnedRecord(ownerEndpoint,ownerMarker+"_recovery",ownerMarker);result.ids.put(owner,ownerId);
+                    result.references.put(record,new OwnerReference(ownerField,ownerId,owner));
+                }
+            }
+            return result;
+        } catch(java.io.IOException error) {throw new IllegalStateException("Cannot read recovery journal",error);}
+    }
+    public int remainingCount() {return owned.size();}
+    public int ownedId(String endpoint,String name) {
+        var record=owned.stream().filter(r -> r.endpoint().equals(endpoint) && r.name().equals(name)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Expected dependency is not owned by this scenario"));
+        JsonNode saved=read(record);
+        if(!owns(record,saved))throw new IllegalStateException("Dependency ownership verification failed");
+        return saved.path("id").asInt();
+    }
+    public void retainUncertainSave(OwnedRecord record) {
+        uncertain.add(record);owned.remove(record);owned.add(record);persist();
+    }
     public OwnedRecord reserve(String endpoint,String purpose) {
+        return reserve(endpoint,purpose,"arabicName");
+    }
+    public OwnedRecord reserve(String endpoint,String purpose,String identityField) {
         String marker="EDUPRO_AUTO_"+UUID.randomUUID().toString().replace("-","").substring(0,12);
-        OwnedRecord record=new OwnedRecord(endpoint,marker+"_"+purpose,marker);
+        OwnedRecord record=new OwnedRecord(endpoint,marker+"_"+purpose,marker,identityField);
         owned.add(record);persist();return record;
     }
     public OwnedRecord createMaster(String endpoint,String purpose) {
         return createMaster(endpoint,purpose,Map.of());
     }
+    public void bindOwner(OwnedRecord document,OwnedRecord owner,String foreignKey) {
+        JsonNode value=read(owner);
+        if(value.isNull() || !owns(owner,value))throw new IllegalArgumentException("A verified owned dependency is required");
+        references.put(document,new OwnerReference(foreignKey,value.path("id").asInt(),owner));persist();
+    }
+    public Map<String,Object> saveIdentity(OwnedRecord record) {
+        var reference=references.get(record);
+        return reference==null?Map.of("field",record.identityField(),"prefix",record.marker()+"_"):
+                Map.of("field",reference.field(),"exact",Integer.toString(reference.id()));
+    }
+    private boolean owns(OwnedRecord record,JsonNode value) {
+        var reference=references.get(record);
+        if(reference==null)return value.path(record.identityField()).asText().startsWith(record.marker()+"_");
+        JsonNode foreign=reference.field().startsWith("/")?value.at(reference.field()):value.path(reference.field());
+        return foreign.asInt()==reference.id() && owns(reference.owner(),read(reference.owner()));
+    }
     public OwnedRecord createMaster(String endpoint,String purpose,Map<String,Object> extras) {
         OwnedRecord record=reserve(endpoint,purpose);
         Map<String,Object> data=new LinkedHashMap<>(extras);
         data.put("arabicName",record.name());data.put("englishName",record.name());data.put("notes",record.marker());
-        api.create(endpoint,data);awaitRecord(record);return record;
+        retainUncertainSave(record);
+        JsonNode created;
+        try {created=api.create(endpoint,data);}
+        catch(ApiFailure rejected) {
+            if(rejected.status()>=400 && rejected.status()<500) {uncertain.remove(record);releaseUnwritten(record);}
+            throw rejected;
+        }
+        if(Set.of("students","employees","items").contains(endpoint.toLowerCase())) {
+            int id=created.isNumber()?created.asInt():created.path("id").asInt();
+            if(id>0) {ids.put(record,id);persist();}
+        }
+        awaitRecord(record);return record;
+    }
+    public OwnedRecord createDocument(String readEndpoint,String writeEndpoint,String purpose,Map<String,Object> extras) {
+        OwnedRecord record=reserve(readEndpoint,purpose,"notes");
+        var payload=new LinkedHashMap<String,Object>(extras);payload.put("notes",record.name());
+        retainUncertainSave(record);
+        JsonNode response;
+        try {response=api.create(writeEndpoint,payload);}
+        catch(ApiFailure rejected) {
+            if(rejected.status()>=400 && rejected.status()<500) {uncertain.remove(record);releaseUnwritten(record);}
+            throw rejected;
+        }
+        int id=response.isNumber()||response.isTextual()?response.asInt():response.path("id").asInt();
+        captured(record,id);return record;
     }
     public JsonNode read(OwnedRecord record) {
-        return api.list(record.endpoint()).stream()
-                .filter(r -> r.path("arabicName").asText().startsWith(record.marker()+"_"))
-                .findFirst().orElse(ApiSession.JSON.nullNode());
+        if(ids.containsKey(record)) {
+            int id=ids.get(record);
+            try {return api.get(record.endpoint()+"/"+id);}
+            catch(ApiFailure failure) {
+                if(failure.status()==500 && Set.of("Invoices","DeservedFees").contains(record.endpoint()) && api.absentFromCompleteList(record.endpoint(),id))return ApiSession.JSON.nullNode();
+                throw failure;
+            }
+        }
+        return api.findOwnedRecord(record.endpoint(),r -> owns(record,r));
+    }
+    public void captured(OwnedRecord record,int id) {
+        if(id<=0) throw new IllegalArgumentException("A positive saved record id is required");
+        ids.put(record,id);
+        persist();
+        JsonNode value=api.get(record.endpoint()+"/"+id);
+        if(!owns(record,value))
+            throw new IllegalStateException("Captured id does not belong to this test record");
+        uncertain.remove(record);
+        if(confirmed.add(record)) {owned.remove(record);owned.add(record);}persist();
+    }
+    public void releaseUnwritten(OwnedRecord record) {
+        if(confirmed.contains(record) || ids.containsKey(record))throw new IllegalStateException("Cannot abandon a saved record");
+        uncertain.remove(record);owned.remove(record);persist();
     }
     public JsonNode awaitRecord(OwnedRecord record) {
-        return new FluentWait<>(record).withTimeout(Duration.ofSeconds(20)).pollingEvery(Duration.ofMillis(350))
-                .until(r -> {JsonNode value=read(r);return value.isNull()?null:value;});
+        JsonNode value = new FluentWait<>(record).withTimeout(Duration.ofSeconds(20)).pollingEvery(Duration.ofMillis(350))
+                .until(r -> {JsonNode found=read(r);return found.isNull()?null:found;});
+        uncertain.remove(record);
+        if(confirmed.add(record)) { owned.remove(record);owned.add(record); }persist();
+        return value;
     }
     public void awaitDeleted(OwnedRecord record) {
         new FluentWait<>(record).withTimeout(Duration.ofSeconds(20)).pollingEvery(Duration.ofMillis(350)).until(r -> read(r).isNull());
     }
     private void persist() {
-        try {Files.createDirectories(journal.getParent());ApiSession.JSON.writerWithDefaultPrettyPrinter().writeValue(journal.toFile(),owned);}
+        try {
+            Files.createDirectories(journal.getParent());
+            var entries=owned.stream().map(r -> {
+                var entry=new LinkedHashMap<String,Object>();
+                entry.put("endpoint",r.endpoint());entry.put("name",r.name());entry.put("marker",r.marker());entry.put("identityField",r.identityField());entry.put("id",ids.getOrDefault(r,0));entry.put("verified",confirmed.contains(r));
+                entry.put("uncertain",uncertain.contains(r));
+                var reference=references.get(r);
+                if(reference!=null) {entry.put("ownerField",reference.field());entry.put("ownerId",reference.id());entry.put("ownerEndpoint",reference.owner().endpoint());entry.put("ownerMarker",reference.owner().marker());}
+                return entry;
+            }).toList();
+            Path temporary=journal.resolveSibling(journal.getFileName()+".tmp");
+            ApiSession.JSON.writerWithDefaultPrettyPrinter().writeValue(temporary.toFile(),Map.of("schemaVersion",2,"context",api.journalContext(),"records",entries));
+            Files.move(temporary,journal,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);
+        }
         catch(java.io.IOException e) {throw new IllegalStateException("Cannot journal owned test records",e);}
     }
     @Override public void close() {
@@ -47,13 +180,23 @@ public class OwnedRecords implements AutoCloseable {
         for(var record:reverse) {
             try {
                 JsonNode value=read(record);
+                if(value.isNull() && uncertain.contains(record))
+                    throw new IllegalStateException("Save outcome is uncertain; retain this record and its dependencies for recovery");
+                if(value.isNull() && ids.containsKey(record) && !confirmed.contains(record))
+                    throw new IllegalStateException("Saved id was never verified; recovery evidence must be retained");
                 if(!value.isNull()) {
-                    if(!value.path("arabicName").asText().startsWith(record.marker()+"_") || value.path("id").asInt()<=0)
+                    if(!owns(record,value) || value.path("id").asInt()<=0)
                         throw new IllegalStateException("Ownership verification failed; cleanup refused");
-                    api.delete(record.endpoint()+"/"+value.path("id").asInt());awaitDeleted(record);
+                    String deletePath=record.endpoint()+"/"+value.path("id").asInt();
+                    if(record.endpoint().equals("EmployeeBenefitsDeductions")) {
+                        int employeeId=value.path("employeeId").asInt();
+                        if(employeeId<=0)throw new IllegalStateException("Employee movement cleanup requires its verified employee id");
+                        deletePath=record.endpoint()+"/"+employeeId+"/"+value.path("id").asInt();
+                    }
+                    api.delete(deletePath);awaitDeleted(record);
                 }
                 owned.remove(record);persist();
-            } catch(RuntimeException e) {errors.add(e);}
+            } catch(RuntimeException e) {errors.add(e);break;}
         }
         if(!errors.isEmpty()) {var error=new AssertionError("Fixture cleanup failed; journal retained: "+journal);errors.forEach(error::addSuppressed);throw error;}
     }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro verified session">
+  <test name="Branch and latest available fiscal period">
+    <groups><run><include name="ui"/></run></groups>
+    <classes><class name="EduPro.Tests.SessionContextTest"/></classes>
+  </test>
+</suite>

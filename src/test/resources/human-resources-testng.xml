@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro HumanResources" parallel="classes" thread-count="2" configfailurepolicy="continue">
+  <test name="HumanResources"><groups><run><include name="ui"/></run></groups><classes>
+    <class name="EduPro.Tests.HumanResources.MaritalStatusTest"/>
+    <class name="EduPro.Tests.HumanResources.SalaryItemTest"/>
+    <class name="EduPro.Tests.HumanResources.QualificationTest"/>
+    <class name="EduPro.Tests.HumanResources.SectionTest"/>
+    <class name="EduPro.Tests.HumanResources.JobTest"/>
+    <class name="EduPro.Tests.HumanResources.DepartmentTest"/>
+    <class name="EduPro.Tests.HumanResources.ReligionTest"/>
+    <class name="EduPro.Tests.HumanResources.VacationTypeTest"/>
+    <class name="EduPro.Tests.HumanResources.EmployeeTest"/>
+  </classes></test>
+</suite>

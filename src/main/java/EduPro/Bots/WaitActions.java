@@ -22,6 +22,6 @@ public class WaitActions {
         return until.until(d -> d.findElements(by).stream().filter(WebElement::isDisplayed).findFirst().orElse(null));
     }
     public void settled() {
-        until.until(d -> !visible(By.cssSelector(".loading-bg, .b-overlay, .spinner-border, .b-overlay-wrap > .position-absolute")));
+        until.until(d -> !visible(By.cssSelector(".loading-bg, .b-overlay, .spinner-border, .b-table-busy-slot,table[aria-busy='true'], .b-overlay-wrap > .position-absolute")));
     }
 }

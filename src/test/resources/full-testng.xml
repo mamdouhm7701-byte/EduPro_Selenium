@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro full authorized scope" configfailurepolicy="continue">
+<suite-files>
+<suite-file path="context-testng.xml"/>
+<suite-file path="general-codes-testng.xml"/>
+<suite-file path="school-data-testng.xml"/>
+<suite-file path="items-testng.xml"/>
+<suite-file path="human-resources-testng.xml"/>
+<suite-file path="employee-movements-testng.xml"/>
+<suite-file path="invoices-testng.xml"/>
+<suite-file path="purchases-testng.xml"/>
+<suite-file path="stores-testng.xml"/>
+<suite-file path="inventory-testng.xml"/>
+<suite-file path="financial-movements-testng.xml"/>
+</suite-files></suite>

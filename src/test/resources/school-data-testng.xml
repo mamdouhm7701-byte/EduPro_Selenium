@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro SchoolData" parallel="classes" thread-count="2" configfailurepolicy="continue">
+  <test name="SchoolData"><groups><run><include name="ui"/></run></groups><classes>
+    <class name="EduPro.Tests.SchoolData.NationalityTest"/>
+    <class name="EduPro.Tests.SchoolData.StudentStatusTest"/>
+    <class name="EduPro.Tests.SchoolData.ServiceCategoryTest"/>
+    <class name="EduPro.Tests.SchoolData.ServiceTest"/>
+    <class name="EduPro.Tests.SchoolData.StageTest"/>
+    <class name="EduPro.Tests.SchoolData.RowTest"/>
+    <class name="EduPro.Tests.SchoolData.ClassroomTest"/>
+    <class name="EduPro.Tests.SchoolData.GuardianTest"/>
+    <class name="EduPro.Tests.SchoolData.StudentTest"/>
+  </classes></test>
+</suite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EduPro FinancialMovements" parallel="classes" thread-count="2" configfailurepolicy="continue">
+  <test name="FinancialMovements"><groups><run><include name="ui"/></run></groups><classes>
+    <class name="EduPro.Tests.FinancialMovements.CollectionVoucherTest"/>
+    <class name="EduPro.Tests.FinancialMovements.PaymentVoucherTest"/>
+    <class name="EduPro.Tests.FinancialMovements.IncomeTransactionTest"/>
+    <class name="EduPro.Tests.FinancialMovements.ExpenseTransactionTest"/>
+    <class name="EduPro.Tests.FinancialMovements.StudentDiscountTest"/>
+    <class name="EduPro.Tests.FinancialMovements.TemporaryVoucherTest"/>
+  </classes></test>
+</suite>

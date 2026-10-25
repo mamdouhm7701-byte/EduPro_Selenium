@@ -31,16 +31,23 @@ public class SessionContextPage {
     }
     private void choose(boolean years,String value) {
         actions.waits.until.until(d -> !actions.waits.visible(By.cssSelector(".Vue-Toastification__toast")));
+        WebElement oldRoot=driver.findElement(By.tagName("html"));
         WebElement menu=dropdown(years);
         menu.findElement(By.cssSelector("a.dropdown-toggle")).click();
         actions.waits.until.until(d -> menu.findElements(By.cssSelector(".dropdown-item")).stream()
                 .filter(WebElement::isDisplayed).filter(e -> e.getText().trim().equals(value)).findFirst().map(e -> {e.click();return true;}).orElse(false));
+        if(!years) actions.waits.until.until(org.openqa.selenium.support.ui.ExpectedConditions.stalenessOf(oldRoot));
+        if(years) actions.waits.until.until(d -> {
+            Object selected=((JavascriptExecutor)d).executeScript("return JSON.parse(localStorage.getItem('@CURRENT_YEAR')||'{}').year?.toString()");
+            return value.equals(selected) && dropdown(true).findElement(By.cssSelector("a.dropdown-toggle")).getText().trim().equals(value);
+        });
         actions.waits.settled();
     }
     @Step("اختيار الفرع وأحدث سنة مالية متاحة")
     public WorkContext prepare(String branch) {
-        choose(false,branch);
-        choose(true,FiscalPeriods.latest(periodLabels()));
+        if(!dropdown(false).findElement(By.cssSelector("a.dropdown-toggle")).getText().trim().equals(branch)) choose(false,branch);
+        String latest=FiscalPeriods.latest(periodLabels());
+        if(!dropdown(true).findElement(By.cssSelector("a.dropdown-toggle")).getText().trim().equals(latest)) choose(true,latest);
         return readAndVerifyLatest(branch);
     }
     @Step("التحقق من استمرار الفرع وأحدث سنة بعد تحديث الصفحة")

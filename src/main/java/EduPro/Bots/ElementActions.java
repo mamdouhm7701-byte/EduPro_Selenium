@@ -13,15 +13,32 @@ public class ElementActions {
     public void click(By by) {
         waits.settled();
         waits.until.until(d -> {
-            WebElement element=waits.visibleElement(by);
-            if (!element.isEnabled()) return false;
-            try { element.click(); return true; }
+            try {
+                WebElement element=d.findElements(by).stream().filter(WebElement::isEnabled)
+                        .sorted(java.util.Comparator.comparing(WebElement::isDisplayed).reversed()).findFirst().orElse(null);
+                if(element==null)return false;
+                ((JavascriptExecutor)driver).executeScript("const e=arguments[0],r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-65||r.left<0||r.right>innerWidth)e.scrollIntoView({block:'center',inline:'center'});",element);
+                if(!element.isDisplayed())return false;
+                element.click(); return true;
+            }
             catch (ElementClickInterceptedException | StaleElementReferenceException e) { return false; }
         });
     }
     public void type(By by, String value) {
-        WebElement element=waits.visibleElement(by);
-        element.sendKeys(Keys.chord(Keys.CONTROL,"a"), value == null ? "" : value, Keys.TAB);
+        waits.until.until(d -> {
+            try {
+                WebElement element=d.findElements(by).stream().filter(WebElement::isDisplayed).filter(WebElement::isEnabled)
+                        .findFirst().orElse(null);
+                if(element==null)return false;
+                ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView({block:'center',inline:'nearest'});",element);
+                if(element.getDomAttribute("readonly")!=null) {
+                    element.click(); // Some search controls release their anti-autofill readonly flag on focus.
+                    if(element.getDomAttribute("readonly")!=null)return false;
+                }
+                element.sendKeys(Keys.chord(Keys.CONTROL,"a"), value == null ? "" : value);
+                return true;
+            } catch(StaleElementReferenceException | ElementClickInterceptedException e) {return false;}
+        });
     }
     public String value(By by) { return waits.visibleElement(by).getDomProperty("value"); }
     public static String xpathLiteral(String text) {

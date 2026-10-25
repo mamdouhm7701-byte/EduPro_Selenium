@@ -18,7 +18,13 @@ public class Feedback {
     }
     public void confirmDelete() { actions.click(By.cssSelector(".swal2-confirm")); awaitSuccess(); }
     public void dismiss() {
-        if(actions.waits.visible(By.cssSelector(".swal2-confirm"))) actions.click(By.cssSelector(".swal2-confirm"));
-        actions.waits.until.until(d -> !actions.waits.visible(By.cssSelector(".swal2-container")));
+        actions.waits.until.until(d -> {
+            if(!actions.waits.visible(By.cssSelector(".swal2-container")))return true;
+            try {
+                d.findElements(By.cssSelector(".swal2-confirm")).stream().filter(WebElement::isDisplayed)
+                        .filter(WebElement::isEnabled).findFirst().ifPresent(WebElement::click);
+            } catch(StaleElementReferenceException | ElementClickInterceptedException ignored) {}
+            return false;
+        });
     }
 }
