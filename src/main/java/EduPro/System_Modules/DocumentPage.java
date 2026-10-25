@@ -31,13 +31,14 @@ public abstract class DocumentPage {
         actions.waits.until.until(d -> d.getCurrentUrl().contains(editRoute.replace("{id}",Integer.toString(id))));
         awaitForm();
     }
-    private void awaitForm() {actions.waits.until.until(d -> !d.findElements(By.cssSelector(".content-body button[data-action-type='save']")).isEmpty());}
+    private void awaitForm() {actions.waits.until.until(d -> !d.findElements(By.cssSelector(".content-body textarea,.content-body button[data-action-type='save']")).isEmpty());}
     @Step("إدخال بيانات المستند") public void fill(DocumentData data) {
-        if(data.student()!=null)new StudentLookup(driver,settings).choose(data.student());
+        if(data.student()!=null)selectStudent(data.student());
         data.dates().forEach(fields::date);
         data.choices().forEach(fields::select);data.fields().forEach(fields::type);
         if(actions.waits.visible(By.cssSelector("textarea")))notes(data.notes());
     }
+    public void selectStudent(String ownedName) {new StudentLookup(driver,settings).choose(ownedName);}
     public void notes(String value) {
         By notes=By.cssSelector("textarea");actions.type(notes,value);actions.waits.visibleElement(notes).sendKeys(Keys.TAB);
     }

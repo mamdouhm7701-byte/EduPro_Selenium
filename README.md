@@ -14,7 +14,7 @@ cd G:\EduPro_Selenium
 .\scripts\Run-Tests.ps1
 # تشغيل قسم كامل بمتصفح ظاهر
 .\scripts\Run-Tests.ps1 -Suite general-codes -Headed
-# النطاق الكامل المعتمد
+# النطاق الحالي: يستبعد المشتريات والمخازن والجرد المؤجلة
 .\scripts\Run-Tests.ps1 -Suite full
 # تشغيل حالات شاشة محددة
 .\scripts\Run-Tests.ps1 -Suite financial-movements -Test CollectionVoucherTest
@@ -22,7 +22,7 @@ cd G:\EduPro_Selenium
 mvn allure:report
 ```
 
-يحفظ مشغّل PowerShell نتائج كل تشغيل في مجلد منفصل داخل `target/runs`، ويعيد رمز فشل Maven عند وجود فشل. لتوليد تقرير تشغيل بعينه: `mvn "-Dallure.results.directory=target/runs/<run>/allure-results" allure:report`.
+يحفظ مشغّل PowerShell نتائج كل تشغيل في مجلد منفصل داخل `target/runs`، ويعيد رمز فشل Maven عند وجود فشل. لتوليد تقرير تشغيل بعينه: `mvn "-Dallure.results.directory=G:/EduPro_Selenium/target/runs/<run>/allure-results" allure:report`.
 
 ## قواعد التنفيذ
 
@@ -53,3 +53,22 @@ mvn allure:report
 ## استرجاع تنظيف توقف سابق
 الاسترجاع اختياري بملفات محددة، ويتحقق من المضيف والفرع والفترة وعلامة الملكية قبل الحذف. مثال: `mvn -Dtest=FixtureRecoveryTest -Dtest.groups=recovery -Dedupro.recovery.journals=UUID.json test`. أسماء الملفات داخل `target/fixture-journals` فقط. لا تمسح هذا المجلد باستخدام `mvn clean` قبل إنهاء أي تنظيف معلق.
 
+
+لعرض التقرير في المتصفح بعد توليده، استخدم نفس أمر المسار المحدد مع `allure:serve` بدل `allure:report`.
+
+
+## مرجع الأقسام المؤجلة — لا تدخل التشغيل الحالي
+
+الفرع الافتراضي «الفنطاس» مرتبط بمخزن واحد في نسخة العرض. تتجاوز حالات التحويل التشغيل في هذا السياق بسبب غياب مخزن وجهة. شُغّلت إعادة التحقق على «صباح الاحمد» المرتبط بمخزنين، دون تعديل تعريفات الفروع أو المخازن:
+
+```powershell
+$env:EDUPRO_BRANCH='صباح الاحمد'
+.\scripts\Run-Tests.ps1 -Suite stores -Test StorageTransferTest
+Remove-Item Env:EDUPRO_BRANCH
+```
+
+استخدم متغير البيئة عند تمرير اسم فرع عربي على Windows لتجنب اختلاف ترميز معاملات Maven. يظل اختيار أحدث سنة مالية والتحقق من ثباتها إجباريًا في جميع الفروع.
+
+المشتريات والمخازن والجرد مؤجلة بطلب المستخدم؛ تعريفاتها القديمة محفوظة للرجوع لاحقًا، ومشغّل `full` يستبعدها الآن. فحص الرواتب يقتصر على العرض؛ راجع حدود التغطية قبل الاعتماد على النتائج.
+
+اختيار اسم اختبار أو طريقة لا ينتج عنه أي حالات يُفشل تشغيل Maven بدل إظهار نجاح بلا اختبارات.

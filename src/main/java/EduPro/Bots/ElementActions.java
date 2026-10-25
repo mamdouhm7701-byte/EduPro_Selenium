@@ -17,11 +17,11 @@ public class ElementActions {
                 WebElement element=d.findElements(by).stream().filter(WebElement::isEnabled)
                         .sorted(java.util.Comparator.comparing(WebElement::isDisplayed).reversed()).findFirst().orElse(null);
                 if(element==null)return false;
-                ((JavascriptExecutor)driver).executeScript("const e=arguments[0],r=e.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-65||r.left<0||r.right>innerWidth)e.scrollIntoView({block:'center',inline:'center'});",element);
+                ((JavascriptExecutor)driver).executeScript("const e=arguments[0],r=e.getBoundingClientRect();if(arguments[1]||r.top<80||r.bottom>innerHeight-65||r.left<0||r.right>innerWidth)e.scrollIntoView({block:'center',inline:'center'});",element,!element.isDisplayed());
                 if(!element.isDisplayed())return false;
                 element.click(); return true;
             }
-            catch (ElementClickInterceptedException | StaleElementReferenceException e) { return false; }
+            catch (ElementNotInteractableException | StaleElementReferenceException e) { return false; }
         });
     }
     public void type(By by, String value) {
@@ -37,7 +37,7 @@ public class ElementActions {
                 }
                 element.sendKeys(Keys.chord(Keys.CONTROL,"a"), value == null ? "" : value);
                 return true;
-            } catch(StaleElementReferenceException | ElementClickInterceptedException e) {return false;}
+            } catch(StaleElementReferenceException | ElementNotInteractableException e) {return false;}
         });
     }
     public String value(By by) { return waits.visibleElement(by).getDomProperty("value"); }

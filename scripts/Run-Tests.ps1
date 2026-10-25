@@ -3,20 +3,22 @@ param(
     [ValidateSet('local','full','general-codes','school-data','items','human-resources','employee-movements','invoices','purchases','stores','inventory','financial-movements')]
     [string]$Suite='local',
     [switch]$Headed,
-    [string]$Test
+    [string]$Test,
+    [ValidateRange(1,4)][int]$Workers=2
 )
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$false
 $projectRoot=Split-Path -Parent $PSScriptRoot
 $runId=Get-Date -Format 'yyyyMMdd-HHmmss'
-$runRoot=Join-Path $projectRoot "target/runs/$runId-$Suite"
+$runName=if($Test) {'selected'} else {$Suite}
+$runRoot=Join-Path $projectRoot "target/runs/$runId-$runName"
 New-Item -ItemType Directory -Path $runRoot -Force | Out-Null
 Push-Location -LiteralPath $projectRoot
 try {
     $arguments=@('--batch-mode','--no-transfer-progress',"-Dallure.results.directory=$runRoot/allure-results")
     if($Suite -ne 'local') {
         $arguments+='-Plive'
-        if($Test) {$arguments+="-Dtest=$Test"}
+        if($Test) {$arguments+=@("-Dtest=$Test",'-Dparallel=classes',"-DthreadCount=$Workers")}
         else {$arguments+="-Dsurefire.suiteXmlFiles=src/test/resources/$Suite-testng.xml"}
     }
     if($Headed) {$arguments+='-Dedupro.headless=false'}

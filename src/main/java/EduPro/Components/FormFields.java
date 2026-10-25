@@ -18,10 +18,22 @@ public class FormFields {
         exactText=exactText.replace('\u00a0',' ').strip().replaceAll("\\s+"," ");
         String literal=ElementActions.xpathLiteral(name);
         By control=By.xpath("//div[contains(concat(' ',@class,' '),' v-select ')][@name="+literal+" or @label-text="+literal+"]//input[contains(@class,'vs__search')] | //fieldset[@name="+literal+"]//div[contains(@class,'v-select')]//input[contains(@class,'vs__search')] | //label[@for="+literal+"]/following-sibling::fieldset//div[contains(@class,'v-select')]//input[contains(@class,'vs__search')]");
-        actions.click(control);
-        actions.type(control,exactText);
-        By option=By.xpath("//li[@role='option'][normalize-space(.)="+ElementActions.xpathLiteral(exactText)+" or contains(normalize-space(.),"+ElementActions.xpathLiteral(exactText)+")]");
-        actions.click(option);
+        String selectedText=exactText;
+        By option=By.xpath("//li[@role='option'][contains(normalize-space(.),"+ElementActions.xpathLiteral(selectedText)+")]");
+        actions.waits.until.until(d -> {
+            try {
+                var field=d.findElements(control).stream().filter(WebElement::isDisplayed).findFirst().orElse(null);
+                if(field==null || !field.isEnabled())return false;
+                var options=d.findElements(option).stream().filter(WebElement::isDisplayed).toList();
+                var exact=options.stream().filter(e -> e.getText().strip().replaceAll("\\s+"," ").equals(selectedText)).toList();
+                if(!exact.isEmpty())options=exact;
+                if(options.size()>1)throw new IllegalStateException("Ambiguous option for field "+name);
+                if(options.size()==1) {options.getFirst().click();return true;}
+                if(!selectedText.equals(field.getDomProperty("value")))actions.type(control,selectedText);
+                else field.click();
+                return false;
+            } catch(StaleElementReferenceException | ElementNotInteractableException rendering) {return false;}
+        });
     }
     public void date(String name,java.time.LocalDate date) {
         type(name,date.format(java.time.format.DateTimeFormatter.ofPattern("yyyy/MM/dd")));

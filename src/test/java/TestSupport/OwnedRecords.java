@@ -36,7 +36,7 @@ public class OwnedRecords implements AutoCloseable {
             if(!entries.isArray())throw new IllegalArgumentException("Invalid journal records");
             for(JsonNode entry:entries) {
                 String endpoint=entry.path("endpoint").asText(),marker=entry.path("marker").asText(),name=entry.path("name").asText(),field=entry.path("identityField").asText("arabicName");
-                if(!RecoveryScopes.allowed(endpoint) || !marker.matches("EDUPRO_AUTO_[0-9a-f]{12}") || !name.startsWith(marker+"_") || !Set.of("notes","arabicName").contains(field))
+                if(!RecoveryScopes.allowed(endpoint) || !marker.matches("EDUPRO_AUTO_[0-9a-f]{12}") || !name.startsWith(marker+"_") || !Set.of("notes","arabicName","/invoiceLines/0/notes").contains(field))
                     throw new IllegalArgumentException("Journal identity or endpoint is outside the owned test scope");
                 var record=new OwnedRecord(endpoint,name,marker,field);result.owned.add(record);
                 if(entry.path("uncertain").asBoolean())result.uncertain.add(record);
@@ -83,12 +83,15 @@ public class OwnedRecords implements AutoCloseable {
     }
     public Map<String,Object> saveIdentity(OwnedRecord record) {
         var reference=references.get(record);
-        return reference==null?Map.of("field",record.identityField(),"prefix",record.marker()+"_"):
-                Map.of("field",reference.field(),"exact",Integer.toString(reference.id()));
+        return reference==null?Map.of("field",record.identityField(),"prefix",record.marker()+"_","endpoint",record.endpoint()):
+                Map.of("field",reference.field(),"exact",Integer.toString(reference.id()),"endpoint",record.endpoint());
     }
     private boolean owns(OwnedRecord record,JsonNode value) {
         var reference=references.get(record);
-        if(reference==null)return value.path(record.identityField()).asText().startsWith(record.marker()+"_");
+        if(reference==null) {
+            JsonNode identity=record.identityField().startsWith("/")?value.at(record.identityField()):value.path(record.identityField());
+            return identity.asText().startsWith(record.marker()+"_");
+        }
         JsonNode foreign=reference.field().startsWith("/")?value.at(reference.field()):value.path(reference.field());
         return foreign.asInt()==reference.id() && owns(reference.owner(),read(reference.owner()));
     }

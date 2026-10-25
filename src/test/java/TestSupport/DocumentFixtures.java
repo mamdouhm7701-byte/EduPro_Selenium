@@ -36,7 +36,7 @@ public class DocumentFixtures {
                         payload.put("transactionTime","12:00:00");payload.put("total",100);payload.put("netBeforeTaxes",100);payload.put("totalTaxes",0);payload.put("net",100);payload.put("invoicePayments",List.of());
                         payload.put("invoiceLines",List.of(Map.of("lineSerial",1,"serviceId",fixtures.read(ownedService).path("id").asInt(),"price",100,"total",100,"net",100,"tax",0,"priceBeforeTax",100)));
                         var source=fixtures.createDocument("Invoices","Invoices/sales","return-source",payload);
-                        choices.put("invoiceCode",fixtures.read(source).path("code").asText());service=null;
+                        choices.put("invoiceCode",fixtures.read(source).path("code").asText());
                     }
                 }
                 if(kind.equals("StudentDiscount")) {

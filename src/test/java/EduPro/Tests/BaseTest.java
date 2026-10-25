@@ -44,6 +44,8 @@ public abstract class BaseTest {
             Allure.addAttachment("بيانات محددات الحقول",String.valueOf(fields));
             Object buttons=script.executeScript("return JSON.stringify(Array.from(document.querySelectorAll('.content-body tbody tr')).filter(r=>r.textContent.includes('EDUPRO_AUTO_')).map(r=>({actions:Array.from(r.querySelectorAll('button,svg')).map(e=>({tag:e.tagName,id:e.id,action:e.getAttribute('data-action-type'),classes:e.getAttribute('class'),shown:!!e.getClientRects().length,rect:JSON.stringify(e.getBoundingClientRect().toJSON())}))})))");
             Allure.addAttachment("محددات إجراءات السجلات المملوكة",String.valueOf(buttons));
+            Object validation=script.executeScript("return JSON.stringify({messages:Array.from(document.querySelectorAll('.content-body .invalid-feedback,.content-body .text-danger,.content-body [aria-invalid=true]')).map(e=>({tag:e.tagName,name:e.getAttribute('name'),text:e.textContent,shown:!!e.getClientRects().length})),save:window.__eduproCapture||null})");
+            Allure.addAttachment("تحقق النموذج ومراقب الحفظ",String.valueOf(validation));
         }
         if(driver instanceof TakesScreenshot shot)
             Allure.addAttachment("صورة الفشل","image/png",new ByteArrayInputStream(shot.getScreenshotAs(OutputType.BYTES)),"png");

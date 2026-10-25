@@ -4,7 +4,19 @@ import org.openqa.selenium.*;
 public abstract class EntityPage extends MasterPage {
     protected EntityPage(WebDriver driver,Settings settings,String route) {super(driver,settings,route);}
     @Override public void beginAdd() {
-        actions.click(By.xpath("//button[@data-action-type='new'][normalize-space()='إضافة']"));
+        By create=By.xpath("//button[@data-action-type='new'][normalize-space()='إضافة']");
+        By name=By.cssSelector(".content-body form input[name='arabicName']");
+        long[] lastClick={0};
+        actions.waits.until.until(d -> {
+            if(actions.waits.visible(name))return true;
+            if(System.nanoTime()-lastClick[0]>java.time.Duration.ofSeconds(2).toNanos()) {
+                try {
+                    var buttons=d.findElements(create).stream().filter(WebElement::isDisplayed).filter(WebElement::isEnabled).toList();
+                    if(!buttons.isEmpty()) {buttons.getFirst().click();lastClick[0]=System.nanoTime();}
+                } catch(StaleElementReferenceException | ElementClickInterceptedException transientNavigation) {return false;}
+            }
+            return false;
+        });
         awaitForm();
     }
     @Override protected void awaitForm() {

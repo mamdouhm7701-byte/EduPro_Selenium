@@ -11,7 +11,7 @@ public class Feedback {
     public void awaitSuccess() {
         actions.waits.until.until(d -> {
             if(actions.waits.visible(By.cssSelector(".swal2-icon-error")))
-                throw new IllegalStateException("Application rejected save: "+d.findElement(By.cssSelector(".swal2-popup")).getText());
+                throw new IllegalStateException("Application rejected save: "+d.findElement(By.cssSelector(".swal2-popup")).getDomProperty("textContent").strip());
             return actions.waits.visible(By.cssSelector(".swal2-icon-success"));
         });
         dismiss(); actions.waits.settled();

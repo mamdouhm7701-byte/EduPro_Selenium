@@ -18,7 +18,7 @@
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-toolchains-plugin</artifactId><version>3.2.0</version><executions><execution><goals><goal>select-jdk-toolchain</goal></goals></execution></executions><configuration><version>[21,22)</version></configuration></plugin>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version><configuration>
-      <groups>${test.groups}</groups><argLine>-Dfile.encoding=UTF-8 -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
+      <groups>${test.groups}</groups><failIfNoTests>true</failIfNoTests><argLine>-Dfile.encoding=UTF-8 -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
       <systemPropertyVariables><allure.results.directory>${allure.results.directory}</allure.results.directory></systemPropertyVariables>
       <properties><property><name>configfailurepolicy</name><value>continue</value></property></properties>
     </configuration></plugin>

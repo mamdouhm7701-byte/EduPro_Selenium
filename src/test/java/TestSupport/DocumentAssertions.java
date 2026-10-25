@@ -12,7 +12,7 @@ public final class DocumentAssertions {
     }
     public static void verify(String kind,DocumentData input,JsonNode saved,OwnedRecords fixtures,String quantity,String benefit) {
         if(input.choices().containsKey("employee"))Assert.assertEquals(saved.path("employeeId").asInt(),fixtures.ownedId("Employees",input.choices().get("employee")),"Saved employee");
-        if(input.student()!=null)Assert.assertEquals(saved.path("studentId").asInt(),fixtures.ownedId("Students",input.student()),"Saved student");
+        if(input.student()!=null)Assert.assertEquals(saved.path(kind.equals("ExchangeOrder")?"dealerId":"studentId").asInt(),fixtures.ownedId("Students",input.student()),"Saved student");
         if(Set.of("SalesInvoice","DeservedFee","ReturnInvoice").contains(kind)) {
             Assert.assertEquals(saved.path("invoiceLines").size(),1,"Exactly the prepared service line is saved");
             number(saved.path("total"),"100","Invoice gross total");number(saved.path("net"),"100","Invoice net total");
