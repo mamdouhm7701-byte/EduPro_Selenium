@@ -23,7 +23,7 @@
       <systemPropertyVariables><allure.results.directory>${allure.results.directory}</allure.results.directory></systemPropertyVariables>
       <properties><property><name>configfailurepolicy</name><value>continue</value></property></properties>
     </configuration></plugin>
-    <plugin><groupId>io.qameta.allure</groupId><artifactId>allure-maven</artifactId><version>3.0.2</version><configuration><resultsDirectory>${allure.results.directory}</resultsDirectory><reportDirectory>${allure.report.directory}</reportDirectory></configuration></plugin>
+    <plugin><groupId>io.qameta.allure</groupId><artifactId>allure-maven</artifactId><version>2.16.1</version><configuration><reportVersion>2.31.0</reportVersion><installDirectory>${project.basedir}/.allure</installDirectory><resultsDirectory>${allure.results.directory}</resultsDirectory><reportDirectory>${allure.report.directory}</reportDirectory></configuration></plugin>
   </plugins></build>
   <profiles><profile><id>live</id><properties><test.groups>ui</test.groups></properties></profile></profiles>
 </project>
