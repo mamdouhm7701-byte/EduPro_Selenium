@@ -6,6 +6,7 @@
     <maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <test.groups>local</test.groups><allure.version>2.31.0</allure.version><aspectj.version>1.9.24</aspectj.version>
     <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+    <allure.report.directory>${project.build.directory}/allure-report</allure.report.directory>
   </properties>
   <dependencies>
     <dependency><groupId>org.seleniumhq.selenium</groupId><artifactId>selenium-java</artifactId><version>4.38.0</version></dependency>
@@ -22,7 +23,7 @@
       <systemPropertyVariables><allure.results.directory>${allure.results.directory}</allure.results.directory></systemPropertyVariables>
       <properties><property><name>configfailurepolicy</name><value>continue</value></property></properties>
     </configuration></plugin>
-    <plugin><groupId>io.qameta.allure</groupId><artifactId>allure-maven</artifactId><version>3.0.2</version><configuration><resultsDirectory>${allure.results.directory}</resultsDirectory><reportDirectory>${project.build.directory}/allure-report</reportDirectory></configuration></plugin>
+    <plugin><groupId>io.qameta.allure</groupId><artifactId>allure-maven</artifactId><version>3.0.2</version><configuration><resultsDirectory>${allure.results.directory}</resultsDirectory><reportDirectory>${allure.report.directory}</reportDirectory></configuration></plugin>
   </plugins></build>
   <profiles><profile><id>live</id><properties><test.groups>ui</test.groups></properties></profile></profiles>
 </project>
