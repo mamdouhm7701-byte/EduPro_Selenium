@@ -15,4 +15,10 @@ public class SafeTest extends MasterScenarioTest {
 
     @Test(groups="ui", description="الخزن — حذف سجل مجهز للحالة والتحقق من غيابه")
     public void deleteSafe() { deleteAndVerify(new SafePage(driver,settings),"Safe","Safes"); }
+
+    @Test(groups={"ui","sheet-expansion","GC06-005"}, description="GC06-005 — إلغاء إدخال الخزن قبل الحفظ")
+    public void cancelAddSafe() { cancelAddAndVerify(new SafePage(driver,settings),"Safe","Safes"); }
+
+    @Test(groups={"ui","sheet-expansion","GC06-015"}, description="GC06-015 — حفظ الاسم العربي والإنجليزي بشكل مستقل")
+    public void preserveBilingualSafe() { preserveBilingualAndVerify(new SafePage(driver,settings),"Safe","Safes"); }
 }

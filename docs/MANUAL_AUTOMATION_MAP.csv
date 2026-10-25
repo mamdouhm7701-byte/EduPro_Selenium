@@ -1,0 +1,1419 @@
+﻿ManualCaseID,Module,Screen,Title,AutomationState,CodeReference,Constraint
+SS01-001,الدخول والسياق,تسجيل الدخول,دخول ببيانات صحيحة,NotImplemented,,تدفق متحقق سابقًا
+SS01-002,الدخول والسياق,تسجيل الدخول,كلمة مرور خاطئة,NotImplemented,,سيناريو أعمال مقترح
+SS01-003,الدخول والسياق,تسجيل الدخول,اسم مستخدم غير موجود,NotImplemented,,سيناريو أعمال مقترح
+SS01-004,الدخول والسياق,تسجيل الدخول,اسم المستخدم فارغ,NotImplemented,,سيناريو أعمال مقترح
+SS01-005,الدخول والسياق,تسجيل الدخول,كلمة المرور فارغة,NotImplemented,,سيناريو أعمال مقترح
+SS01-006,الدخول والسياق,تسجيل الدخول,كلا حقلي الدخول فارغان,NotImplemented,,سيناريو أعمال مقترح
+SS01-007,الدخول والسياق,تسجيل الدخول,إخفاء وإظهار كلمة المرور,NotImplemented,,مشروط بأداة إظهار الكلمة
+SS01-008,الدخول والسياق,تسجيل الدخول,تسجيل الخروج ثم رابط داخلي,NotImplemented,,سلوك جلسة مستهدف
+SS01-009,الدخول والسياق,تسجيل الدخول,انتهاء الجلسة أثناء العمل,NotImplemented,,يتطلب طريقة انتهاء معتمدة
+SS01-010,الدخول والسياق,تسجيل الدخول,تحديث صفحة الدخول,NotImplemented,,سيناريو أعمال مقترح
+SS01-011,الدخول والسياق,تسجيل الدخول,دخول من لوحة المفاتيح,NotImplemented,,سيناريو أعمال مقترح
+SS01-012,الدخول والسياق,تسجيل الدخول,محاولة وصول قبل الدخول,NotImplemented,,سلوك صلاحيات مستهدف
+SS02-001,الدخول والسياق,الفرع والسنة المالية,اختيار فرع قبل العمل,NotImplemented,,شرط المستخدم وسلوك متحقق سابقًا
+SS02-002,الدخول والسياق,الفرع والسنة المالية,اختيار أحدث سنة متاحة,NotImplemented,,شرط المستخدم وسلوك متحقق سابقًا
+SS02-003,الدخول والسياق,الفرع والسنة المالية,ثبات الفرع والسنة بعد التحديث,NotImplemented,,متوافق مع SessionContextTest
+SS02-004,الدخول والسياق,الفرع والسنة المالية,الكل ليست فترة إدخال,NotImplemented,,قيد إدخال يحتاج تحقق
+SS02-005,الدخول والسياق,الفرع والسنة المالية,تغيير الفرع يعيد تحقق أحدث سنة,NotImplemented,,متوافق مع حراسة السياق
+SS02-006,الدخول والسياق,الفرع والسنة المالية,فصل حركات فرعين,NotImplemented,,قواعد العزل حسب نوع السجل تحتاج اعتماد
+SS02-007,الدخول والسياق,الفرع والسنة المالية,فصل حركات سنتين,NotImplemented,,قواعد العرض حسب الفترة تحتاج اعتماد
+SS02-008,الدخول والسياق,الفرع والسنة المالية,لا تعزل التعريفات المشتركة خطأً,NotImplemented,,مشتركة أم فرعية تحتاج اعتماد
+SS02-009,الدخول والسياق,الفرع والسنة المالية,تغيير الفرع مع نموذج غير محفوظ,NotImplemented,,سلوك التنقل يحتاج اعتماد
+SS02-010,الدخول والسياق,الفرع والسنة المالية,اسم فرع به مسافات,NotImplemented,,سيناريو أعمال مقترح
+SS02-011,الدخول والسياق,الفرع والسنة المالية,انعدام فرع مصرح,NotImplemented,,يحتاج حسابًا مجهزًا
+SS02-012,الدخول والسياق,الفرع والسنة المالية,فترة جديدة تضاف لاحقًا,NotImplemented,,يتطلب بيئة بسنوات مجهزة
+GC01-001,الأكواد العامة,الإيرادات,فتح شاشة الإيرادات,NotImplemented,,سلوك مستهدف
+GC01-002,الأكواد العامة,الإيرادات,إضافة الإيرادات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.IncomeTest.addIncome,A similar code reference is not exact manual coverage
+GC01-003,الأكواد العامة,الإيرادات,تعديل الإيرادات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.IncomeTest.editIncome,A similar code reference is not exact manual coverage
+GC01-004,الأكواد العامة,الإيرادات,حذف الإيرادات غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.IncomeTest.deleteIncome,A similar code reference is not exact manual coverage
+GC01-005,الأكواد العامة,الإيرادات,إلغاء إدخال الإيرادات قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.IncomeTest.cancelAddIncome,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC01-006,الأكواد العامة,الإيرادات,إلغاء تعديل الإيرادات,NotImplemented,,سلوك مستهدف
+GC01-007,الأكواد العامة,الإيرادات,إلغاء تأكيد حذف الإيرادات,NotImplemented,,سلوك مستهدف
+GC01-008,الأكواد العامة,الإيرادات,ضغط حفظ متكرر على الإيرادات,NotImplemented,,سلوك مستهدف
+GC01-009,الأكواد العامة,الإيرادات,البحث عن سجل محدد في الإيرادات,NotImplemented,,مشروط بفلتر القائمة
+GC01-010,الأكواد العامة,الإيرادات,بحث دون نتائج في الإيرادات,NotImplemented,,مشروط بفلتر القائمة
+GC01-011,الأكواد العامة,الإيرادات,تصفح وترتيب قائمة الإيرادات,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC01-012,الأكواد العامة,الإيرادات,رفض عملية غير مصرح بها في الإيرادات,NotImplemented,,سلوك مستهدف
+GC01-013,الأكواد العامة,الإيرادات,السجل المرتبط عند محاولة الحذف في الإيرادات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC01-014,الأكواد العامة,الإيرادات,فشل اتصال أثناء حفظ الإيرادات,NotImplemented,,سلوك مستهدف
+GC01-015,الأكواد العامة,الإيرادات,الاسم العربي والإنجليزي في الإيرادات,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.IncomeTest.preserveBilingualIncome,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC01-016,الأكواد العامة,الإيرادات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC01-017,الأكواد العامة,الإيرادات,تكرار اسم الإيرادات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC01-018,الأكواد العامة,الإيرادات,نصوص خاصة وطويلة في الإيرادات,NotImplemented,,حد الطول يحتاج تأكيد
+GC01-019,الأكواد العامة,الإيرادات,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC02-001,الأكواد العامة,المصروفات,فتح شاشة المصروفات,NotImplemented,,سلوك مستهدف
+GC02-002,الأكواد العامة,المصروفات,إضافة المصروفات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.ExpenseTest.addExpense,A similar code reference is not exact manual coverage
+GC02-003,الأكواد العامة,المصروفات,تعديل المصروفات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.ExpenseTest.editExpense,A similar code reference is not exact manual coverage
+GC02-004,الأكواد العامة,المصروفات,حذف المصروفات غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.ExpenseTest.deleteExpense,A similar code reference is not exact manual coverage
+GC02-005,الأكواد العامة,المصروفات,إلغاء إدخال المصروفات قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.ExpenseTest.cancelAddExpense,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC02-006,الأكواد العامة,المصروفات,إلغاء تعديل المصروفات,NotImplemented,,سلوك مستهدف
+GC02-007,الأكواد العامة,المصروفات,إلغاء تأكيد حذف المصروفات,NotImplemented,,سلوك مستهدف
+GC02-008,الأكواد العامة,المصروفات,ضغط حفظ متكرر على المصروفات,NotImplemented,,سلوك مستهدف
+GC02-009,الأكواد العامة,المصروفات,البحث عن سجل محدد في المصروفات,NotImplemented,,مشروط بفلتر القائمة
+GC02-010,الأكواد العامة,المصروفات,بحث دون نتائج في المصروفات,NotImplemented,,مشروط بفلتر القائمة
+GC02-011,الأكواد العامة,المصروفات,تصفح وترتيب قائمة المصروفات,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC02-012,الأكواد العامة,المصروفات,رفض عملية غير مصرح بها في المصروفات,NotImplemented,,سلوك مستهدف
+GC02-013,الأكواد العامة,المصروفات,السجل المرتبط عند محاولة الحذف في المصروفات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC02-014,الأكواد العامة,المصروفات,فشل اتصال أثناء حفظ المصروفات,NotImplemented,,سلوك مستهدف
+GC02-015,الأكواد العامة,المصروفات,الاسم العربي والإنجليزي في المصروفات,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.ExpenseTest.preserveBilingualExpense,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC02-016,الأكواد العامة,المصروفات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC02-017,الأكواد العامة,المصروفات,تكرار اسم المصروفات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC02-018,الأكواد العامة,المصروفات,نصوص خاصة وطويلة في المصروفات,NotImplemented,,حد الطول يحتاج تأكيد
+GC02-019,الأكواد العامة,المصروفات,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC03-001,الأكواد العامة,أنواع الخصومات,فتح شاشة أنواع الخصومات,NotImplemented,,سلوك مستهدف
+GC03-002,الأكواد العامة,أنواع الخصومات,إضافة أنواع الخصومات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.DiscountTest.addDiscount,A similar code reference is not exact manual coverage
+GC03-003,الأكواد العامة,أنواع الخصومات,تعديل أنواع الخصومات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.DiscountTest.editDiscount,A similar code reference is not exact manual coverage
+GC03-004,الأكواد العامة,أنواع الخصومات,حذف أنواع الخصومات غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.DiscountTest.deleteDiscount,A similar code reference is not exact manual coverage
+GC03-005,الأكواد العامة,أنواع الخصومات,إلغاء إدخال أنواع الخصومات قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.DiscountTest.cancelAddDiscount,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC03-006,الأكواد العامة,أنواع الخصومات,إلغاء تعديل أنواع الخصومات,NotImplemented,,سلوك مستهدف
+GC03-007,الأكواد العامة,أنواع الخصومات,إلغاء تأكيد حذف أنواع الخصومات,NotImplemented,,سلوك مستهدف
+GC03-008,الأكواد العامة,أنواع الخصومات,ضغط حفظ متكرر على أنواع الخصومات,NotImplemented,,سلوك مستهدف
+GC03-009,الأكواد العامة,أنواع الخصومات,البحث عن سجل محدد في أنواع الخصومات,NotImplemented,,مشروط بفلتر القائمة
+GC03-010,الأكواد العامة,أنواع الخصومات,بحث دون نتائج في أنواع الخصومات,NotImplemented,,مشروط بفلتر القائمة
+GC03-011,الأكواد العامة,أنواع الخصومات,تصفح وترتيب قائمة أنواع الخصومات,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC03-012,الأكواد العامة,أنواع الخصومات,رفض عملية غير مصرح بها في أنواع الخصومات,NotImplemented,,سلوك مستهدف
+GC03-013,الأكواد العامة,أنواع الخصومات,السجل المرتبط عند محاولة الحذف في أنواع الخصومات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC03-014,الأكواد العامة,أنواع الخصومات,فشل اتصال أثناء حفظ أنواع الخصومات,NotImplemented,,سلوك مستهدف
+GC03-015,الأكواد العامة,أنواع الخصومات,الاسم العربي والإنجليزي في أنواع الخصومات,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.DiscountTest.preserveBilingualDiscount,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC03-016,الأكواد العامة,أنواع الخصومات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC03-017,الأكواد العامة,أنواع الخصومات,تكرار اسم أنواع الخصومات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC03-018,الأكواد العامة,أنواع الخصومات,نصوص خاصة وطويلة في أنواع الخصومات,NotImplemented,,حد الطول يحتاج تأكيد
+GC03-019,الأكواد العامة,أنواع الخصومات,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC03-020,الأكواد العامة,أنواع الخصومات,إلزامية حقل نوع الخصم,NotImplemented,,قاعدة ظاهرة بالكود
+GC03-021,الأكواد العامة,أنواع الخصومات,إلزامية حقل الخدمة,NotImplemented,,قاعدة ظاهرة بالكود
+GC03-022,الأكواد العامة,أنواع الخصومات,خصم بقيمة ثابتة,NotImplemented,,سيناريو أعمال مقترح
+GC03-023,الأكواد العامة,أنواع الخصومات,خصم بنسبة 10%,NotImplemented,,سياسة تطبيق الخصم تحتاج اعتماد
+GC03-024,الأكواد العامة,أنواع الخصومات,تبديل نوع الخصم,NotImplemented,,سيناريو أعمال مقترح
+GC03-025,الأكواد العامة,أنواع الخصومات,نسبة سالبة,NotImplemented,,سيناريو أعمال مقترح
+GC03-026,الأكواد العامة,أنواع الخصومات,نسبة عند 0 و 100 وما فوقها,NotImplemented,,حدود الخصم تحتاج اعتماد
+GC03-027,الأكواد العامة,أنواع الخصومات,خدمات الخصم متعددة,NotImplemented,,مشروط باختيار خدمات متعدد
+GC04-001,الأكواد العامة,البنوك,فتح شاشة البنوك,NotImplemented,,سلوك مستهدف
+GC04-002,الأكواد العامة,البنوك,إضافة البنوك ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.BankTest.addBank,A similar code reference is not exact manual coverage
+GC04-003,الأكواد العامة,البنوك,تعديل البنوك والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.BankTest.editBank,A similar code reference is not exact manual coverage
+GC04-004,الأكواد العامة,البنوك,حذف البنوك غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.BankTest.deleteBank,A similar code reference is not exact manual coverage
+GC04-005,الأكواد العامة,البنوك,إلغاء إدخال البنوك قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.BankTest.cancelAddBank,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC04-006,الأكواد العامة,البنوك,إلغاء تعديل البنوك,NotImplemented,,سلوك مستهدف
+GC04-007,الأكواد العامة,البنوك,إلغاء تأكيد حذف البنوك,NotImplemented,,سلوك مستهدف
+GC04-008,الأكواد العامة,البنوك,ضغط حفظ متكرر على البنوك,NotImplemented,,سلوك مستهدف
+GC04-009,الأكواد العامة,البنوك,البحث عن سجل محدد في البنوك,NotImplemented,,مشروط بفلتر القائمة
+GC04-010,الأكواد العامة,البنوك,بحث دون نتائج في البنوك,NotImplemented,,مشروط بفلتر القائمة
+GC04-011,الأكواد العامة,البنوك,تصفح وترتيب قائمة البنوك,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC04-012,الأكواد العامة,البنوك,رفض عملية غير مصرح بها في البنوك,NotImplemented,,سلوك مستهدف
+GC04-013,الأكواد العامة,البنوك,السجل المرتبط عند محاولة الحذف في البنوك,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC04-014,الأكواد العامة,البنوك,فشل اتصال أثناء حفظ البنوك,NotImplemented,,سلوك مستهدف
+GC04-015,الأكواد العامة,البنوك,الاسم العربي والإنجليزي في البنوك,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.BankTest.preserveBilingualBank,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC04-016,الأكواد العامة,البنوك,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC04-017,الأكواد العامة,البنوك,تكرار اسم البنوك,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC04-018,الأكواد العامة,البنوك,نصوص خاصة وطويلة في البنوك,NotImplemented,,حد الطول يحتاج تأكيد
+GC04-019,الأكواد العامة,البنوك,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC04-020,الأكواد العامة,البنوك,حفظ رقم الحساب بأصفار بادئة,NotImplemented,,سيناريو أعمال مقترح
+GC04-021,الأكواد العامة,البنوك,حفظ IBAN واستعادته,NotImplemented,,صيغة IBAN حسب بلد النظام تحتاج اعتماد
+GC04-022,الأكواد العامة,البنوك,IBAN غير مطابق للبلد,NotImplemented,,قاعدة IBAN تحتاج اعتماد
+GC04-023,الأكواد العامة,البنوك,تغيير البنك المستخدم في طريقة دفع,NotImplemented,,سيناريو أعمال مقترح
+GC05-001,الأكواد العامة,طرق الدفع,فتح شاشة طرق الدفع,NotImplemented,,سلوك مستهدف
+GC05-002,الأكواد العامة,طرق الدفع,إضافة طرق الدفع ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.PaymentMethodTest.addPaymentMethod,A similar code reference is not exact manual coverage
+GC05-003,الأكواد العامة,طرق الدفع,تعديل طرق الدفع والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.PaymentMethodTest.editPaymentMethod,A similar code reference is not exact manual coverage
+GC05-004,الأكواد العامة,طرق الدفع,حذف طرق الدفع غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.PaymentMethodTest.deletePaymentMethod,A similar code reference is not exact manual coverage
+GC05-005,الأكواد العامة,طرق الدفع,إلغاء إدخال طرق الدفع قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.PaymentMethodTest.cancelAddPaymentMethod,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC05-006,الأكواد العامة,طرق الدفع,إلغاء تعديل طرق الدفع,NotImplemented,,سلوك مستهدف
+GC05-007,الأكواد العامة,طرق الدفع,إلغاء تأكيد حذف طرق الدفع,NotImplemented,,سلوك مستهدف
+GC05-008,الأكواد العامة,طرق الدفع,ضغط حفظ متكرر على طرق الدفع,NotImplemented,,سلوك مستهدف
+GC05-009,الأكواد العامة,طرق الدفع,البحث عن سجل محدد في طرق الدفع,NotImplemented,,مشروط بفلتر القائمة
+GC05-010,الأكواد العامة,طرق الدفع,بحث دون نتائج في طرق الدفع,NotImplemented,,مشروط بفلتر القائمة
+GC05-011,الأكواد العامة,طرق الدفع,تصفح وترتيب قائمة طرق الدفع,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC05-012,الأكواد العامة,طرق الدفع,رفض عملية غير مصرح بها في طرق الدفع,NotImplemented,,سلوك مستهدف
+GC05-013,الأكواد العامة,طرق الدفع,السجل المرتبط عند محاولة الحذف في طرق الدفع,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC05-014,الأكواد العامة,طرق الدفع,فشل اتصال أثناء حفظ طرق الدفع,NotImplemented,,سلوك مستهدف
+GC05-015,الأكواد العامة,طرق الدفع,الاسم العربي والإنجليزي في طرق الدفع,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.PaymentMethodTest.preserveBilingualPaymentMethod,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC05-016,الأكواد العامة,طرق الدفع,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC05-017,الأكواد العامة,طرق الدفع,تكرار اسم طرق الدفع,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC05-018,الأكواد العامة,طرق الدفع,نصوص خاصة وطويلة في طرق الدفع,NotImplemented,,حد الطول يحتاج تأكيد
+GC05-019,الأكواد العامة,طرق الدفع,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC05-020,الأكواد العامة,طرق الدفع,إلزامية حقل البنك,NotImplemented,,قاعدة ظاهرة بالكود
+GC05-021,الأكواد العامة,طرق الدفع,تغيير البنك إلى بنك آخر,NotImplemented,,سيناريو أعمال مقترح
+GC05-022,الأكواد العامة,طرق الدفع,اختيار بنك متشابه الاسم,NotImplemented,,سيناريو أعمال مقترح
+GC05-023,الأكواد العامة,طرق الدفع,استخدام الطريقة في سند اختبار,NotImplemented,,سيناريو أعمال مقترح
+GC06-001,الأكواد العامة,الخزن,فتح شاشة الخزن,NotImplemented,,سلوك مستهدف
+GC06-002,الأكواد العامة,الخزن,إضافة الخزن ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.SafeTest.addSafe,A similar code reference is not exact manual coverage
+GC06-003,الأكواد العامة,الخزن,تعديل الخزن والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.SafeTest.editSafe,A similar code reference is not exact manual coverage
+GC06-004,الأكواد العامة,الخزن,حذف الخزن غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.SafeTest.deleteSafe,A similar code reference is not exact manual coverage
+GC06-005,الأكواد العامة,الخزن,إلغاء إدخال الخزن قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.SafeTest.cancelAddSafe,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC06-006,الأكواد العامة,الخزن,إلغاء تعديل الخزن,NotImplemented,,سلوك مستهدف
+GC06-007,الأكواد العامة,الخزن,إلغاء تأكيد حذف الخزن,NotImplemented,,سلوك مستهدف
+GC06-008,الأكواد العامة,الخزن,ضغط حفظ متكرر على الخزن,NotImplemented,,سلوك مستهدف
+GC06-009,الأكواد العامة,الخزن,البحث عن سجل محدد في الخزن,NotImplemented,,مشروط بفلتر القائمة
+GC06-010,الأكواد العامة,الخزن,بحث دون نتائج في الخزن,NotImplemented,,مشروط بفلتر القائمة
+GC06-011,الأكواد العامة,الخزن,تصفح وترتيب قائمة الخزن,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC06-012,الأكواد العامة,الخزن,رفض عملية غير مصرح بها في الخزن,NotImplemented,,سلوك مستهدف
+GC06-013,الأكواد العامة,الخزن,السجل المرتبط عند محاولة الحذف في الخزن,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC06-014,الأكواد العامة,الخزن,فشل اتصال أثناء حفظ الخزن,NotImplemented,,سلوك مستهدف
+GC06-015,الأكواد العامة,الخزن,الاسم العربي والإنجليزي في الخزن,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.SafeTest.preserveBilingualSafe,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC06-016,الأكواد العامة,الخزن,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC06-017,الأكواد العامة,الخزن,تكرار اسم الخزن,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC06-018,الأكواد العامة,الخزن,نصوص خاصة وطويلة في الخزن,NotImplemented,,حد الطول يحتاج تأكيد
+GC06-019,الأكواد العامة,الخزن,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC07-001,الأكواد العامة,الموردون,فتح شاشة الموردون,NotImplemented,,سلوك مستهدف
+GC07-002,الأكواد العامة,الموردون,إضافة الموردون ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.SupplierTest.addSupplier,A similar code reference is not exact manual coverage
+GC07-003,الأكواد العامة,الموردون,تعديل الموردون والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.SupplierTest.editSupplier,A similar code reference is not exact manual coverage
+GC07-004,الأكواد العامة,الموردون,حذف الموردون غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.SupplierTest.deleteSupplier,A similar code reference is not exact manual coverage
+GC07-005,الأكواد العامة,الموردون,إلغاء إدخال الموردون قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.SupplierTest.cancelAddSupplier,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC07-006,الأكواد العامة,الموردون,إلغاء تعديل الموردون,NotImplemented,,سلوك مستهدف
+GC07-007,الأكواد العامة,الموردون,إلغاء تأكيد حذف الموردون,NotImplemented,,سلوك مستهدف
+GC07-008,الأكواد العامة,الموردون,ضغط حفظ متكرر على الموردون,NotImplemented,,سلوك مستهدف
+GC07-009,الأكواد العامة,الموردون,البحث عن سجل محدد في الموردون,NotImplemented,,مشروط بفلتر القائمة
+GC07-010,الأكواد العامة,الموردون,بحث دون نتائج في الموردون,NotImplemented,,مشروط بفلتر القائمة
+GC07-011,الأكواد العامة,الموردون,تصفح وترتيب قائمة الموردون,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC07-012,الأكواد العامة,الموردون,رفض عملية غير مصرح بها في الموردون,NotImplemented,,سلوك مستهدف
+GC07-013,الأكواد العامة,الموردون,السجل المرتبط عند محاولة الحذف في الموردون,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC07-014,الأكواد العامة,الموردون,فشل اتصال أثناء حفظ الموردون,NotImplemented,,سلوك مستهدف
+GC07-015,الأكواد العامة,الموردون,الاسم العربي والإنجليزي في الموردون,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.SupplierTest.preserveBilingualSupplier,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC07-016,الأكواد العامة,الموردون,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC07-017,الأكواد العامة,الموردون,تكرار اسم الموردون,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC07-018,الأكواد العامة,الموردون,نصوص خاصة وطويلة في الموردون,NotImplemented,,حد الطول يحتاج تأكيد
+GC07-019,الأكواد العامة,الموردون,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC08-001,الأكواد العامة,المناطق,فتح شاشة المناطق,NotImplemented,,سلوك مستهدف
+GC08-002,الأكواد العامة,المناطق,إضافة المناطق ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.AreaTest.addArea,A similar code reference is not exact manual coverage
+GC08-003,الأكواد العامة,المناطق,تعديل المناطق والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.AreaTest.editArea,A similar code reference is not exact manual coverage
+GC08-004,الأكواد العامة,المناطق,حذف المناطق غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.AreaTest.deleteArea,A similar code reference is not exact manual coverage
+GC08-005,الأكواد العامة,المناطق,إلغاء إدخال المناطق قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.AreaTest.cancelAddArea,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC08-006,الأكواد العامة,المناطق,إلغاء تعديل المناطق,NotImplemented,,سلوك مستهدف
+GC08-007,الأكواد العامة,المناطق,إلغاء تأكيد حذف المناطق,NotImplemented,,سلوك مستهدف
+GC08-008,الأكواد العامة,المناطق,ضغط حفظ متكرر على المناطق,NotImplemented,,سلوك مستهدف
+GC08-009,الأكواد العامة,المناطق,البحث عن سجل محدد في المناطق,NotImplemented,,مشروط بفلتر القائمة
+GC08-010,الأكواد العامة,المناطق,بحث دون نتائج في المناطق,NotImplemented,,مشروط بفلتر القائمة
+GC08-011,الأكواد العامة,المناطق,تصفح وترتيب قائمة المناطق,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC08-012,الأكواد العامة,المناطق,رفض عملية غير مصرح بها في المناطق,NotImplemented,,سلوك مستهدف
+GC08-013,الأكواد العامة,المناطق,السجل المرتبط عند محاولة الحذف في المناطق,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC08-014,الأكواد العامة,المناطق,فشل اتصال أثناء حفظ المناطق,NotImplemented,,سلوك مستهدف
+GC08-015,الأكواد العامة,المناطق,الاسم العربي والإنجليزي في المناطق,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.AreaTest.preserveBilingualArea,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC08-016,الأكواد العامة,المناطق,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC08-017,الأكواد العامة,المناطق,تكرار اسم المناطق,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC08-018,الأكواد العامة,المناطق,نصوص خاصة وطويلة في المناطق,NotImplemented,,حد الطول يحتاج تأكيد
+GC08-019,الأكواد العامة,المناطق,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC09-001,الأكواد العامة,السائقون,فتح شاشة السائقون,NotImplemented,,سلوك مستهدف
+GC09-002,الأكواد العامة,السائقون,إضافة السائقون ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.DriverTest.addDriver,A similar code reference is not exact manual coverage
+GC09-003,الأكواد العامة,السائقون,تعديل السائقون والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.DriverTest.editDriver,A similar code reference is not exact manual coverage
+GC09-004,الأكواد العامة,السائقون,حذف السائقون غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.DriverTest.deleteDriver,A similar code reference is not exact manual coverage
+GC09-005,الأكواد العامة,السائقون,إلغاء إدخال السائقون قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.DriverTest.cancelAddDriver,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC09-006,الأكواد العامة,السائقون,إلغاء تعديل السائقون,NotImplemented,,سلوك مستهدف
+GC09-007,الأكواد العامة,السائقون,إلغاء تأكيد حذف السائقون,NotImplemented,,سلوك مستهدف
+GC09-008,الأكواد العامة,السائقون,ضغط حفظ متكرر على السائقون,NotImplemented,,سلوك مستهدف
+GC09-009,الأكواد العامة,السائقون,البحث عن سجل محدد في السائقون,NotImplemented,,مشروط بفلتر القائمة
+GC09-010,الأكواد العامة,السائقون,بحث دون نتائج في السائقون,NotImplemented,,مشروط بفلتر القائمة
+GC09-011,الأكواد العامة,السائقون,تصفح وترتيب قائمة السائقون,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC09-012,الأكواد العامة,السائقون,رفض عملية غير مصرح بها في السائقون,NotImplemented,,سلوك مستهدف
+GC09-013,الأكواد العامة,السائقون,السجل المرتبط عند محاولة الحذف في السائقون,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC09-014,الأكواد العامة,السائقون,فشل اتصال أثناء حفظ السائقون,NotImplemented,,سلوك مستهدف
+GC09-015,الأكواد العامة,السائقون,الاسم العربي والإنجليزي في السائقون,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.DriverTest.preserveBilingualDriver,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC09-016,الأكواد العامة,السائقون,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC09-017,الأكواد العامة,السائقون,تكرار اسم السائقون,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC09-018,الأكواد العامة,السائقون,نصوص خاصة وطويلة في السائقون,NotImplemented,,حد الطول يحتاج تأكيد
+GC09-019,الأكواد العامة,السائقون,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC09-020,الأكواد العامة,السائقون,إلزامية حقل المنطقة,NotImplemented,,قاعدة ظاهرة بالكود
+GC09-021,الأكواد العامة,السائقون,جوال السائق بأصفار بادئة,NotImplemented,,سيناريو أعمال مقترح
+GC09-022,الأكواد العامة,السائقون,تعديل منطقة السائق,NotImplemented,,سيناريو أعمال مقترح
+GC09-023,الأكواد العامة,السائقون,تعديل بيانات سائق مستخدم في باص,NotImplemented,,سيناريو أعمال مقترح
+GC10-001,الأكواد العامة,الباصات,فتح شاشة الباصات,NotImplemented,,سلوك مستهدف
+GC10-002,الأكواد العامة,الباصات,إضافة الباصات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.GeneralCodes.BusTest.addBus,A similar code reference is not exact manual coverage
+GC10-003,الأكواد العامة,الباصات,تعديل الباصات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.GeneralCodes.BusTest.editBus,A similar code reference is not exact manual coverage
+GC10-004,الأكواد العامة,الباصات,حذف الباصات غير مرتبط,ExistingPartialReference,EduPro.Tests.GeneralCodes.BusTest.deleteBus,A similar code reference is not exact manual coverage
+GC10-005,الأكواد العامة,الباصات,إلغاء إدخال الباصات قبل الحفظ,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.BusTest.cancelAddBus,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC10-006,الأكواد العامة,الباصات,إلغاء تعديل الباصات,NotImplemented,,سلوك مستهدف
+GC10-007,الأكواد العامة,الباصات,إلغاء تأكيد حذف الباصات,NotImplemented,,سلوك مستهدف
+GC10-008,الأكواد العامة,الباصات,ضغط حفظ متكرر على الباصات,NotImplemented,,سلوك مستهدف
+GC10-009,الأكواد العامة,الباصات,البحث عن سجل محدد في الباصات,NotImplemented,,مشروط بفلتر القائمة
+GC10-010,الأكواد العامة,الباصات,بحث دون نتائج في الباصات,NotImplemented,,مشروط بفلتر القائمة
+GC10-011,الأكواد العامة,الباصات,تصفح وترتيب قائمة الباصات,NotImplemented,,مشروط بوجود تصفح وترتيب
+GC10-012,الأكواد العامة,الباصات,رفض عملية غير مصرح بها في الباصات,NotImplemented,,سلوك مستهدف
+GC10-013,الأكواد العامة,الباصات,السجل المرتبط عند محاولة الحذف في الباصات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+GC10-014,الأكواد العامة,الباصات,فشل اتصال أثناء حفظ الباصات,NotImplemented,,سلوك مستهدف
+GC10-015,الأكواد العامة,الباصات,الاسم العربي والإنجليزي في الباصات,VerifiedCoreSteps,EduPro.Tests.GeneralCodes.BusTest.preserveBilingualBus,"18passed in sheet-general-01, remaining2passed in sheet-general-retry; does not claim untested optional language switching"
+GC10-016,الأكواد العامة,الباصات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+GC10-017,الأكواد العامة,الباصات,تكرار اسم الباصات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+GC10-018,الأكواد العامة,الباصات,نصوص خاصة وطويلة في الباصات,NotImplemented,,حد الطول يحتاج تأكيد
+GC10-019,الأكواد العامة,الباصات,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+GC10-020,الأكواد العامة,الباصات,إلزامية حقل رقم اللوحة,NotImplemented,,قاعدة ظاهرة بالكود
+GC10-021,الأكواد العامة,الباصات,إلزامية حقل السائق,NotImplemented,,قاعدة ظاهرة بالكود
+GC10-022,الأكواد العامة,الباصات,إلزامية حقل عدد الركاب,NotImplemented,,قاعدة ظاهرة بالكود
+GC10-023,الأكواد العامة,الباصات,إلزامية حقل المنطقة,NotImplemented,,قاعدة ظاهرة بالكود
+GC10-024,الأكواد العامة,الباصات,السعة صفر,NotImplemented,,الحد الأدنى للسعة يحتاج اعتماد
+GC10-025,الأكواد العامة,الباصات,السعة السالبة,NotImplemented,,سيناريو أعمال مقترح
+GC10-026,الأكواد العامة,الباصات,السعة الكسرية,NotImplemented,,سيناريو أعمال مقترح
+GC10-027,الأكواد العامة,الباصات,تغيير المنطقة بعد اختيار سائق,NotImplemented,,تبعية السائق للمنطقة تحتاج اعتماد
+GC10-028,الأكواد العامة,الباصات,تاريخ انتهاء التأمين والفحص,NotImplemented,,سياسة انتهاء مستندات الباص تحتاج اعتماد
+GC10-029,الأكواد العامة,الباصات,لوحة مكررة,NotImplemented,,تفرد اللوحة يحتاج اعتماد
+SC01-001,بيانات المدرسة,الجنسيات,فتح شاشة الجنسيات,NotImplemented,,سلوك مستهدف
+SC01-002,بيانات المدرسة,الجنسيات,إضافة الجنسيات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.NationalityTest.addNationality,A similar code reference is not exact manual coverage
+SC01-003,بيانات المدرسة,الجنسيات,تعديل الجنسيات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.NationalityTest.editNationality,A similar code reference is not exact manual coverage
+SC01-004,بيانات المدرسة,الجنسيات,حذف الجنسيات غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.NationalityTest.deleteNationality,A similar code reference is not exact manual coverage
+SC01-005,بيانات المدرسة,الجنسيات,إلغاء إدخال الجنسيات قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC01-006,بيانات المدرسة,الجنسيات,إلغاء تعديل الجنسيات,NotImplemented,,سلوك مستهدف
+SC01-007,بيانات المدرسة,الجنسيات,إلغاء تأكيد حذف الجنسيات,NotImplemented,,سلوك مستهدف
+SC01-008,بيانات المدرسة,الجنسيات,ضغط حفظ متكرر على الجنسيات,NotImplemented,,سلوك مستهدف
+SC01-009,بيانات المدرسة,الجنسيات,البحث عن سجل محدد في الجنسيات,NotImplemented,,مشروط بفلتر القائمة
+SC01-010,بيانات المدرسة,الجنسيات,بحث دون نتائج في الجنسيات,NotImplemented,,مشروط بفلتر القائمة
+SC01-011,بيانات المدرسة,الجنسيات,تصفح وترتيب قائمة الجنسيات,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC01-012,بيانات المدرسة,الجنسيات,رفض عملية غير مصرح بها في الجنسيات,NotImplemented,,سلوك مستهدف
+SC01-013,بيانات المدرسة,الجنسيات,السجل المرتبط عند محاولة الحذف في الجنسيات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC01-014,بيانات المدرسة,الجنسيات,فشل اتصال أثناء حفظ الجنسيات,NotImplemented,,سلوك مستهدف
+SC01-015,بيانات المدرسة,الجنسيات,الاسم العربي والإنجليزي في الجنسيات,NotImplemented,,سلوك مستهدف
+SC01-016,بيانات المدرسة,الجنسيات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC01-017,بيانات المدرسة,الجنسيات,تكرار اسم الجنسيات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC01-018,بيانات المدرسة,الجنسيات,نصوص خاصة وطويلة في الجنسيات,NotImplemented,,حد الطول يحتاج تأكيد
+SC01-019,بيانات المدرسة,الجنسيات,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+SC02-001,بيانات المدرسة,حالات الطلاب,فتح شاشة حالات الطلاب,NotImplemented,,سلوك مستهدف
+SC02-002,بيانات المدرسة,حالات الطلاب,إضافة حالات الطلاب ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.StudentStatusTest.addStudentStatus,A similar code reference is not exact manual coverage
+SC02-003,بيانات المدرسة,حالات الطلاب,تعديل حالات الطلاب والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.StudentStatusTest.editStudentStatus,A similar code reference is not exact manual coverage
+SC02-004,بيانات المدرسة,حالات الطلاب,حذف حالات الطلاب غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.StudentStatusTest.deleteStudentStatus,A similar code reference is not exact manual coverage
+SC02-005,بيانات المدرسة,حالات الطلاب,إلغاء إدخال حالات الطلاب قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC02-006,بيانات المدرسة,حالات الطلاب,إلغاء تعديل حالات الطلاب,NotImplemented,,سلوك مستهدف
+SC02-007,بيانات المدرسة,حالات الطلاب,إلغاء تأكيد حذف حالات الطلاب,NotImplemented,,سلوك مستهدف
+SC02-008,بيانات المدرسة,حالات الطلاب,ضغط حفظ متكرر على حالات الطلاب,NotImplemented,,سلوك مستهدف
+SC02-009,بيانات المدرسة,حالات الطلاب,البحث عن سجل محدد في حالات الطلاب,NotImplemented,,مشروط بفلتر القائمة
+SC02-010,بيانات المدرسة,حالات الطلاب,بحث دون نتائج في حالات الطلاب,NotImplemented,,مشروط بفلتر القائمة
+SC02-011,بيانات المدرسة,حالات الطلاب,تصفح وترتيب قائمة حالات الطلاب,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC02-012,بيانات المدرسة,حالات الطلاب,رفض عملية غير مصرح بها في حالات الطلاب,NotImplemented,,سلوك مستهدف
+SC02-013,بيانات المدرسة,حالات الطلاب,السجل المرتبط عند محاولة الحذف في حالات الطلاب,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC02-014,بيانات المدرسة,حالات الطلاب,فشل اتصال أثناء حفظ حالات الطلاب,NotImplemented,,سلوك مستهدف
+SC02-015,بيانات المدرسة,حالات الطلاب,الاسم العربي والإنجليزي في حالات الطلاب,NotImplemented,,سلوك مستهدف
+SC02-016,بيانات المدرسة,حالات الطلاب,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC02-017,بيانات المدرسة,حالات الطلاب,تكرار اسم حالات الطلاب,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC02-018,بيانات المدرسة,حالات الطلاب,نصوص خاصة وطويلة في حالات الطلاب,NotImplemented,,حد الطول يحتاج تأكيد
+SC02-019,بيانات المدرسة,حالات الطلاب,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+SC03-001,بيانات المدرسة,تصنيف الخدمات,فتح شاشة تصنيف الخدمات,NotImplemented,,سلوك مستهدف
+SC03-002,بيانات المدرسة,تصنيف الخدمات,إضافة تصنيف الخدمات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.ServiceCategoryTest.addServiceCategory,A similar code reference is not exact manual coverage
+SC03-003,بيانات المدرسة,تصنيف الخدمات,تعديل تصنيف الخدمات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.ServiceCategoryTest.editServiceCategory,A similar code reference is not exact manual coverage
+SC03-004,بيانات المدرسة,تصنيف الخدمات,حذف تصنيف الخدمات غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.ServiceCategoryTest.deleteServiceCategory,A similar code reference is not exact manual coverage
+SC03-005,بيانات المدرسة,تصنيف الخدمات,إلغاء إدخال تصنيف الخدمات قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC03-006,بيانات المدرسة,تصنيف الخدمات,إلغاء تعديل تصنيف الخدمات,NotImplemented,,سلوك مستهدف
+SC03-007,بيانات المدرسة,تصنيف الخدمات,إلغاء تأكيد حذف تصنيف الخدمات,NotImplemented,,سلوك مستهدف
+SC03-008,بيانات المدرسة,تصنيف الخدمات,ضغط حفظ متكرر على تصنيف الخدمات,NotImplemented,,سلوك مستهدف
+SC03-009,بيانات المدرسة,تصنيف الخدمات,البحث عن سجل محدد في تصنيف الخدمات,NotImplemented,,مشروط بفلتر القائمة
+SC03-010,بيانات المدرسة,تصنيف الخدمات,بحث دون نتائج في تصنيف الخدمات,NotImplemented,,مشروط بفلتر القائمة
+SC03-011,بيانات المدرسة,تصنيف الخدمات,تصفح وترتيب قائمة تصنيف الخدمات,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC03-012,بيانات المدرسة,تصنيف الخدمات,رفض عملية غير مصرح بها في تصنيف الخدمات,NotImplemented,,سلوك مستهدف
+SC03-013,بيانات المدرسة,تصنيف الخدمات,السجل المرتبط عند محاولة الحذف في تصنيف الخدمات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC03-014,بيانات المدرسة,تصنيف الخدمات,فشل اتصال أثناء حفظ تصنيف الخدمات,NotImplemented,,سلوك مستهدف
+SC03-015,بيانات المدرسة,تصنيف الخدمات,الاسم العربي والإنجليزي في تصنيف الخدمات,NotImplemented,,سلوك مستهدف
+SC03-016,بيانات المدرسة,تصنيف الخدمات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC03-017,بيانات المدرسة,تصنيف الخدمات,تكرار اسم تصنيف الخدمات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC03-018,بيانات المدرسة,تصنيف الخدمات,نصوص خاصة وطويلة في تصنيف الخدمات,NotImplemented,,حد الطول يحتاج تأكيد
+SC03-019,بيانات المدرسة,تصنيف الخدمات,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+SC04-001,بيانات المدرسة,الخدمات,فتح شاشة الخدمات,NotImplemented,,سلوك مستهدف
+SC04-002,بيانات المدرسة,الخدمات,إضافة الخدمات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.ServiceTest.addService,A similar code reference is not exact manual coverage
+SC04-003,بيانات المدرسة,الخدمات,تعديل الخدمات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.ServiceTest.editService,A similar code reference is not exact manual coverage
+SC04-004,بيانات المدرسة,الخدمات,حذف الخدمات غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.ServiceTest.deleteService,A similar code reference is not exact manual coverage
+SC04-005,بيانات المدرسة,الخدمات,إلغاء إدخال الخدمات قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC04-006,بيانات المدرسة,الخدمات,إلغاء تعديل الخدمات,NotImplemented,,سلوك مستهدف
+SC04-007,بيانات المدرسة,الخدمات,إلغاء تأكيد حذف الخدمات,NotImplemented,,سلوك مستهدف
+SC04-008,بيانات المدرسة,الخدمات,ضغط حفظ متكرر على الخدمات,NotImplemented,,سلوك مستهدف
+SC04-009,بيانات المدرسة,الخدمات,البحث عن سجل محدد في الخدمات,NotImplemented,,مشروط بفلتر القائمة
+SC04-010,بيانات المدرسة,الخدمات,بحث دون نتائج في الخدمات,NotImplemented,,مشروط بفلتر القائمة
+SC04-011,بيانات المدرسة,الخدمات,تصفح وترتيب قائمة الخدمات,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC04-012,بيانات المدرسة,الخدمات,رفض عملية غير مصرح بها في الخدمات,NotImplemented,,سلوك مستهدف
+SC04-013,بيانات المدرسة,الخدمات,السجل المرتبط عند محاولة الحذف في الخدمات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC04-014,بيانات المدرسة,الخدمات,فشل اتصال أثناء حفظ الخدمات,NotImplemented,,سلوك مستهدف
+SC04-015,بيانات المدرسة,الخدمات,الاسم العربي والإنجليزي في الخدمات,NotImplemented,,سلوك مستهدف
+SC04-016,بيانات المدرسة,الخدمات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC04-017,بيانات المدرسة,الخدمات,تكرار اسم الخدمات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC04-018,بيانات المدرسة,الخدمات,نصوص خاصة وطويلة في الخدمات,NotImplemented,,حد الطول يحتاج تأكيد
+SC04-019,بيانات المدرسة,الخدمات,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+SC04-020,بيانات المدرسة,الخدمات,إلزامية حقل رسوم الخدمة,NotImplemented,,قاعدة ظاهرة بالكود
+SC04-021,بيانات المدرسة,الخدمات,إلزامية حقل تصنيف الخدمة,NotImplemented,,قاعدة ظاهرة بالكود
+SC04-022,بيانات المدرسة,الخدمات,رسوم خدمة موجبة,NotImplemented,,سيناريو أعمال مقترح
+SC04-023,بيانات المدرسة,الخدمات,رسوم خدمة سالبة,NotImplemented,,سيناريو أعمال مقترح
+SC04-024,بيانات المدرسة,الخدمات,رسوم بصفر,NotImplemented,,الخدمة المجانية تحتاج اعتماد
+SC04-025,بيانات المدرسة,الخدمات,دقة رسوم الخدمة,NotImplemented,,عدد المنازل المالية يحتاج اعتماد
+SC04-026,بيانات المدرسة,الخدمات,تعديل السعر بعد إصدار فاتورة,NotImplemented,,سياسة تثبيت السعر تحتاج اعتماد
+SC04-027,بيانات المدرسة,الخدمات,خدمة خاضعة وغير خاضعة للضريبة,NotImplemented,,يحتاج إعداد ضريبي معتمد
+SC05-001,بيانات المدرسة,المراحل,فتح شاشة المراحل,NotImplemented,,سلوك مستهدف
+SC05-002,بيانات المدرسة,المراحل,إضافة المراحل ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.StageTest.addStage,A similar code reference is not exact manual coverage
+SC05-003,بيانات المدرسة,المراحل,تعديل المراحل والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.StageTest.editStage,A similar code reference is not exact manual coverage
+SC05-004,بيانات المدرسة,المراحل,حذف المراحل غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.StageTest.deleteStage,A similar code reference is not exact manual coverage
+SC05-005,بيانات المدرسة,المراحل,إلغاء إدخال المراحل قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC05-006,بيانات المدرسة,المراحل,إلغاء تعديل المراحل,NotImplemented,,سلوك مستهدف
+SC05-007,بيانات المدرسة,المراحل,إلغاء تأكيد حذف المراحل,NotImplemented,,سلوك مستهدف
+SC05-008,بيانات المدرسة,المراحل,ضغط حفظ متكرر على المراحل,NotImplemented,,سلوك مستهدف
+SC05-009,بيانات المدرسة,المراحل,البحث عن سجل محدد في المراحل,NotImplemented,,مشروط بفلتر القائمة
+SC05-010,بيانات المدرسة,المراحل,بحث دون نتائج في المراحل,NotImplemented,,مشروط بفلتر القائمة
+SC05-011,بيانات المدرسة,المراحل,تصفح وترتيب قائمة المراحل,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC05-012,بيانات المدرسة,المراحل,رفض عملية غير مصرح بها في المراحل,NotImplemented,,سلوك مستهدف
+SC05-013,بيانات المدرسة,المراحل,السجل المرتبط عند محاولة الحذف في المراحل,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC05-014,بيانات المدرسة,المراحل,فشل اتصال أثناء حفظ المراحل,NotImplemented,,سلوك مستهدف
+SC05-015,بيانات المدرسة,المراحل,الاسم العربي والإنجليزي في المراحل,NotImplemented,,سلوك مستهدف
+SC05-016,بيانات المدرسة,المراحل,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC05-017,بيانات المدرسة,المراحل,تكرار اسم المراحل,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC05-018,بيانات المدرسة,المراحل,نصوص خاصة وطويلة في المراحل,NotImplemented,,حد الطول يحتاج تأكيد
+SC05-019,بيانات المدرسة,المراحل,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+SC05-020,بيانات المدرسة,المراحل,إلزامية حقل عدد الصفوف,NotImplemented,,قاعدة ظاهرة بالكود
+SC05-021,بيانات المدرسة,المراحل,عدد الصفوف عدد صحيح موجب,NotImplemented,,سيناريو أعمال مقترح
+SC05-022,بيانات المدرسة,المراحل,عدد الصفوف سالب أو كسر,NotImplemented,,سيناريو أعمال مقترح
+SC05-023,بيانات المدرسة,المراحل,تغيير عدد الصفوف مع روابط قائمة,NotImplemented,,سياسة سعة المرحلة تحتاج اعتماد
+SC06-001,بيانات المدرسة,الصفوف,فتح شاشة الصفوف,NotImplemented,,سلوك مستهدف
+SC06-002,بيانات المدرسة,الصفوف,إضافة الصفوف ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.RowTest.addRow,A similar code reference is not exact manual coverage
+SC06-003,بيانات المدرسة,الصفوف,تعديل الصفوف والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.RowTest.editRow,A similar code reference is not exact manual coverage
+SC06-004,بيانات المدرسة,الصفوف,حذف الصفوف غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.RowTest.deleteRow,A similar code reference is not exact manual coverage
+SC06-005,بيانات المدرسة,الصفوف,إلغاء إدخال الصفوف قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC06-006,بيانات المدرسة,الصفوف,إلغاء تعديل الصفوف,NotImplemented,,سلوك مستهدف
+SC06-007,بيانات المدرسة,الصفوف,إلغاء تأكيد حذف الصفوف,NotImplemented,,سلوك مستهدف
+SC06-008,بيانات المدرسة,الصفوف,ضغط حفظ متكرر على الصفوف,NotImplemented,,سلوك مستهدف
+SC06-009,بيانات المدرسة,الصفوف,البحث عن سجل محدد في الصفوف,NotImplemented,,مشروط بفلتر القائمة
+SC06-010,بيانات المدرسة,الصفوف,بحث دون نتائج في الصفوف,NotImplemented,,مشروط بفلتر القائمة
+SC06-011,بيانات المدرسة,الصفوف,تصفح وترتيب قائمة الصفوف,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC06-012,بيانات المدرسة,الصفوف,رفض عملية غير مصرح بها في الصفوف,NotImplemented,,سلوك مستهدف
+SC06-013,بيانات المدرسة,الصفوف,السجل المرتبط عند محاولة الحذف في الصفوف,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC06-014,بيانات المدرسة,الصفوف,فشل اتصال أثناء حفظ الصفوف,NotImplemented,,سلوك مستهدف
+SC06-015,بيانات المدرسة,الصفوف,الاسم العربي والإنجليزي في الصفوف,NotImplemented,,سلوك مستهدف
+SC06-016,بيانات المدرسة,الصفوف,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC06-017,بيانات المدرسة,الصفوف,تكرار اسم الصفوف,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC06-018,بيانات المدرسة,الصفوف,نصوص خاصة وطويلة في الصفوف,NotImplemented,,حد الطول يحتاج تأكيد
+SC06-019,بيانات المدرسة,الصفوف,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+SC06-020,بيانات المدرسة,الصفوف,إلزامية حقل المرحلة,NotImplemented,,قاعدة ظاهرة بالكود
+SC06-021,بيانات المدرسة,الصفوف,الصف تابع للمرحلة الصحيحة,NotImplemented,,سيناريو أعمال مقترح
+SC06-022,بيانات المدرسة,الصفوف,تغيير المرحلة لصف مرتبط بفصل,NotImplemented,,سياسة نقل الصف تحتاج اعتماد
+SC06-023,بيانات المدرسة,الصفوف,الصف التالي,NotImplemented,,قواعد ترقية الصفوف تحتاج اعتماد
+SC07-001,بيانات المدرسة,الفصول,فتح شاشة الفصول,NotImplemented,,سلوك مستهدف
+SC07-002,بيانات المدرسة,الفصول,إضافة الفصول ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.ClassroomTest.addClassroom,A similar code reference is not exact manual coverage
+SC07-003,بيانات المدرسة,الفصول,تعديل الفصول والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.ClassroomTest.editClassroom,A similar code reference is not exact manual coverage
+SC07-004,بيانات المدرسة,الفصول,حذف الفصول غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.ClassroomTest.deleteClassroom,A similar code reference is not exact manual coverage
+SC07-005,بيانات المدرسة,الفصول,إلغاء إدخال الفصول قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC07-006,بيانات المدرسة,الفصول,إلغاء تعديل الفصول,NotImplemented,,سلوك مستهدف
+SC07-007,بيانات المدرسة,الفصول,إلغاء تأكيد حذف الفصول,NotImplemented,,سلوك مستهدف
+SC07-008,بيانات المدرسة,الفصول,ضغط حفظ متكرر على الفصول,NotImplemented,,سلوك مستهدف
+SC07-009,بيانات المدرسة,الفصول,البحث عن سجل محدد في الفصول,NotImplemented,,مشروط بفلتر القائمة
+SC07-010,بيانات المدرسة,الفصول,بحث دون نتائج في الفصول,NotImplemented,,مشروط بفلتر القائمة
+SC07-011,بيانات المدرسة,الفصول,تصفح وترتيب قائمة الفصول,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC07-012,بيانات المدرسة,الفصول,رفض عملية غير مصرح بها في الفصول,NotImplemented,,سلوك مستهدف
+SC07-013,بيانات المدرسة,الفصول,السجل المرتبط عند محاولة الحذف في الفصول,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC07-014,بيانات المدرسة,الفصول,فشل اتصال أثناء حفظ الفصول,NotImplemented,,سلوك مستهدف
+SC07-015,بيانات المدرسة,الفصول,الاسم العربي والإنجليزي في الفصول,NotImplemented,,سلوك مستهدف
+SC07-016,بيانات المدرسة,الفصول,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC07-017,بيانات المدرسة,الفصول,تكرار اسم الفصول,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC07-018,بيانات المدرسة,الفصول,نصوص خاصة وطويلة في الفصول,NotImplemented,,حد الطول يحتاج تأكيد
+SC07-019,بيانات المدرسة,الفصول,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+SC07-020,بيانات المدرسة,الفصول,إلزامية حقل المرحلة,NotImplemented,,قاعدة ظاهرة بالكود
+SC07-021,بيانات المدرسة,الفصول,إلزامية حقل الصف,NotImplemented,,قاعدة ظاهرة بالكود
+SC07-022,بيانات المدرسة,الفصول,إلزامية حقل سعة الفصل,NotImplemented,,قاعدة ظاهرة بالكود
+SC07-023,بيانات المدرسة,الفصول,فلترة الصف حسب المرحلة,NotImplemented,,سيناريو أعمال مقترح
+SC07-024,بيانات المدرسة,الفصول,تغيير المرحلة بعد الصف,NotImplemented,,سيناريو أعمال مقترح
+SC07-025,بيانات المدرسة,الفصول,سعة الفصل سالبة أو كسر,NotImplemented,,سيناريو أعمال مقترح
+SC07-026,بيانات المدرسة,الفصول,تجاوز سعة الفصل عند تسجيل طالب,NotImplemented,,سياسة تجاوز السعة تحتاج اعتماد
+SC07-027,بيانات المدرسة,الفصول,الفصل التالي,NotImplemented,,سياسة الفصل التالي تحتاج اعتماد
+SC08-001,بيانات المدرسة,ولي الأمر,فتح شاشة ولي الأمر,NotImplemented,,سلوك مستهدف
+SC08-002,بيانات المدرسة,ولي الأمر,إضافة ولي الأمر ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.GuardianTest.addGuardian,A similar code reference is not exact manual coverage
+SC08-003,بيانات المدرسة,ولي الأمر,تعديل ولي الأمر والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.GuardianTest.editGuardian,A similar code reference is not exact manual coverage
+SC08-004,بيانات المدرسة,ولي الأمر,حذف ولي الأمر غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.GuardianTest.deleteGuardian,A similar code reference is not exact manual coverage
+SC08-005,بيانات المدرسة,ولي الأمر,إلغاء إدخال ولي الأمر قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC08-006,بيانات المدرسة,ولي الأمر,إلغاء تعديل ولي الأمر,NotImplemented,,سلوك مستهدف
+SC08-007,بيانات المدرسة,ولي الأمر,إلغاء تأكيد حذف ولي الأمر,NotImplemented,,سلوك مستهدف
+SC08-008,بيانات المدرسة,ولي الأمر,ضغط حفظ متكرر على ولي الأمر,NotImplemented,,سلوك مستهدف
+SC08-009,بيانات المدرسة,ولي الأمر,البحث عن سجل محدد في ولي الأمر,NotImplemented,,مشروط بفلتر القائمة
+SC08-010,بيانات المدرسة,ولي الأمر,بحث دون نتائج في ولي الأمر,NotImplemented,,مشروط بفلتر القائمة
+SC08-011,بيانات المدرسة,ولي الأمر,تصفح وترتيب قائمة ولي الأمر,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC08-012,بيانات المدرسة,ولي الأمر,رفض عملية غير مصرح بها في ولي الأمر,NotImplemented,,سلوك مستهدف
+SC08-013,بيانات المدرسة,ولي الأمر,السجل المرتبط عند محاولة الحذف في ولي الأمر,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC08-014,بيانات المدرسة,ولي الأمر,فشل اتصال أثناء حفظ ولي الأمر,NotImplemented,,سلوك مستهدف
+SC08-015,بيانات المدرسة,ولي الأمر,الاسم العربي والإنجليزي في ولي الأمر,NotImplemented,,سلوك مستهدف
+SC08-016,بيانات المدرسة,ولي الأمر,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC08-017,بيانات المدرسة,ولي الأمر,تكرار اسم ولي الأمر,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC08-018,بيانات المدرسة,ولي الأمر,نصوص خاصة وطويلة في ولي الأمر,NotImplemented,,حد الطول يحتاج تأكيد
+SC08-019,بيانات المدرسة,ولي الأمر,إلزامية حقل اسم الأب,NotImplemented,,قاعدة ظاهرة بالكود
+SC08-020,بيانات المدرسة,ولي الأمر,إلزامية حقل رقم الهوية,NotImplemented,,قاعدة ظاهرة بالكود
+SC08-021,بيانات المدرسة,ولي الأمر,حروف أو كسور في رقم الهوية,NotImplemented,,قاعدة integer ظاهرة بالكود
+SC08-022,بيانات المدرسة,ولي الأمر,صيغة البريد الإلكتروني غير صحيحة,NotImplemented,,قاعدة email ظاهرة بالكود
+SC08-023,بيانات المدرسة,ولي الأمر,إلزامية حقل الجنسية,NotImplemented,,قاعدة ظاهرة بالكود
+SC08-024,بيانات المدرسة,ولي الأمر,ولي أمر بهوية وجنسية صحيحتين,NotImplemented,,سيناريو أعمال مقترح
+SC08-025,بيانات المدرسة,ولي الأمر,تكرار هوية ولي الأمر,NotImplemented,,تفرد الهوية يحتاج اعتماد
+SC08-026,بيانات المدرسة,ولي الأمر,أكثر من طالب لنفس ولي الأمر,NotImplemented,,سيناريو أعمال مقترح
+SC08-027,بيانات المدرسة,ولي الأمر,تعديل جوال ولي الأمر,NotImplemented,,عرض البيانات التاريخية يحتاج اعتماد
+SC08-028,بيانات المدرسة,ولي الأمر,حقول الأم مستقلة عن الأب,NotImplemented,,سيناريو أعمال مقترح
+SC08-029,بيانات المدرسة,ولي الأمر,معلومات العنوان,NotImplemented,,سيناريو أعمال مقترح
+SC08-030,بيانات المدرسة,ولي الأمر,تاريخ ميلاد مستقبلي,NotImplemented,,التحقق العمري يحتاج اعتماد
+SC08-031,بيانات المدرسة,ولي الأمر,تغيير نوع الهوية,NotImplemented,,صيغة الهوية حسب النوع تحتاج اعتماد
+SC09-001,بيانات المدرسة,الطلاب,فتح شاشة الطلاب,NotImplemented,,سلوك مستهدف
+SC09-002,بيانات المدرسة,الطلاب,إضافة الطلاب ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.SchoolData.StudentTest.addStudent,A similar code reference is not exact manual coverage
+SC09-003,بيانات المدرسة,الطلاب,تعديل الطلاب والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.SchoolData.StudentTest.editStudent,A similar code reference is not exact manual coverage
+SC09-004,بيانات المدرسة,الطلاب,حذف الطلاب غير مرتبط,ExistingPartialReference,EduPro.Tests.SchoolData.StudentTest.deleteStudent,A similar code reference is not exact manual coverage
+SC09-005,بيانات المدرسة,الطلاب,إلغاء إدخال الطلاب قبل الحفظ,NotImplemented,,سلوك مستهدف
+SC09-006,بيانات المدرسة,الطلاب,إلغاء تعديل الطلاب,NotImplemented,,سلوك مستهدف
+SC09-007,بيانات المدرسة,الطلاب,إلغاء تأكيد حذف الطلاب,NotImplemented,,سلوك مستهدف
+SC09-008,بيانات المدرسة,الطلاب,ضغط حفظ متكرر على الطلاب,NotImplemented,,سلوك مستهدف
+SC09-009,بيانات المدرسة,الطلاب,البحث عن سجل محدد في الطلاب,NotImplemented,,مشروط بفلتر القائمة
+SC09-010,بيانات المدرسة,الطلاب,بحث دون نتائج في الطلاب,NotImplemented,,مشروط بفلتر القائمة
+SC09-011,بيانات المدرسة,الطلاب,تصفح وترتيب قائمة الطلاب,NotImplemented,,مشروط بوجود تصفح وترتيب
+SC09-012,بيانات المدرسة,الطلاب,رفض عملية غير مصرح بها في الطلاب,NotImplemented,,سلوك مستهدف
+SC09-013,بيانات المدرسة,الطلاب,السجل المرتبط عند محاولة الحذف في الطلاب,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+SC09-014,بيانات المدرسة,الطلاب,فشل اتصال أثناء حفظ الطلاب,NotImplemented,,سلوك مستهدف
+SC09-015,بيانات المدرسة,الطلاب,الاسم العربي والإنجليزي في الطلاب,NotImplemented,,سلوك مستهدف
+SC09-016,بيانات المدرسة,الطلاب,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+SC09-017,بيانات المدرسة,الطلاب,تكرار اسم الطلاب,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+SC09-018,بيانات المدرسة,الطلاب,نصوص خاصة وطويلة في الطلاب,NotImplemented,,حد الطول يحتاج تأكيد
+SC09-019,بيانات المدرسة,الطلاب,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+SC09-020,بيانات المدرسة,الطلاب,إلزامية حقل الجوال,NotImplemented,,قاعدة ظاهرة بالكود
+SC09-021,بيانات المدرسة,الطلاب,طول الجوال: 9 خانات,NotImplemented,,قاعدة طول10 ظاهرة بالكود
+SC09-022,بيانات المدرسة,الطلاب,طول الجوال: 10 خانات,NotImplemented,,قاعدة طول10 ظاهرة بالكود
+SC09-023,بيانات المدرسة,الطلاب,طول الجوال: 11 خانات,NotImplemented,,قاعدة طول10 ظاهرة بالكود
+SC09-024,بيانات المدرسة,الطلاب,إلزامية حقل الجنسية,NotImplemented,,قاعدة ظاهرة بالكود
+SC09-025,بيانات المدرسة,الطلاب,إلزامية حقل theCompanyName,NotImplemented,,قاعدة ظاهرة بالكود
+SC09-026,بيانات المدرسة,الطلاب,مرحلة وصف وفصل متسقة,NotImplemented,,سيناريو أعمال مقترح
+SC09-027,بيانات المدرسة,الطلاب,تغيير مرحلة طالب بعد اختيار الفصل,NotImplemented,,سيناريو أعمال مقترح
+SC09-028,بيانات المدرسة,الطلاب,تغيير الصف يمسح الفصل غير المناسب,NotImplemented,,سيناريو أعمال مقترح
+SC09-029,بيانات المدرسة,الطلاب,اختيار ولي أمر بالاسم المتشابه,NotImplemented,,سيناريو أعمال مقترح
+SC09-030,بيانات المدرسة,الطلاب,تاريخ ميلاد الطالب مستقبلي,NotImplemented,,قاعدة تاريخ الميلاد تحتاج اعتماد
+SC09-031,بيانات المدرسة,الطلاب,تاريخ التسجيل قبل الميلاد,NotImplemented,,قواعد التسجيل تحتاج اعتماد
+SC09-032,بيانات المدرسة,الطلاب,طالب دون هوية,NotImplemented,,لوحظ وجود تحذير هوية في التشغيل السابق
+SC09-033,بيانات المدرسة,الطلاب,هوية طالب مكررة,NotImplemented,,تفرد هوية الطالب يحتاج اعتماد
+SC09-034,بيانات المدرسة,الطلاب,رصيد سابق صفر وموجب,NotImplemented,,سياسة الرصيد السابق تحتاج اعتماد
+SC09-035,بيانات المدرسة,الطلاب,حالة طالب موقوف وتاريخ الإيقاف,NotImplemented,,سياسة الإيقاف تحتاج اعتماد
+SC09-036,بيانات المدرسة,الطلاب,خدمات متعددة للطالب,NotImplemented,,سيناريو أعمال مقترح
+SC09-037,بيانات المدرسة,الطلاب,إزالة خدمة واحدة من الطالب,NotImplemented,,سياسة إزالة الخدمة المرتبطة تحتاج اعتماد
+SC09-038,بيانات المدرسة,الطلاب,خصم مخصص لطالب,NotImplemented,,تطبيق الخصم يحتاج اعتماد
+SC09-039,بيانات المدرسة,الطلاب,بيانات النقل المدرسي,NotImplemented,,مشروط بتفعيل النقل
+SC09-040,بيانات المدرسة,الطلاب,معلومات صحية وسلوكية اختبارية,NotImplemented,,الصلاحيات التفصيلية تحتاج اعتماد
+SC09-041,بيانات المدرسة,الطلاب,بيانات جهة الفاتورة للشركة,NotImplemented,,مشروط بوجود وضع الشركة
+SC09-042,بيانات المدرسة,الطلاب,صفر في أرقام غير كمية,NotImplemented,,سيناريو أعمال مقترح
+IT01-001,الأصناف,الوحدات,فتح شاشة الوحدات,NotImplemented,,سلوك مستهدف
+IT01-002,الأصناف,الوحدات,إضافة الوحدات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.Items.UnitTest.addUnit,A similar code reference is not exact manual coverage
+IT01-003,الأصناف,الوحدات,تعديل الوحدات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.Items.UnitTest.editUnit,A similar code reference is not exact manual coverage
+IT01-004,الأصناف,الوحدات,حذف الوحدات غير مرتبط,ExistingPartialReference,EduPro.Tests.Items.UnitTest.deleteUnit,A similar code reference is not exact manual coverage
+IT01-005,الأصناف,الوحدات,إلغاء إدخال الوحدات قبل الحفظ,NotImplemented,,سلوك مستهدف
+IT01-006,الأصناف,الوحدات,إلغاء تعديل الوحدات,NotImplemented,,سلوك مستهدف
+IT01-007,الأصناف,الوحدات,إلغاء تأكيد حذف الوحدات,NotImplemented,,سلوك مستهدف
+IT01-008,الأصناف,الوحدات,ضغط حفظ متكرر على الوحدات,NotImplemented,,سلوك مستهدف
+IT01-009,الأصناف,الوحدات,البحث عن سجل محدد في الوحدات,NotImplemented,,مشروط بفلتر القائمة
+IT01-010,الأصناف,الوحدات,بحث دون نتائج في الوحدات,NotImplemented,,مشروط بفلتر القائمة
+IT01-011,الأصناف,الوحدات,تصفح وترتيب قائمة الوحدات,NotImplemented,,مشروط بوجود تصفح وترتيب
+IT01-012,الأصناف,الوحدات,رفض عملية غير مصرح بها في الوحدات,NotImplemented,,سلوك مستهدف
+IT01-013,الأصناف,الوحدات,السجل المرتبط عند محاولة الحذف في الوحدات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+IT01-014,الأصناف,الوحدات,فشل اتصال أثناء حفظ الوحدات,NotImplemented,,سلوك مستهدف
+IT01-015,الأصناف,الوحدات,الاسم العربي والإنجليزي في الوحدات,NotImplemented,,سلوك مستهدف
+IT01-016,الأصناف,الوحدات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+IT01-017,الأصناف,الوحدات,تكرار اسم الوحدات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+IT01-018,الأصناف,الوحدات,نصوص خاصة وطويلة في الوحدات,NotImplemented,,حد الطول يحتاج تأكيد
+IT01-019,الأصناف,الوحدات,وحدة باسم عربي وإنجليزي,NotImplemented,,سيناريو أعمال مقترح
+IT01-020,الأصناف,الوحدات,وحدة مستخدمة في صنف,NotImplemented,,سيناريو أعمال مقترح
+IT01-021,الأصناف,الوحدات,تمييز وحدتين متشابهتين,NotImplemented,,سيناريو أعمال مقترح
+IT02-001,الأصناف,فئات الأصناف,فتح شاشة فئات الأصناف,NotImplemented,,سلوك مستهدف
+IT02-002,الأصناف,فئات الأصناف,إضافة فئات الأصناف ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.Items.ItemCategoryTest.addItemCategory,A similar code reference is not exact manual coverage
+IT02-003,الأصناف,فئات الأصناف,تعديل فئات الأصناف والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.Items.ItemCategoryTest.editItemCategory,A similar code reference is not exact manual coverage
+IT02-004,الأصناف,فئات الأصناف,حذف فئات الأصناف غير مرتبط,ExistingPartialReference,EduPro.Tests.Items.ItemCategoryTest.deleteItemCategory,A similar code reference is not exact manual coverage
+IT02-005,الأصناف,فئات الأصناف,إلغاء إدخال فئات الأصناف قبل الحفظ,NotImplemented,,سلوك مستهدف
+IT02-006,الأصناف,فئات الأصناف,إلغاء تعديل فئات الأصناف,NotImplemented,,سلوك مستهدف
+IT02-007,الأصناف,فئات الأصناف,إلغاء تأكيد حذف فئات الأصناف,NotImplemented,,سلوك مستهدف
+IT02-008,الأصناف,فئات الأصناف,ضغط حفظ متكرر على فئات الأصناف,NotImplemented,,سلوك مستهدف
+IT02-009,الأصناف,فئات الأصناف,البحث عن سجل محدد في فئات الأصناف,NotImplemented,,مشروط بفلتر القائمة
+IT02-010,الأصناف,فئات الأصناف,بحث دون نتائج في فئات الأصناف,NotImplemented,,مشروط بفلتر القائمة
+IT02-011,الأصناف,فئات الأصناف,تصفح وترتيب قائمة فئات الأصناف,NotImplemented,,مشروط بوجود تصفح وترتيب
+IT02-012,الأصناف,فئات الأصناف,رفض عملية غير مصرح بها في فئات الأصناف,NotImplemented,,سلوك مستهدف
+IT02-013,الأصناف,فئات الأصناف,السجل المرتبط عند محاولة الحذف في فئات الأصناف,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+IT02-014,الأصناف,فئات الأصناف,فشل اتصال أثناء حفظ فئات الأصناف,NotImplemented,,سلوك مستهدف
+IT02-015,الأصناف,فئات الأصناف,الاسم العربي والإنجليزي في فئات الأصناف,NotImplemented,,سلوك مستهدف
+IT02-016,الأصناف,فئات الأصناف,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+IT02-017,الأصناف,فئات الأصناف,تكرار اسم فئات الأصناف,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+IT02-018,الأصناف,فئات الأصناف,نصوص خاصة وطويلة في فئات الأصناف,NotImplemented,,حد الطول يحتاج تأكيد
+IT02-019,الأصناف,فئات الأصناف,فئة رئيسية وفرعية,NotImplemented,,مشروط بحقل الفئة الرئيسية
+IT02-020,الأصناف,فئات الأصناف,فئة أب تساوي نفسها,NotImplemented,,سياسة التسلسل تحتاج اعتماد
+IT02-021,الأصناف,فئات الأصناف,تغيير فئة صنف قائم,NotImplemented,,سيناريو أعمال مقترح
+IT03-001,الأصناف,قائمة الأصناف,فتح شاشة قائمة الأصناف,NotImplemented,,سلوك مستهدف
+IT03-002,الأصناف,قائمة الأصناف,إضافة قائمة الأصناف ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.Items.ItemTest.addItem,A similar code reference is not exact manual coverage
+IT03-003,الأصناف,قائمة الأصناف,تعديل قائمة الأصناف والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.Items.ItemTest.editItem,A similar code reference is not exact manual coverage
+IT03-004,الأصناف,قائمة الأصناف,حذف قائمة الأصناف غير مرتبط,ExistingPartialReference,EduPro.Tests.Items.ItemTest.deleteItem,A similar code reference is not exact manual coverage
+IT03-005,الأصناف,قائمة الأصناف,إلغاء إدخال قائمة الأصناف قبل الحفظ,NotImplemented,,سلوك مستهدف
+IT03-006,الأصناف,قائمة الأصناف,إلغاء تعديل قائمة الأصناف,NotImplemented,,سلوك مستهدف
+IT03-007,الأصناف,قائمة الأصناف,إلغاء تأكيد حذف قائمة الأصناف,NotImplemented,,سلوك مستهدف
+IT03-008,الأصناف,قائمة الأصناف,ضغط حفظ متكرر على قائمة الأصناف,NotImplemented,,سلوك مستهدف
+IT03-009,الأصناف,قائمة الأصناف,البحث عن سجل محدد في قائمة الأصناف,NotImplemented,,مشروط بفلتر القائمة
+IT03-010,الأصناف,قائمة الأصناف,بحث دون نتائج في قائمة الأصناف,NotImplemented,,مشروط بفلتر القائمة
+IT03-011,الأصناف,قائمة الأصناف,تصفح وترتيب قائمة قائمة الأصناف,NotImplemented,,مشروط بوجود تصفح وترتيب
+IT03-012,الأصناف,قائمة الأصناف,رفض عملية غير مصرح بها في قائمة الأصناف,NotImplemented,,سلوك مستهدف
+IT03-013,الأصناف,قائمة الأصناف,السجل المرتبط عند محاولة الحذف في قائمة الأصناف,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+IT03-014,الأصناف,قائمة الأصناف,فشل اتصال أثناء حفظ قائمة الأصناف,NotImplemented,,سلوك مستهدف
+IT03-015,الأصناف,قائمة الأصناف,الاسم العربي والإنجليزي في قائمة الأصناف,NotImplemented,,سلوك مستهدف
+IT03-016,الأصناف,قائمة الأصناف,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+IT03-017,الأصناف,قائمة الأصناف,تكرار اسم قائمة الأصناف,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+IT03-018,الأصناف,قائمة الأصناف,نصوص خاصة وطويلة في قائمة الأصناف,NotImplemented,,حد الطول يحتاج تأكيد
+IT03-019,الأصناف,قائمة الأصناف,إلزامية حقل الباركود,NotImplemented,,قاعدة ظاهرة بالكود
+IT03-020,الأصناف,قائمة الأصناف,حروف أو كسور في الباركود,NotImplemented,,قاعدة integer ظاهرة بالكود
+IT03-021,الأصناف,قائمة الأصناف,إلزامية حقل الرصيد الافتتاحي,NotImplemented,,قاعدة ظاهرة بالكود
+IT03-022,الأصناف,قائمة الأصناف,إلزامية حقل حد الطلب,NotImplemented,,قاعدة ظاهرة بالكود
+IT03-023,الأصناف,قائمة الأصناف,إلزامية حقل سعر التكلفة,NotImplemented,,قاعدة ظاهرة بالكود
+IT03-024,الأصناف,قائمة الأصناف,باركود فريد مع وحدة رئيسية,NotImplemented,,سيناريو أعمال مقترح
+IT03-025,الأصناف,قائمة الأصناف,باركود مكرر,NotImplemented,,تفرد الباركود يحتاج اعتماد
+IT03-026,الأصناف,قائمة الأصناف,باركود بأصفار بادئة,NotImplemented,,سيناريو أعمال مقترح
+IT03-027,الأصناف,قائمة الأصناف,وحدة فرعية بمعامل 10,NotImplemented,,سياسة تحويل الرصيد تحتاج اعتماد
+IT03-028,الأصناف,قائمة الأصناف,معامل تحويل صفر,NotImplemented,,سيناريو أعمال مقترح
+IT03-029,الأصناف,قائمة الأصناف,معامل تحويل سالب,NotImplemented,,سيناريو أعمال مقترح
+IT03-030,الأصناف,قائمة الأصناف,أسعار حد أدنى وأقصى متسقة,NotImplemented,,سيناريو أعمال مقترح
+IT03-031,الأصناف,قائمة الأصناف,الحد الأدنى أعلى من الأقصى,NotImplemented,,سياسة حدود السعر تحتاج اعتماد
+IT03-032,الأصناف,قائمة الأصناف,سعر بيع سالب,NotImplemented,,سيناريو أعمال مقترح
+IT03-033,الأصناف,قائمة الأصناف,إضافة مخزنين لنفس الصنف,NotImplemented,,سيناريو أعمال مقترح
+IT03-034,الأصناف,قائمة الأصناف,تكرار المخزن في الصنف,NotImplemented,,سلوك دمج المخزن يحتاج اعتماد
+IT03-035,الأصناف,قائمة الأصناف,تكلفة صنف بدقة عشرية,NotImplemented,,سيناريو أعمال مقترح
+IT03-036,الأصناف,قائمة الأصناف,أعلام استخدام الصنف,NotImplemented,,مشروط بوجود أعلام الإتاحة
+IT03-037,الأصناف,قائمة الأصناف,كمية مجانية خارج 0 إلى 100,NotImplemented,,مشروط بوجود عروض الكمية
+IT03-038,الأصناف,قائمة الأصناف,تاريخ عرض من بعد إلى,NotImplemented,,مشروط بوجود عروض زمنية
+HR01-001,شؤون الموظفين,الموظفون,فتح شاشة الموظفون,NotImplemented,,سلوك مستهدف
+HR01-002,شؤون الموظفين,الموظفون,إضافة الموظفون ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.EmployeeTest.addEmployee,A similar code reference is not exact manual coverage
+HR01-003,شؤون الموظفين,الموظفون,تعديل الموظفون والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.EmployeeTest.editEmployee,A similar code reference is not exact manual coverage
+HR01-004,شؤون الموظفين,الموظفون,حذف الموظفون غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.EmployeeTest.deleteEmployee,A similar code reference is not exact manual coverage
+HR01-005,شؤون الموظفين,الموظفون,إلغاء إدخال الموظفون قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR01-006,شؤون الموظفين,الموظفون,إلغاء تعديل الموظفون,NotImplemented,,سلوك مستهدف
+HR01-007,شؤون الموظفين,الموظفون,إلغاء تأكيد حذف الموظفون,NotImplemented,,سلوك مستهدف
+HR01-008,شؤون الموظفين,الموظفون,ضغط حفظ متكرر على الموظفون,NotImplemented,,سلوك مستهدف
+HR01-009,شؤون الموظفين,الموظفون,البحث عن سجل محدد في الموظفون,NotImplemented,,مشروط بفلتر القائمة
+HR01-010,شؤون الموظفين,الموظفون,بحث دون نتائج في الموظفون,NotImplemented,,مشروط بفلتر القائمة
+HR01-011,شؤون الموظفين,الموظفون,تصفح وترتيب قائمة الموظفون,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR01-012,شؤون الموظفين,الموظفون,رفض عملية غير مصرح بها في الموظفون,NotImplemented,,سلوك مستهدف
+HR01-013,شؤون الموظفين,الموظفون,السجل المرتبط عند محاولة الحذف في الموظفون,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR01-014,شؤون الموظفين,الموظفون,فشل اتصال أثناء حفظ الموظفون,NotImplemented,,سلوك مستهدف
+HR01-015,شؤون الموظفين,الموظفون,الاسم العربي والإنجليزي في الموظفون,NotImplemented,,سلوك مستهدف
+HR01-016,شؤون الموظفين,الموظفون,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR01-017,شؤون الموظفين,الموظفون,تكرار اسم الموظفون,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR01-018,شؤون الموظفين,الموظفون,نصوص خاصة وطويلة في الموظفون,NotImplemented,,حد الطول يحتاج تأكيد
+HR01-019,شؤون الموظفين,الموظفون,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-020,شؤون الموظفين,الموظفون,إلزامية حقل النوع,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-021,شؤون الموظفين,الموظفون,إلزامية حقل الراتب الأساسي,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-022,شؤون الموظفين,الموظفون,صيغة البريد الإلكتروني غير صحيحة,NotImplemented,,قاعدة email ظاهرة بالكود
+HR01-023,شؤون الموظفين,الموظفون,إلزامية حقل الإدارة,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-024,شؤون الموظفين,الموظفون,إلزامية حقل القسم,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-025,شؤون الموظفين,الموظفون,إلزامية حقل المؤهل,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-026,شؤون الموظفين,الموظفون,إلزامية حقل المسمى الوظيفي,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-027,شؤون الموظفين,الموظفون,إلزامية حقل الديانة,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-028,شؤون الموظفين,الموظفون,إلزامية حقل الحالة الاجتماعية,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-029,شؤون الموظفين,الموظفون,إلزامية حقل الجنسية,NotImplemented,,قاعدة ظاهرة بالكود
+HR01-030,شؤون الموظفين,الموظفون,طول رقم التواصل: 9 خانات,NotImplemented,,قاعدة طول10 ظاهرة بالكود
+HR01-031,شؤون الموظفين,الموظفون,طول رقم التواصل: 10 خانات,NotImplemented,,قاعدة طول10 ظاهرة بالكود
+HR01-032,شؤون الموظفين,الموظفون,طول رقم التواصل: 11 خانات,NotImplemented,,قاعدة طول10 ظاهرة بالكود
+HR01-033,شؤون الموظفين,الموظفون,راتب أساسي سالب,NotImplemented,,سيناريو أعمال مقترح
+HR01-034,شؤون الموظفين,الموظفون,راتب أساسي صفر,NotImplemented,,الراتب الصفري يحتاج اعتماد
+HR01-035,شؤون الموظفين,الموظفون,راتب أساسي بدقة عشرية,NotImplemented,,الدقة المالية تحتاج اعتماد
+HR01-036,شؤون الموظفين,الموظفون,تاريخ التعيين بعد فترة احتساب الراتب,NotImplemented,,سياسة أهلية الراتب تحتاج اعتماد
+HR01-037,شؤون الموظفين,الموظفون,ربط الإدارة والقسم,NotImplemented,,تبعية القسم للإدارة تحتاج اعتماد
+HR01-038,شؤون الموظفين,الموظفون,إضافة استحقاق ثابت 25,NotImplemented,,سيناريو أعمال مقترح
+HR01-039,شؤون الموظفين,الموظفون,استقطاع 10 مع استحقاق 25,NotImplemented,,سيناريو أعمال مقترح
+HR01-040,شؤون الموظفين,الموظفون,بند نسبة 10 من الأساسي,NotImplemented,,أساس النسبة يحتاج اعتماد
+HR01-041,شؤون الموظفين,الموظفون,معال باسم وجوال 10 خانات,NotImplemented,,سيناريو أعمال مقترح
+HR01-042,شؤون الموظفين,الموظفون,أرصدة إجازات الموظف,NotImplemented,,معادلة الرصيد تحتاج اعتماد
+HR01-043,شؤون الموظفين,الموظفون,مستهلك إجازة أعلى من الفعلي,NotImplemented,,السماح بالرصيد السالب يحتاج اعتماد
+HR01-044,شؤون الموظفين,الموظفون,تعديل الموظف دون مساس بتوابعه,NotImplemented,,سيناريو أعمال مقترح
+HR02-001,شؤون الموظفين,الحالة الاجتماعية,فتح شاشة الحالة الاجتماعية,NotImplemented,,سلوك مستهدف
+HR02-002,شؤون الموظفين,الحالة الاجتماعية,إضافة الحالة الاجتماعية ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.MaritalStatusTest.addMaritalStatus,A similar code reference is not exact manual coverage
+HR02-003,شؤون الموظفين,الحالة الاجتماعية,تعديل الحالة الاجتماعية والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.MaritalStatusTest.editMaritalStatus,A similar code reference is not exact manual coverage
+HR02-004,شؤون الموظفين,الحالة الاجتماعية,حذف الحالة الاجتماعية غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.MaritalStatusTest.deleteMaritalStatus,A similar code reference is not exact manual coverage
+HR02-005,شؤون الموظفين,الحالة الاجتماعية,إلغاء إدخال الحالة الاجتماعية قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR02-006,شؤون الموظفين,الحالة الاجتماعية,إلغاء تعديل الحالة الاجتماعية,NotImplemented,,سلوك مستهدف
+HR02-007,شؤون الموظفين,الحالة الاجتماعية,إلغاء تأكيد حذف الحالة الاجتماعية,NotImplemented,,سلوك مستهدف
+HR02-008,شؤون الموظفين,الحالة الاجتماعية,ضغط حفظ متكرر على الحالة الاجتماعية,NotImplemented,,سلوك مستهدف
+HR02-009,شؤون الموظفين,الحالة الاجتماعية,البحث عن سجل محدد في الحالة الاجتماعية,NotImplemented,,مشروط بفلتر القائمة
+HR02-010,شؤون الموظفين,الحالة الاجتماعية,بحث دون نتائج في الحالة الاجتماعية,NotImplemented,,مشروط بفلتر القائمة
+HR02-011,شؤون الموظفين,الحالة الاجتماعية,تصفح وترتيب قائمة الحالة الاجتماعية,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR02-012,شؤون الموظفين,الحالة الاجتماعية,رفض عملية غير مصرح بها في الحالة الاجتماعية,NotImplemented,,سلوك مستهدف
+HR02-013,شؤون الموظفين,الحالة الاجتماعية,السجل المرتبط عند محاولة الحذف في الحالة الاجتماعية,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR02-014,شؤون الموظفين,الحالة الاجتماعية,فشل اتصال أثناء حفظ الحالة الاجتماعية,NotImplemented,,سلوك مستهدف
+HR02-015,شؤون الموظفين,الحالة الاجتماعية,الاسم العربي والإنجليزي في الحالة الاجتماعية,NotImplemented,,سلوك مستهدف
+HR02-016,شؤون الموظفين,الحالة الاجتماعية,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR02-017,شؤون الموظفين,الحالة الاجتماعية,تكرار اسم الحالة الاجتماعية,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR02-018,شؤون الموظفين,الحالة الاجتماعية,نصوص خاصة وطويلة في الحالة الاجتماعية,NotImplemented,,حد الطول يحتاج تأكيد
+HR02-019,شؤون الموظفين,الحالة الاجتماعية,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+HR03-001,شؤون الموظفين,الاستحقاق والاستقطاع,فتح شاشة الاستحقاق والاستقطاع,NotImplemented,,سلوك مستهدف
+HR03-002,شؤون الموظفين,الاستحقاق والاستقطاع,إضافة الاستحقاق والاستقطاع ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.SalaryItemTest.addSalaryItem,A similar code reference is not exact manual coverage
+HR03-003,شؤون الموظفين,الاستحقاق والاستقطاع,تعديل الاستحقاق والاستقطاع والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.SalaryItemTest.editSalaryItem,A similar code reference is not exact manual coverage
+HR03-004,شؤون الموظفين,الاستحقاق والاستقطاع,حذف الاستحقاق والاستقطاع غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.SalaryItemTest.deleteSalaryItem,A similar code reference is not exact manual coverage
+HR03-005,شؤون الموظفين,الاستحقاق والاستقطاع,إلغاء إدخال الاستحقاق والاستقطاع قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR03-006,شؤون الموظفين,الاستحقاق والاستقطاع,إلغاء تعديل الاستحقاق والاستقطاع,NotImplemented,,سلوك مستهدف
+HR03-007,شؤون الموظفين,الاستحقاق والاستقطاع,إلغاء تأكيد حذف الاستحقاق والاستقطاع,NotImplemented,,سلوك مستهدف
+HR03-008,شؤون الموظفين,الاستحقاق والاستقطاع,ضغط حفظ متكرر على الاستحقاق والاستقطاع,NotImplemented,,سلوك مستهدف
+HR03-009,شؤون الموظفين,الاستحقاق والاستقطاع,البحث عن سجل محدد في الاستحقاق والاستقطاع,NotImplemented,,مشروط بفلتر القائمة
+HR03-010,شؤون الموظفين,الاستحقاق والاستقطاع,بحث دون نتائج في الاستحقاق والاستقطاع,NotImplemented,,مشروط بفلتر القائمة
+HR03-011,شؤون الموظفين,الاستحقاق والاستقطاع,تصفح وترتيب قائمة الاستحقاق والاستقطاع,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR03-012,شؤون الموظفين,الاستحقاق والاستقطاع,رفض عملية غير مصرح بها في الاستحقاق والاستقطاع,NotImplemented,,سلوك مستهدف
+HR03-013,شؤون الموظفين,الاستحقاق والاستقطاع,السجل المرتبط عند محاولة الحذف في الاستحقاق والاستقطاع,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR03-014,شؤون الموظفين,الاستحقاق والاستقطاع,فشل اتصال أثناء حفظ الاستحقاق والاستقطاع,NotImplemented,,سلوك مستهدف
+HR03-015,شؤون الموظفين,الاستحقاق والاستقطاع,الاسم العربي والإنجليزي في الاستحقاق والاستقطاع,NotImplemented,,سلوك مستهدف
+HR03-016,شؤون الموظفين,الاستحقاق والاستقطاع,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR03-017,شؤون الموظفين,الاستحقاق والاستقطاع,تكرار اسم الاستحقاق والاستقطاع,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR03-018,شؤون الموظفين,الاستحقاق والاستقطاع,نصوص خاصة وطويلة في الاستحقاق والاستقطاع,NotImplemented,,حد الطول يحتاج تأكيد
+HR03-019,شؤون الموظفين,الاستحقاق والاستقطاع,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+HR03-020,شؤون الموظفين,الاستحقاق والاستقطاع,إلزامية حقل النوع,NotImplemented,,قاعدة ظاهرة بالكود
+HR03-021,شؤون الموظفين,الاستحقاق والاستقطاع,إلزامية حقل طبيعة البند,NotImplemented,,قاعدة ظاهرة بالكود
+HR03-022,شؤون الموظفين,الاستحقاق والاستقطاع,استحقاق بقيمة ثابتة,NotImplemented,,سيناريو أعمال مقترح
+HR03-023,شؤون الموظفين,الاستحقاق والاستقطاع,استقطاع بنسبة,NotImplemented,,سيناريو أعمال مقترح
+HR03-024,شؤون الموظفين,الاستحقاق والاستقطاع,تبديل نوع البند,NotImplemented,,تغيير بند مستخدم يحتاج اعتماد
+HR04-001,شؤون الموظفين,المؤهل,فتح شاشة المؤهل,NotImplemented,,سلوك مستهدف
+HR04-002,شؤون الموظفين,المؤهل,إضافة المؤهل ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.QualificationTest.addQualification,A similar code reference is not exact manual coverage
+HR04-003,شؤون الموظفين,المؤهل,تعديل المؤهل والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.QualificationTest.editQualification,A similar code reference is not exact manual coverage
+HR04-004,شؤون الموظفين,المؤهل,حذف المؤهل غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.QualificationTest.deleteQualification,A similar code reference is not exact manual coverage
+HR04-005,شؤون الموظفين,المؤهل,إلغاء إدخال المؤهل قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR04-006,شؤون الموظفين,المؤهل,إلغاء تعديل المؤهل,NotImplemented,,سلوك مستهدف
+HR04-007,شؤون الموظفين,المؤهل,إلغاء تأكيد حذف المؤهل,NotImplemented,,سلوك مستهدف
+HR04-008,شؤون الموظفين,المؤهل,ضغط حفظ متكرر على المؤهل,NotImplemented,,سلوك مستهدف
+HR04-009,شؤون الموظفين,المؤهل,البحث عن سجل محدد في المؤهل,NotImplemented,,مشروط بفلتر القائمة
+HR04-010,شؤون الموظفين,المؤهل,بحث دون نتائج في المؤهل,NotImplemented,,مشروط بفلتر القائمة
+HR04-011,شؤون الموظفين,المؤهل,تصفح وترتيب قائمة المؤهل,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR04-012,شؤون الموظفين,المؤهل,رفض عملية غير مصرح بها في المؤهل,NotImplemented,,سلوك مستهدف
+HR04-013,شؤون الموظفين,المؤهل,السجل المرتبط عند محاولة الحذف في المؤهل,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR04-014,شؤون الموظفين,المؤهل,فشل اتصال أثناء حفظ المؤهل,NotImplemented,,سلوك مستهدف
+HR04-015,شؤون الموظفين,المؤهل,الاسم العربي والإنجليزي في المؤهل,NotImplemented,,سلوك مستهدف
+HR04-016,شؤون الموظفين,المؤهل,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR04-017,شؤون الموظفين,المؤهل,تكرار اسم المؤهل,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR04-018,شؤون الموظفين,المؤهل,نصوص خاصة وطويلة في المؤهل,NotImplemented,,حد الطول يحتاج تأكيد
+HR04-019,شؤون الموظفين,المؤهل,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+HR05-001,شؤون الموظفين,الأقسام,فتح شاشة الأقسام,NotImplemented,,سلوك مستهدف
+HR05-002,شؤون الموظفين,الأقسام,إضافة الأقسام ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.SectionTest.addSection,A similar code reference is not exact manual coverage
+HR05-003,شؤون الموظفين,الأقسام,تعديل الأقسام والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.SectionTest.editSection,A similar code reference is not exact manual coverage
+HR05-004,شؤون الموظفين,الأقسام,حذف الأقسام غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.SectionTest.deleteSection,A similar code reference is not exact manual coverage
+HR05-005,شؤون الموظفين,الأقسام,إلغاء إدخال الأقسام قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR05-006,شؤون الموظفين,الأقسام,إلغاء تعديل الأقسام,NotImplemented,,سلوك مستهدف
+HR05-007,شؤون الموظفين,الأقسام,إلغاء تأكيد حذف الأقسام,NotImplemented,,سلوك مستهدف
+HR05-008,شؤون الموظفين,الأقسام,ضغط حفظ متكرر على الأقسام,NotImplemented,,سلوك مستهدف
+HR05-009,شؤون الموظفين,الأقسام,البحث عن سجل محدد في الأقسام,NotImplemented,,مشروط بفلتر القائمة
+HR05-010,شؤون الموظفين,الأقسام,بحث دون نتائج في الأقسام,NotImplemented,,مشروط بفلتر القائمة
+HR05-011,شؤون الموظفين,الأقسام,تصفح وترتيب قائمة الأقسام,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR05-012,شؤون الموظفين,الأقسام,رفض عملية غير مصرح بها في الأقسام,NotImplemented,,سلوك مستهدف
+HR05-013,شؤون الموظفين,الأقسام,السجل المرتبط عند محاولة الحذف في الأقسام,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR05-014,شؤون الموظفين,الأقسام,فشل اتصال أثناء حفظ الأقسام,NotImplemented,,سلوك مستهدف
+HR05-015,شؤون الموظفين,الأقسام,الاسم العربي والإنجليزي في الأقسام,NotImplemented,,سلوك مستهدف
+HR05-016,شؤون الموظفين,الأقسام,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR05-017,شؤون الموظفين,الأقسام,تكرار اسم الأقسام,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR05-018,شؤون الموظفين,الأقسام,نصوص خاصة وطويلة في الأقسام,NotImplemented,,حد الطول يحتاج تأكيد
+HR05-019,شؤون الموظفين,الأقسام,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+HR06-001,شؤون الموظفين,المسمى الوظيفي,فتح شاشة المسمى الوظيفي,NotImplemented,,سلوك مستهدف
+HR06-002,شؤون الموظفين,المسمى الوظيفي,إضافة المسمى الوظيفي ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.JobTest.addJob,A similar code reference is not exact manual coverage
+HR06-003,شؤون الموظفين,المسمى الوظيفي,تعديل المسمى الوظيفي والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.JobTest.editJob,A similar code reference is not exact manual coverage
+HR06-004,شؤون الموظفين,المسمى الوظيفي,حذف المسمى الوظيفي غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.JobTest.deleteJob,A similar code reference is not exact manual coverage
+HR06-005,شؤون الموظفين,المسمى الوظيفي,إلغاء إدخال المسمى الوظيفي قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR06-006,شؤون الموظفين,المسمى الوظيفي,إلغاء تعديل المسمى الوظيفي,NotImplemented,,سلوك مستهدف
+HR06-007,شؤون الموظفين,المسمى الوظيفي,إلغاء تأكيد حذف المسمى الوظيفي,NotImplemented,,سلوك مستهدف
+HR06-008,شؤون الموظفين,المسمى الوظيفي,ضغط حفظ متكرر على المسمى الوظيفي,NotImplemented,,سلوك مستهدف
+HR06-009,شؤون الموظفين,المسمى الوظيفي,البحث عن سجل محدد في المسمى الوظيفي,NotImplemented,,مشروط بفلتر القائمة
+HR06-010,شؤون الموظفين,المسمى الوظيفي,بحث دون نتائج في المسمى الوظيفي,NotImplemented,,مشروط بفلتر القائمة
+HR06-011,شؤون الموظفين,المسمى الوظيفي,تصفح وترتيب قائمة المسمى الوظيفي,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR06-012,شؤون الموظفين,المسمى الوظيفي,رفض عملية غير مصرح بها في المسمى الوظيفي,NotImplemented,,سلوك مستهدف
+HR06-013,شؤون الموظفين,المسمى الوظيفي,السجل المرتبط عند محاولة الحذف في المسمى الوظيفي,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR06-014,شؤون الموظفين,المسمى الوظيفي,فشل اتصال أثناء حفظ المسمى الوظيفي,NotImplemented,,سلوك مستهدف
+HR06-015,شؤون الموظفين,المسمى الوظيفي,الاسم العربي والإنجليزي في المسمى الوظيفي,NotImplemented,,سلوك مستهدف
+HR06-016,شؤون الموظفين,المسمى الوظيفي,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR06-017,شؤون الموظفين,المسمى الوظيفي,تكرار اسم المسمى الوظيفي,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR06-018,شؤون الموظفين,المسمى الوظيفي,نصوص خاصة وطويلة في المسمى الوظيفي,NotImplemented,,حد الطول يحتاج تأكيد
+HR06-019,شؤون الموظفين,المسمى الوظيفي,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+HR07-001,شؤون الموظفين,الإدارة,فتح شاشة الإدارة,NotImplemented,,سلوك مستهدف
+HR07-002,شؤون الموظفين,الإدارة,إضافة الإدارة ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.DepartmentTest.addDepartment,A similar code reference is not exact manual coverage
+HR07-003,شؤون الموظفين,الإدارة,تعديل الإدارة والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.DepartmentTest.editDepartment,A similar code reference is not exact manual coverage
+HR07-004,شؤون الموظفين,الإدارة,حذف الإدارة غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.DepartmentTest.deleteDepartment,A similar code reference is not exact manual coverage
+HR07-005,شؤون الموظفين,الإدارة,إلغاء إدخال الإدارة قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR07-006,شؤون الموظفين,الإدارة,إلغاء تعديل الإدارة,NotImplemented,,سلوك مستهدف
+HR07-007,شؤون الموظفين,الإدارة,إلغاء تأكيد حذف الإدارة,NotImplemented,,سلوك مستهدف
+HR07-008,شؤون الموظفين,الإدارة,ضغط حفظ متكرر على الإدارة,NotImplemented,,سلوك مستهدف
+HR07-009,شؤون الموظفين,الإدارة,البحث عن سجل محدد في الإدارة,NotImplemented,,مشروط بفلتر القائمة
+HR07-010,شؤون الموظفين,الإدارة,بحث دون نتائج في الإدارة,NotImplemented,,مشروط بفلتر القائمة
+HR07-011,شؤون الموظفين,الإدارة,تصفح وترتيب قائمة الإدارة,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR07-012,شؤون الموظفين,الإدارة,رفض عملية غير مصرح بها في الإدارة,NotImplemented,,سلوك مستهدف
+HR07-013,شؤون الموظفين,الإدارة,السجل المرتبط عند محاولة الحذف في الإدارة,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR07-014,شؤون الموظفين,الإدارة,فشل اتصال أثناء حفظ الإدارة,NotImplemented,,سلوك مستهدف
+HR07-015,شؤون الموظفين,الإدارة,الاسم العربي والإنجليزي في الإدارة,NotImplemented,,سلوك مستهدف
+HR07-016,شؤون الموظفين,الإدارة,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR07-017,شؤون الموظفين,الإدارة,تكرار اسم الإدارة,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR07-018,شؤون الموظفين,الإدارة,نصوص خاصة وطويلة في الإدارة,NotImplemented,,حد الطول يحتاج تأكيد
+HR07-019,شؤون الموظفين,الإدارة,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+HR08-001,شؤون الموظفين,الديانة,فتح شاشة الديانة,NotImplemented,,سلوك مستهدف
+HR08-002,شؤون الموظفين,الديانة,إضافة الديانة ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.ReligionTest.addReligion,A similar code reference is not exact manual coverage
+HR08-003,شؤون الموظفين,الديانة,تعديل الديانة والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.ReligionTest.editReligion,A similar code reference is not exact manual coverage
+HR08-004,شؤون الموظفين,الديانة,حذف الديانة غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.ReligionTest.deleteReligion,A similar code reference is not exact manual coverage
+HR08-005,شؤون الموظفين,الديانة,إلغاء إدخال الديانة قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR08-006,شؤون الموظفين,الديانة,إلغاء تعديل الديانة,NotImplemented,,سلوك مستهدف
+HR08-007,شؤون الموظفين,الديانة,إلغاء تأكيد حذف الديانة,NotImplemented,,سلوك مستهدف
+HR08-008,شؤون الموظفين,الديانة,ضغط حفظ متكرر على الديانة,NotImplemented,,سلوك مستهدف
+HR08-009,شؤون الموظفين,الديانة,البحث عن سجل محدد في الديانة,NotImplemented,,مشروط بفلتر القائمة
+HR08-010,شؤون الموظفين,الديانة,بحث دون نتائج في الديانة,NotImplemented,,مشروط بفلتر القائمة
+HR08-011,شؤون الموظفين,الديانة,تصفح وترتيب قائمة الديانة,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR08-012,شؤون الموظفين,الديانة,رفض عملية غير مصرح بها في الديانة,NotImplemented,,سلوك مستهدف
+HR08-013,شؤون الموظفين,الديانة,السجل المرتبط عند محاولة الحذف في الديانة,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR08-014,شؤون الموظفين,الديانة,فشل اتصال أثناء حفظ الديانة,NotImplemented,,سلوك مستهدف
+HR08-015,شؤون الموظفين,الديانة,الاسم العربي والإنجليزي في الديانة,NotImplemented,,سلوك مستهدف
+HR08-016,شؤون الموظفين,الديانة,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR08-017,شؤون الموظفين,الديانة,تكرار اسم الديانة,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR08-018,شؤون الموظفين,الديانة,نصوص خاصة وطويلة في الديانة,NotImplemented,,حد الطول يحتاج تأكيد
+HR08-019,شؤون الموظفين,الديانة,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+HR09-001,شؤون الموظفين,أنواع الإجازات,فتح شاشة أنواع الإجازات,NotImplemented,,سلوك مستهدف
+HR09-002,شؤون الموظفين,أنواع الإجازات,إضافة أنواع الإجازات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.HumanResources.VacationTypeTest.addVacationType,A similar code reference is not exact manual coverage
+HR09-003,شؤون الموظفين,أنواع الإجازات,تعديل أنواع الإجازات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.HumanResources.VacationTypeTest.editVacationType,A similar code reference is not exact manual coverage
+HR09-004,شؤون الموظفين,أنواع الإجازات,حذف أنواع الإجازات غير مرتبط,ExistingPartialReference,EduPro.Tests.HumanResources.VacationTypeTest.deleteVacationType,A similar code reference is not exact manual coverage
+HR09-005,شؤون الموظفين,أنواع الإجازات,إلغاء إدخال أنواع الإجازات قبل الحفظ,NotImplemented,,سلوك مستهدف
+HR09-006,شؤون الموظفين,أنواع الإجازات,إلغاء تعديل أنواع الإجازات,NotImplemented,,سلوك مستهدف
+HR09-007,شؤون الموظفين,أنواع الإجازات,إلغاء تأكيد حذف أنواع الإجازات,NotImplemented,,سلوك مستهدف
+HR09-008,شؤون الموظفين,أنواع الإجازات,ضغط حفظ متكرر على أنواع الإجازات,NotImplemented,,سلوك مستهدف
+HR09-009,شؤون الموظفين,أنواع الإجازات,البحث عن سجل محدد في أنواع الإجازات,NotImplemented,,مشروط بفلتر القائمة
+HR09-010,شؤون الموظفين,أنواع الإجازات,بحث دون نتائج في أنواع الإجازات,NotImplemented,,مشروط بفلتر القائمة
+HR09-011,شؤون الموظفين,أنواع الإجازات,تصفح وترتيب قائمة أنواع الإجازات,NotImplemented,,مشروط بوجود تصفح وترتيب
+HR09-012,شؤون الموظفين,أنواع الإجازات,رفض عملية غير مصرح بها في أنواع الإجازات,NotImplemented,,سلوك مستهدف
+HR09-013,شؤون الموظفين,أنواع الإجازات,السجل المرتبط عند محاولة الحذف في أنواع الإجازات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+HR09-014,شؤون الموظفين,أنواع الإجازات,فشل اتصال أثناء حفظ أنواع الإجازات,NotImplemented,,سلوك مستهدف
+HR09-015,شؤون الموظفين,أنواع الإجازات,الاسم العربي والإنجليزي في أنواع الإجازات,NotImplemented,,سلوك مستهدف
+HR09-016,شؤون الموظفين,أنواع الإجازات,مسافات فقط في الاسم العربي,NotImplemented,,سلوك جودة بيانات مطلوب
+HR09-017,شؤون الموظفين,أنواع الإجازات,تكرار اسم أنواع الإجازات,NotImplemented,,قاعدة تفرد تحتاج اعتماد
+HR09-018,شؤون الموظفين,أنواع الإجازات,نصوص خاصة وطويلة في أنواع الإجازات,NotImplemented,,حد الطول يحتاج تأكيد
+HR09-019,شؤون الموظفين,أنواع الإجازات,إلزامية حقل الاسم العربي,NotImplemented,,قاعدة ظاهرة بالكود
+EM01-001,حركة الموظفين,طلب إجازة,فتح شاشة طلب إجازة,NotImplemented,,سلوك مستهدف
+EM01-002,حركة الموظفين,طلب إجازة,إضافة طلب إجازة ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.EmployeeMovements.VacationRequestTest.addVacationRequest,A similar code reference is not exact manual coverage
+EM01-003,حركة الموظفين,طلب إجازة,تعديل طلب إجازة والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.EmployeeMovements.VacationRequestTest.editVacationRequest,A similar code reference is not exact manual coverage
+EM01-004,حركة الموظفين,طلب إجازة,حذف طلب إجازة غير مرتبط,ExistingPartialReference,EduPro.Tests.EmployeeMovements.VacationRequestTest.deleteVacationRequest,A similar code reference is not exact manual coverage
+EM01-005,حركة الموظفين,طلب إجازة,إلغاء إدخال طلب إجازة قبل الحفظ,NotImplemented,,سلوك مستهدف
+EM01-006,حركة الموظفين,طلب إجازة,إلغاء تعديل طلب إجازة,NotImplemented,,سلوك مستهدف
+EM01-007,حركة الموظفين,طلب إجازة,إلغاء تأكيد حذف طلب إجازة,NotImplemented,,سلوك مستهدف
+EM01-008,حركة الموظفين,طلب إجازة,ضغط حفظ متكرر على طلب إجازة,NotImplemented,,سلوك مستهدف
+EM01-009,حركة الموظفين,طلب إجازة,البحث عن سجل محدد في طلب إجازة,NotImplemented,,مشروط بفلتر القائمة
+EM01-010,حركة الموظفين,طلب إجازة,بحث دون نتائج في طلب إجازة,NotImplemented,,مشروط بفلتر القائمة
+EM01-011,حركة الموظفين,طلب إجازة,تصفح وترتيب قائمة طلب إجازة,NotImplemented,,مشروط بوجود تصفح وترتيب
+EM01-012,حركة الموظفين,طلب إجازة,رفض عملية غير مصرح بها في طلب إجازة,NotImplemented,,سلوك مستهدف
+EM01-013,حركة الموظفين,طلب إجازة,السجل المرتبط عند محاولة الحذف في طلب إجازة,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+EM01-014,حركة الموظفين,طلب إجازة,فشل اتصال أثناء حفظ طلب إجازة,NotImplemented,,سلوك مستهدف
+EM01-015,حركة الموظفين,طلب إجازة,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+EM01-016,حركة الموظفين,طلب إجازة,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+EM01-017,حركة الموظفين,طلب إجازة,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+EM01-018,حركة الموظفين,طلب إجازة,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+EM01-019,حركة الموظفين,طلب إجازة,إلزامية حقل الموظف,NotImplemented,,قاعدة ظاهرة بالكود
+EM01-020,حركة الموظفين,طلب إجازة,إلزامية حقل نوع الإجازة,NotImplemented,,قاعدة ظاهرة بالكود
+EM01-021,حركة الموظفين,طلب إجازة,إلزامية حقل المعتمد من,NotImplemented,,قاعدة ظاهرة بالكود
+EM01-022,حركة الموظفين,طلب إجازة,طلب يوم واحد,NotImplemented,,شمول يوم النهاية والعطلات يحتاج اعتماد
+EM01-023,حركة الموظفين,طلب إجازة,نهاية إجازة قبل البداية,NotImplemented,,سيناريو أعمال مقترح
+EM01-024,حركة الموظفين,طلب إجازة,طلب في حدود الرصيد,NotImplemented,,توقيت تأثير الرصيد يحتاج اعتماد
+EM01-025,حركة الموظفين,طلب إجازة,مدة أكبر من الرصيد,NotImplemented,,السماح بتجاوز الرصيد يحتاج اعتماد
+EM01-026,حركة الموظفين,طلب إجازة,طلبان متداخلان لنفس الموظف,NotImplemented,,سياسة التداخل تحتاج اعتماد
+EM01-027,حركة الموظفين,طلب إجازة,تغيير الموظف يحدث الرصيد,NotImplemented,,سيناريو أعمال مقترح
+EM01-028,حركة الموظفين,طلب إجازة,إلغاء الطلب يعيد الأثر مرة واحدة,NotImplemented,,سياسة إلغاء الطلب تحتاج اعتماد
+EM01-029,حركة الموظفين,طلب إجازة,معتمد غير مختار,NotImplemented,,قاعدة adoptedFrom ظاهرة بالكود
+EM02-001,حركة الموظفين,استحقاقات واستقطاعات,فتح شاشة استحقاقات واستقطاعات,NotImplemented,,سلوك مستهدف
+EM02-002,حركة الموظفين,استحقاقات واستقطاعات,إضافة استحقاقات واستقطاعات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.EmployeeMovements.BenefitDeductionTest.addBenefitDeduction,A similar code reference is not exact manual coverage
+EM02-003,حركة الموظفين,استحقاقات واستقطاعات,تعديل استحقاقات واستقطاعات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.EmployeeMovements.BenefitDeductionTest.editBenefitDeduction,A similar code reference is not exact manual coverage
+EM02-004,حركة الموظفين,استحقاقات واستقطاعات,حذف استحقاقات واستقطاعات غير مرتبط,ExistingPartialReference,EduPro.Tests.EmployeeMovements.BenefitDeductionTest.deleteBenefitDeduction,A similar code reference is not exact manual coverage
+EM02-005,حركة الموظفين,استحقاقات واستقطاعات,إلغاء إدخال استحقاقات واستقطاعات قبل الحفظ,NotImplemented,,سلوك مستهدف
+EM02-006,حركة الموظفين,استحقاقات واستقطاعات,إلغاء تعديل استحقاقات واستقطاعات,NotImplemented,,سلوك مستهدف
+EM02-007,حركة الموظفين,استحقاقات واستقطاعات,إلغاء تأكيد حذف استحقاقات واستقطاعات,NotImplemented,,سلوك مستهدف
+EM02-008,حركة الموظفين,استحقاقات واستقطاعات,ضغط حفظ متكرر على استحقاقات واستقطاعات,NotImplemented,,سلوك مستهدف
+EM02-009,حركة الموظفين,استحقاقات واستقطاعات,البحث عن سجل محدد في استحقاقات واستقطاعات,NotImplemented,,مشروط بفلتر القائمة
+EM02-010,حركة الموظفين,استحقاقات واستقطاعات,بحث دون نتائج في استحقاقات واستقطاعات,NotImplemented,,مشروط بفلتر القائمة
+EM02-011,حركة الموظفين,استحقاقات واستقطاعات,تصفح وترتيب قائمة استحقاقات واستقطاعات,NotImplemented,,مشروط بوجود تصفح وترتيب
+EM02-012,حركة الموظفين,استحقاقات واستقطاعات,رفض عملية غير مصرح بها في استحقاقات واستقطاعات,NotImplemented,,سلوك مستهدف
+EM02-013,حركة الموظفين,استحقاقات واستقطاعات,السجل المرتبط عند محاولة الحذف في استحقاقات واستقطاعات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+EM02-014,حركة الموظفين,استحقاقات واستقطاعات,فشل اتصال أثناء حفظ استحقاقات واستقطاعات,NotImplemented,,سلوك مستهدف
+EM02-015,حركة الموظفين,استحقاقات واستقطاعات,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+EM02-016,حركة الموظفين,استحقاقات واستقطاعات,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+EM02-017,حركة الموظفين,استحقاقات واستقطاعات,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+EM02-018,حركة الموظفين,استحقاقات واستقطاعات,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+EM02-019,حركة الموظفين,استحقاقات واستقطاعات,إلزامية حقل الموظف,NotImplemented,,قاعدة ظاهرة بالكود
+EM02-020,حركة الموظفين,استحقاقات واستقطاعات,إلزامية حقل استحقاق أم استقطاع,NotImplemented,,قاعدة ظاهرة بالكود
+EM02-021,حركة الموظفين,استحقاقات واستقطاعات,إلزامية حقل بند الاستحقاق,NotImplemented,,قاعدة ظاهرة بالكود
+EM02-022,حركة الموظفين,استحقاقات واستقطاعات,إلزامية حقل بند الاستقطاع,NotImplemented,,قاعدة ظاهرة بالكود
+EM02-023,حركة الموظفين,استحقاقات واستقطاعات,إلزامية حقل من شهر,NotImplemented,,قاعدة ظاهرة بالكود
+EM02-024,حركة الموظفين,استحقاقات واستقطاعات,إلزامية حقل إلى شهر,NotImplemented,,قاعدة ظاهرة بالكود
+EM02-025,حركة الموظفين,استحقاقات واستقطاعات,إلزامية حقل القيمة,NotImplemented,,قاعدة ظاهرة بالكود
+EM02-026,حركة الموظفين,استحقاقات واستقطاعات,استحقاق ثابت 25 لشهر واحد,NotImplemented,,سيناريو أعمال مقترح
+EM02-027,حركة الموظفين,استحقاقات واستقطاعات,استقطاع ثابت 10,NotImplemented,,سيناريو أعمال مقترح
+EM02-028,حركة الموظفين,استحقاقات واستقطاعات,نسبة 10 من أساس معتمد,NotImplemented,,أساس النسبة يحتاج اعتماد
+EM02-029,حركة الموظفين,استحقاقات واستقطاعات,شهر نهاية قبل البداية,NotImplemented,,سيناريو أعمال مقترح
+EM02-030,حركة الموظفين,استحقاقات واستقطاعات,حركة تعبر ديسمبر إلى يناير,NotImplemented,,سياسة نطاق السنوات تحتاج اعتماد
+EM02-031,حركة الموظفين,استحقاقات واستقطاعات,تبديل استحقاق إلى استقطاع,NotImplemented,,سيناريو أعمال مقترح
+EM02-032,حركة الموظفين,استحقاقات واستقطاعات,قيمة سالبة,NotImplemented,,السماح بقيم سالبة يحتاج اعتماد
+EM02-033,حركة الموظفين,استحقاقات واستقطاعات,تكرار بند وفترة,NotImplemented,,تفرد الحركة يحتاج اعتماد
+EM03-001,حركة الموظفين,السلف,فتح شاشة السلف,NotImplemented,,سلوك مستهدف
+EM03-002,حركة الموظفين,السلف,إضافة السلف ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.EmployeeMovements.AdvancePaymentTest.addAdvancePayment,A similar code reference is not exact manual coverage
+EM03-003,حركة الموظفين,السلف,تعديل السلف والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.EmployeeMovements.AdvancePaymentTest.editAdvancePayment,A similar code reference is not exact manual coverage
+EM03-004,حركة الموظفين,السلف,حذف السلف غير مرتبط,ExistingPartialReference,EduPro.Tests.EmployeeMovements.AdvancePaymentTest.deleteAdvancePayment,A similar code reference is not exact manual coverage
+EM03-005,حركة الموظفين,السلف,إلغاء إدخال السلف قبل الحفظ,NotImplemented,,سلوك مستهدف
+EM03-006,حركة الموظفين,السلف,إلغاء تعديل السلف,NotImplemented,,سلوك مستهدف
+EM03-007,حركة الموظفين,السلف,إلغاء تأكيد حذف السلف,NotImplemented,,سلوك مستهدف
+EM03-008,حركة الموظفين,السلف,ضغط حفظ متكرر على السلف,NotImplemented,,سلوك مستهدف
+EM03-009,حركة الموظفين,السلف,البحث عن سجل محدد في السلف,NotImplemented,,مشروط بفلتر القائمة
+EM03-010,حركة الموظفين,السلف,بحث دون نتائج في السلف,NotImplemented,,مشروط بفلتر القائمة
+EM03-011,حركة الموظفين,السلف,تصفح وترتيب قائمة السلف,NotImplemented,,مشروط بوجود تصفح وترتيب
+EM03-012,حركة الموظفين,السلف,رفض عملية غير مصرح بها في السلف,NotImplemented,,سلوك مستهدف
+EM03-013,حركة الموظفين,السلف,السجل المرتبط عند محاولة الحذف في السلف,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+EM03-014,حركة الموظفين,السلف,فشل اتصال أثناء حفظ السلف,NotImplemented,,سلوك مستهدف
+EM03-015,حركة الموظفين,السلف,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+EM03-016,حركة الموظفين,السلف,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+EM03-017,حركة الموظفين,السلف,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+EM03-018,حركة الموظفين,السلف,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+EM03-019,حركة الموظفين,السلف,إلزامية حقل الموظف,NotImplemented,,قاعدة ظاهرة بالكود
+EM03-020,حركة الموظفين,السلف,إلزامية حقل قيمة السلفة,NotImplemented,,قاعدة ظاهرة بالكود
+EM03-021,حركة الموظفين,السلف,إلزامية حقل عدد الأقساط,NotImplemented,,قاعدة ظاهرة بالكود
+EM03-022,حركة الموظفين,السلف,سلفة 100 على 4 أقساط,NotImplemented,,سيناريو أعمال مقترح
+EM03-023,حركة الموظفين,السلف,قسمة مبلغ لا يقبل توزيعًا متساويًا,NotImplemented,,قاعدة توزيع الكسور تحتاج اعتماد
+EM03-024,حركة الموظفين,السلف,عدد أقساط صفر,NotImplemented,,سيناريو أعمال مقترح
+EM03-025,حركة الموظفين,السلف,عدد أقساط سالب أو كسري,NotImplemented,,سيناريو أعمال مقترح
+EM03-026,حركة الموظفين,السلف,سلفة صفر أو سالبة,NotImplemented,,سيناريو أعمال مقترح
+EM03-027,حركة الموظفين,السلف,تعديل عدد الأقساط قبل الاستهلاك,NotImplemented,,تعديل جدول السلفة يحتاج اعتماد
+EM03-028,حركة الموظفين,السلف,منع تعديل سلفة مستهلكة,NotImplemented,,يحتاج مسير اختبار وسياسة الاستهلاك
+EM03-029,حركة الموظفين,السلف,تغيير الموظف يعيد بيانات الإدارة,NotImplemented,,سيناريو أعمال مقترح
+EM04-001,حركة الموظفين,احتساب الرواتب,فتح احتساب الرواتب دون تنفيذ,NotImplemented,,شاشة متحققة بالكود
+EM04-002,حركة الموظفين,احتساب الرواتب,اختيار موظف واحد,NotImplemented,,سلوك النطاق ظاهر بالكود
+EM04-003,حركة الموظفين,احتساب الرواتب,اختيار الإدارة أو القسم,NotImplemented,,منع تعارض الاختيارات ظاهر بالكود
+EM04-004,حركة الموظفين,احتساب الرواتب,احتساب حالة مبسطة لموظف واحد,NotImplemented,,يحتاج سياسة ورواتب بيئة QA
+EM04-005,حركة الموظفين,احتساب الرواتب,إعادة احتساب نفس الموظف والشهر,NotImplemented,,سياسة إعادة الاحتساب تحتاج اعتماد
+EM04-006,حركة الموظفين,احتساب الرواتب,إلغاء تأكيد الاحتساب,NotImplemented,,مشروط بوجود تأكيد
+EM04-007,حركة الموظفين,احتساب الرواتب,موظف بلا بنود إضافية,NotImplemented,,يحتاج ضبط عوامل الحساب
+EM04-008,حركة الموظفين,احتساب الرواتب,استقطاع قسط سلفة 25,NotImplemented,,سياسة استهلاك القسط تحتاج اعتماد
+EM04-009,حركة الموظفين,احتساب الرواتب,موظف غير مؤهل للفترة,NotImplemented,,سياسة أهلية الموظف تحتاج اعتماد
+EM04-010,حركة الموظفين,احتساب الرواتب,عدم تنفيذ احتساب جماعي بالخطأ,NotImplemented,,قاعدة حماية النطاق تحتاج اعتماد
+EM05-001,حركة الموظفين,مسير الرواتب,فتح قائمة مسير الرواتب,NotImplemented,,شاشة متحققة سابقًا
+EM05-002,حركة الموظفين,مسير الرواتب,تفاصيل صافي الراتب,NotImplemented,,قراءة التفاصيل ظاهرة بالكود
+EM05-003,حركة الموظفين,مسير الرواتب,تفاصيل المسير للقراءة فقط,NotImplemented,,حقول readonly ظاهرة بالكود
+EM05-004,حركة الموظفين,مسير الرواتب,تمييز الشهر والسنة,NotImplemented,,سيناريو أعمال مقترح
+EM05-005,حركة الموظفين,مسير الرواتب,فلترة الموظف أو الفترة,NotImplemented,,تأكيد فلاتر القائمة قبل التنفيذ
+EM05-006,حركة الموظفين,مسير الرواتب,تحديث الصفحة لا يعيد الاحتساب,NotImplemented,,سلوك استمرارية مستهدف
+EM05-007,حركة الموظفين,مسير الرواتب,طباعة مسير موظف,NotImplemented,,مشروط بإتاحة المعاينة
+EM05-008,حركة الموظفين,مسير الرواتب,حذف أو إلغاء مسير اختبار,NotImplemented,,إتاحة الإلغاء وآثاره تحتاج اعتماد
+IV01-001,الفواتير,فاتورة مبيعات,فتح شاشة فاتورة مبيعات,NotImplemented,,سلوك مستهدف
+IV01-002,الفواتير,فاتورة مبيعات,إضافة فاتورة مبيعات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.Invoices.SalesInvoiceTest.addSalesInvoice,A similar code reference is not exact manual coverage
+IV01-003,الفواتير,فاتورة مبيعات,تعديل فاتورة مبيعات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.Invoices.SalesInvoiceTest.editSalesInvoice,A similar code reference is not exact manual coverage
+IV01-004,الفواتير,فاتورة مبيعات,حذف فاتورة مبيعات غير مرتبط,ExistingPartialReference,EduPro.Tests.Invoices.SalesInvoiceTest.deleteSalesInvoice,A similar code reference is not exact manual coverage
+IV01-005,الفواتير,فاتورة مبيعات,إلغاء إدخال فاتورة مبيعات قبل الحفظ,NotImplemented,,سلوك مستهدف
+IV01-006,الفواتير,فاتورة مبيعات,إلغاء تعديل فاتورة مبيعات,NotImplemented,,سلوك مستهدف
+IV01-007,الفواتير,فاتورة مبيعات,إلغاء تأكيد حذف فاتورة مبيعات,NotImplemented,,سلوك مستهدف
+IV01-008,الفواتير,فاتورة مبيعات,ضغط حفظ متكرر على فاتورة مبيعات,NotImplemented,,سلوك مستهدف
+IV01-009,الفواتير,فاتورة مبيعات,البحث عن سجل محدد في فاتورة مبيعات,NotImplemented,,مشروط بفلتر القائمة
+IV01-010,الفواتير,فاتورة مبيعات,بحث دون نتائج في فاتورة مبيعات,NotImplemented,,مشروط بفلتر القائمة
+IV01-011,الفواتير,فاتورة مبيعات,تصفح وترتيب قائمة فاتورة مبيعات,NotImplemented,,مشروط بوجود تصفح وترتيب
+IV01-012,الفواتير,فاتورة مبيعات,رفض عملية غير مصرح بها في فاتورة مبيعات,NotImplemented,,سلوك مستهدف
+IV01-013,الفواتير,فاتورة مبيعات,السجل المرتبط عند محاولة الحذف في فاتورة مبيعات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+IV01-014,الفواتير,فاتورة مبيعات,فشل اتصال أثناء حفظ فاتورة مبيعات,NotImplemented,,سلوك مستهدف
+IV01-015,الفواتير,فاتورة مبيعات,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+IV01-016,الفواتير,فاتورة مبيعات,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+IV01-017,الفواتير,فاتورة مبيعات,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+IV01-018,الفواتير,فاتورة مبيعات,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+IV01-019,الفواتير,فاتورة مبيعات,اختيار الطالب الصحيح بالبحث,NotImplemented,,سيناريو أعمال مقترح
+IV01-020,الفواتير,فاتورة مبيعات,خدمة واحدة بسعر 100,NotImplemented,,سيناريو أعمال مقترح
+IV01-021,الفواتير,فاتورة مبيعات,خدمتان بإجمالي 300,NotImplemented,,سيناريو أعمال مقترح
+IV01-022,الفواتير,فاتورة مبيعات,حذف بند قبل الحفظ,NotImplemented,,سيناريو أعمال مقترح
+IV01-023,الفواتير,فاتورة مبيعات,تعديل سعر بند إذا سمحت الواجهة,NotImplemented,,مشروط بإمكانية تعديل السعر
+IV01-024,الفواتير,فاتورة مبيعات,نسبة خصم 10%,NotImplemented,,قاعدة ترتيب الخصم تحتاج اعتماد
+IV01-025,الفواتير,فاتورة مبيعات,خصم يتجاوز 100%,NotImplemented,,قاعدة min_value/max_value ظاهرة بالكود
+IV01-026,الفواتير,فاتورة مبيعات,خصم ثابت أكبر من الإجمالي,NotImplemented,,قيد الخصم الثابت يحتاج اعتماد
+IV01-027,الفواتير,فاتورة مبيعات,تغيير الطالب بعد إدخال البنود,NotImplemented,,قواعد إعادة بناء البنود تحتاج اعتماد
+IV01-028,الفواتير,فاتورة مبيعات,حفظ دون خدمة,NotImplemented,,سيناريو أعمال مقترح
+IV01-029,الفواتير,فاتورة مبيعات,الضريبة حسب أهلية الطالب والخدمة,NotImplemented,,معدل الضريبة وأهلية الطالب يحتاجان اعتماد
+IV01-030,الفواتير,فاتورة مبيعات,معاينة الطباعة المحلية,NotImplemented,,مشروط بأداة معاينة الطباعة
+IV01-031,الفواتير,فاتورة مبيعات,فاتورة آجلة بلا مدفوعات,NotImplemented,,سيناريو أعمال مقترح
+IV01-032,الفواتير,فاتورة مبيعات,دفع نقدي كامل,NotImplemented,,سيناريو أعمال مقترح
+IV01-033,الفواتير,فاتورة مبيعات,دفع جزئي,NotImplemented,,إتاحة الدفع الجزئي تحتاج اعتماد
+IV01-034,الفواتير,فاتورة مبيعات,تجاوز المدفوع للإجمالي,NotImplemented,,معالجة الباقي تحتاج اعتماد
+IV01-035,الفواتير,فاتورة مبيعات,قائمة الفواتير تميز النوع,NotImplemented,,سيناريو أعمال مقترح
+IV02-001,الفواتير,مرتجع مبيعات,فتح شاشة مرتجع مبيعات,NotImplemented,,سلوك مستهدف
+IV02-002,الفواتير,مرتجع مبيعات,إضافة مرتجع مبيعات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.Invoices.ReturnInvoiceTest.addReturnInvoice,A similar code reference is not exact manual coverage
+IV02-003,الفواتير,مرتجع مبيعات,تعديل مرتجع مبيعات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.Invoices.ReturnInvoiceTest.editReturnInvoice,A similar code reference is not exact manual coverage
+IV02-004,الفواتير,مرتجع مبيعات,حذف مرتجع مبيعات غير مرتبط,ExistingPartialReference,EduPro.Tests.Invoices.ReturnInvoiceTest.deleteReturnInvoice,A similar code reference is not exact manual coverage
+IV02-005,الفواتير,مرتجع مبيعات,إلغاء إدخال مرتجع مبيعات قبل الحفظ,NotImplemented,,سلوك مستهدف
+IV02-006,الفواتير,مرتجع مبيعات,إلغاء تعديل مرتجع مبيعات,NotImplemented,,سلوك مستهدف
+IV02-007,الفواتير,مرتجع مبيعات,إلغاء تأكيد حذف مرتجع مبيعات,NotImplemented,,سلوك مستهدف
+IV02-008,الفواتير,مرتجع مبيعات,ضغط حفظ متكرر على مرتجع مبيعات,NotImplemented,,سلوك مستهدف
+IV02-009,الفواتير,مرتجع مبيعات,البحث عن سجل محدد في مرتجع مبيعات,NotImplemented,,مشروط بفلتر القائمة
+IV02-010,الفواتير,مرتجع مبيعات,بحث دون نتائج في مرتجع مبيعات,NotImplemented,,مشروط بفلتر القائمة
+IV02-011,الفواتير,مرتجع مبيعات,تصفح وترتيب قائمة مرتجع مبيعات,NotImplemented,,مشروط بوجود تصفح وترتيب
+IV02-012,الفواتير,مرتجع مبيعات,رفض عملية غير مصرح بها في مرتجع مبيعات,NotImplemented,,سلوك مستهدف
+IV02-013,الفواتير,مرتجع مبيعات,السجل المرتبط عند محاولة الحذف في مرتجع مبيعات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+IV02-014,الفواتير,مرتجع مبيعات,فشل اتصال أثناء حفظ مرتجع مبيعات,NotImplemented,,سلوك مستهدف
+IV02-015,الفواتير,مرتجع مبيعات,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+IV02-016,الفواتير,مرتجع مبيعات,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+IV02-017,الفواتير,مرتجع مبيعات,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+IV02-018,الفواتير,مرتجع مبيعات,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+IV02-019,الفواتير,مرتجع مبيعات,اختيار الطالب الصحيح بالبحث,NotImplemented,,سيناريو أعمال مقترح
+IV02-020,الفواتير,مرتجع مبيعات,خدمة واحدة بسعر 100,NotImplemented,,سيناريو أعمال مقترح
+IV02-021,الفواتير,مرتجع مبيعات,خدمتان بإجمالي 300,NotImplemented,,سيناريو أعمال مقترح
+IV02-022,الفواتير,مرتجع مبيعات,حذف بند قبل الحفظ,NotImplemented,,سيناريو أعمال مقترح
+IV02-023,الفواتير,مرتجع مبيعات,تعديل سعر بند إذا سمحت الواجهة,NotImplemented,,مشروط بإمكانية تعديل السعر
+IV02-024,الفواتير,مرتجع مبيعات,نسبة خصم 10%,NotImplemented,,قاعدة ترتيب الخصم تحتاج اعتماد
+IV02-025,الفواتير,مرتجع مبيعات,خصم يتجاوز 100%,NotImplemented,,قاعدة min_value/max_value ظاهرة بالكود
+IV02-026,الفواتير,مرتجع مبيعات,خصم ثابت أكبر من الإجمالي,NotImplemented,,قيد الخصم الثابت يحتاج اعتماد
+IV02-027,الفواتير,مرتجع مبيعات,تغيير الطالب بعد إدخال البنود,NotImplemented,,قواعد إعادة بناء البنود تحتاج اعتماد
+IV02-028,الفواتير,مرتجع مبيعات,حفظ دون خدمة,NotImplemented,,سيناريو أعمال مقترح
+IV02-029,الفواتير,مرتجع مبيعات,الضريبة حسب أهلية الطالب والخدمة,NotImplemented,,معدل الضريبة وأهلية الطالب يحتاجان اعتماد
+IV02-030,الفواتير,مرتجع مبيعات,معاينة الطباعة المحلية,NotImplemented,,مشروط بأداة معاينة الطباعة
+IV02-031,الفواتير,مرتجع مبيعات,مرتجع مرتبط بفاتورة أصلية,NotImplemented,,سيناريو أعمال مقترح
+IV02-032,الفواتير,مرتجع مبيعات,مرتجع أكبر من الباقي القابل للإرجاع,NotImplemented,,سياسة المرتجع الجزئي تحتاج اعتماد
+IV02-033,الفواتير,مرتجع مبيعات,مرتجع جزئي 40,NotImplemented,,إتاحة المرتجع الجزئي تحتاج اعتماد
+IV02-034,الفواتير,مرتجع مبيعات,فاتورة غير تابعة للطالب,NotImplemented,,سيناريو أعمال مقترح
+IV02-035,الفواتير,مرتجع مبيعات,ملاحظات سطر المرتجع,NotImplemented,,ملاحظات البند متحققة في التشغيل السابق
+IV03-001,الفواتير,رسوم مستحقة,فتح شاشة رسوم مستحقة,NotImplemented,,سلوك مستهدف
+IV03-002,الفواتير,رسوم مستحقة,إضافة رسوم مستحقة ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.Invoices.DeservedFeeTest.addDeservedFee,A similar code reference is not exact manual coverage
+IV03-003,الفواتير,رسوم مستحقة,تعديل رسوم مستحقة والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.Invoices.DeservedFeeTest.editDeservedFee,A similar code reference is not exact manual coverage
+IV03-004,الفواتير,رسوم مستحقة,حذف رسوم مستحقة غير مرتبط,ExistingPartialReference,EduPro.Tests.Invoices.DeservedFeeTest.deleteDeservedFee,A similar code reference is not exact manual coverage
+IV03-005,الفواتير,رسوم مستحقة,إلغاء إدخال رسوم مستحقة قبل الحفظ,NotImplemented,,سلوك مستهدف
+IV03-006,الفواتير,رسوم مستحقة,إلغاء تعديل رسوم مستحقة,NotImplemented,,سلوك مستهدف
+IV03-007,الفواتير,رسوم مستحقة,إلغاء تأكيد حذف رسوم مستحقة,NotImplemented,,سلوك مستهدف
+IV03-008,الفواتير,رسوم مستحقة,ضغط حفظ متكرر على رسوم مستحقة,NotImplemented,,سلوك مستهدف
+IV03-009,الفواتير,رسوم مستحقة,البحث عن سجل محدد في رسوم مستحقة,NotImplemented,,مشروط بفلتر القائمة
+IV03-010,الفواتير,رسوم مستحقة,بحث دون نتائج في رسوم مستحقة,NotImplemented,,مشروط بفلتر القائمة
+IV03-011,الفواتير,رسوم مستحقة,تصفح وترتيب قائمة رسوم مستحقة,NotImplemented,,مشروط بوجود تصفح وترتيب
+IV03-012,الفواتير,رسوم مستحقة,رفض عملية غير مصرح بها في رسوم مستحقة,NotImplemented,,سلوك مستهدف
+IV03-013,الفواتير,رسوم مستحقة,السجل المرتبط عند محاولة الحذف في رسوم مستحقة,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+IV03-014,الفواتير,رسوم مستحقة,فشل اتصال أثناء حفظ رسوم مستحقة,NotImplemented,,سلوك مستهدف
+IV03-015,الفواتير,رسوم مستحقة,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+IV03-016,الفواتير,رسوم مستحقة,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+IV03-017,الفواتير,رسوم مستحقة,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+IV03-018,الفواتير,رسوم مستحقة,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+IV03-019,الفواتير,رسوم مستحقة,اختيار الطالب الصحيح بالبحث,NotImplemented,,سيناريو أعمال مقترح
+IV03-020,الفواتير,رسوم مستحقة,خدمة واحدة بسعر 100,NotImplemented,,سيناريو أعمال مقترح
+IV03-021,الفواتير,رسوم مستحقة,خدمتان بإجمالي 300,NotImplemented,,سيناريو أعمال مقترح
+IV03-022,الفواتير,رسوم مستحقة,حذف بند قبل الحفظ,NotImplemented,,سيناريو أعمال مقترح
+IV03-023,الفواتير,رسوم مستحقة,تعديل سعر بند إذا سمحت الواجهة,NotImplemented,,مشروط بإمكانية تعديل السعر
+IV03-024,الفواتير,رسوم مستحقة,نسبة خصم 10%,NotImplemented,,قاعدة ترتيب الخصم تحتاج اعتماد
+IV03-025,الفواتير,رسوم مستحقة,خصم يتجاوز 100%,NotImplemented,,قاعدة min_value/max_value ظاهرة بالكود
+IV03-026,الفواتير,رسوم مستحقة,خصم ثابت أكبر من الإجمالي,NotImplemented,,قيد الخصم الثابت يحتاج اعتماد
+IV03-027,الفواتير,رسوم مستحقة,تغيير الطالب بعد إدخال البنود,NotImplemented,,قواعد إعادة بناء البنود تحتاج اعتماد
+IV03-028,الفواتير,رسوم مستحقة,حفظ دون خدمة,NotImplemented,,سيناريو أعمال مقترح
+IV03-029,الفواتير,رسوم مستحقة,الضريبة حسب أهلية الطالب والخدمة,NotImplemented,,معدل الضريبة وأهلية الطالب يحتاجان اعتماد
+IV03-030,الفواتير,رسوم مستحقة,معاينة الطباعة المحلية,NotImplemented,,مشروط بأداة معاينة الطباعة
+IV03-031,الفواتير,رسوم مستحقة,رسوم مستحقة غير محصلة,NotImplemented,,سيناريو أعمال مقترح
+IV03-032,الفواتير,رسوم مستحقة,ملاحظات البند تستمر بعد التعديل,NotImplemented,,ملاحظات البند متحققة في التشغيل السابق
+IV03-033,الفواتير,رسوم مستحقة,رسوم مخصّصة بسند قائم,NotImplemented,,سياسة تعديل رسوم مخصصة تحتاج اعتماد
+PU01-001,المشتريات,قائمة المخازن,فتح شاشة قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-002,المشتريات,قائمة المخازن,إضافة قائمة المخازن ببيانات صحيحة مستقلة,DeferredByUser,EduPro.Tests.Purchases.WarehouseTest.addWarehouse,Do not add or run automation in this module
+PU01-003,المشتريات,قائمة المخازن,تعديل قائمة المخازن والتحقق بعد إعادة الفتح,DeferredByUser,EduPro.Tests.Purchases.WarehouseTest.editWarehouse,Do not add or run automation in this module
+PU01-004,المشتريات,قائمة المخازن,حذف قائمة المخازن غير مرتبط,DeferredByUser,EduPro.Tests.Purchases.WarehouseTest.deleteWarehouse,Do not add or run automation in this module
+PU01-005,المشتريات,قائمة المخازن,إلغاء إدخال قائمة المخازن قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+PU01-006,المشتريات,قائمة المخازن,إلغاء تعديل قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-007,المشتريات,قائمة المخازن,إلغاء تأكيد حذف قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-008,المشتريات,قائمة المخازن,ضغط حفظ متكرر على قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-009,المشتريات,قائمة المخازن,البحث عن سجل محدد في قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-010,المشتريات,قائمة المخازن,بحث دون نتائج في قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-011,المشتريات,قائمة المخازن,تصفح وترتيب قائمة قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-012,المشتريات,قائمة المخازن,رفض عملية غير مصرح بها في قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-013,المشتريات,قائمة المخازن,السجل المرتبط عند محاولة الحذف في قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-014,المشتريات,قائمة المخازن,فشل اتصال أثناء حفظ قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-015,المشتريات,قائمة المخازن,الاسم العربي والإنجليزي في قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-016,المشتريات,قائمة المخازن,مسافات فقط في الاسم العربي,DeferredByUser,,Do not add or run automation in this module
+PU01-017,المشتريات,قائمة المخازن,تكرار اسم قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-018,المشتريات,قائمة المخازن,نصوص خاصة وطويلة في قائمة المخازن,DeferredByUser,,Do not add or run automation in this module
+PU01-019,المشتريات,قائمة المخازن,مخزن قابل للاختيار بحركة,DeferredByUser,,Do not add or run automation in this module
+PU01-020,المشتريات,قائمة المخازن,تعديل اسم مخزن عليه رصيد,DeferredByUser,,Do not add or run automation in this module
+PU02-001,المشتريات,فاتورة مشتريات,فتح شاشة فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-002,المشتريات,فاتورة مشتريات,إضافة فاتورة مشتريات ببيانات صحيحة مستقلة,DeferredByUser,EduPro.Tests.Purchases.PurchaseInvoiceTest.addPurchaseInvoice,Do not add or run automation in this module
+PU02-003,المشتريات,فاتورة مشتريات,تعديل فاتورة مشتريات والتحقق بعد إعادة الفتح,DeferredByUser,EduPro.Tests.Purchases.PurchaseInvoiceTest.editPurchaseInvoice,Do not add or run automation in this module
+PU02-004,المشتريات,فاتورة مشتريات,حذف فاتورة مشتريات غير مرتبط,DeferredByUser,EduPro.Tests.Purchases.PurchaseInvoiceTest.deletePurchaseInvoice,Do not add or run automation in this module
+PU02-005,المشتريات,فاتورة مشتريات,إلغاء إدخال فاتورة مشتريات قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+PU02-006,المشتريات,فاتورة مشتريات,إلغاء تعديل فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-007,المشتريات,فاتورة مشتريات,إلغاء تأكيد حذف فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-008,المشتريات,فاتورة مشتريات,ضغط حفظ متكرر على فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-009,المشتريات,فاتورة مشتريات,البحث عن سجل محدد في فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-010,المشتريات,فاتورة مشتريات,بحث دون نتائج في فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-011,المشتريات,فاتورة مشتريات,تصفح وترتيب قائمة فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-012,المشتريات,فاتورة مشتريات,رفض عملية غير مصرح بها في فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-013,المشتريات,فاتورة مشتريات,السجل المرتبط عند محاولة الحذف في فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-014,المشتريات,فاتورة مشتريات,فشل اتصال أثناء حفظ فاتورة مشتريات,DeferredByUser,,Do not add or run automation in this module
+PU02-015,المشتريات,فاتورة مشتريات,تاريخ الحركة عند بداية الفترة,DeferredByUser,,Do not add or run automation in this module
+PU02-016,المشتريات,فاتورة مشتريات,تاريخ الحركة عند نهاية الفترة,DeferredByUser,,Do not add or run automation in this module
+PU02-017,المشتريات,فاتورة مشتريات,تاريخ خارج الفترة المالية,DeferredByUser,,Do not add or run automation in this module
+PU02-018,المشتريات,فاتورة مشتريات,قراءة رقم المستند والملاحظات بعد الحفظ,DeferredByUser,,Do not add or run automation in this module
+PU02-019,المشتريات,فاتورة مشتريات,إلزامية حقل نوع الدفع,DeferredByUser,,Do not add or run automation in this module
+PU02-020,المشتريات,فاتورة مشتريات,إلزامية حقل المخزن,DeferredByUser,,Do not add or run automation in this module
+PU02-021,المشتريات,فاتورة مشتريات,إضافة صنف بالباركود,DeferredByUser,,Do not add or run automation in this module
+PU02-022,المشتريات,فاتورة مشتريات,باركود غير موجود,DeferredByUser,,Do not add or run automation in this module
+PU02-023,المشتريات,فاتورة مشتريات,كمية صفر,DeferredByUser,,Do not add or run automation in this module
+PU02-024,المشتريات,فاتورة مشتريات,كمية سالبة,DeferredByUser,,Do not add or run automation in this module
+PU02-025,المشتريات,فاتورة مشتريات,إزالة بند قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+PU02-026,المشتريات,فاتورة مشتريات,تغيير المخزن بعد وجود بنود,DeferredByUser,,Do not add or run automation in this module
+PU02-027,المشتريات,فاتورة مشتريات,اختيار وحدة فرعية,DeferredByUser,,Do not add or run automation in this module
+PU02-028,المشتريات,فاتورة مشتريات,الصنف نفسه مرتين,DeferredByUser,,Do not add or run automation in this module
+PU02-029,المشتريات,فاتورة مشتريات,حفظ دون صنف,DeferredByUser,,Do not add or run automation in this module
+PU02-030,المشتريات,فاتورة مشتريات,حركة بكمية كسرية,DeferredByUser,,Do not add or run automation in this module
+PU02-031,المشتريات,فاتورة مشتريات,شراء آجل لصنفين,DeferredByUser,,Do not add or run automation in this module
+PU02-032,المشتريات,فاتورة مشتريات,شراء نقدي كامل,DeferredByUser,,Do not add or run automation in this module
+PU02-033,المشتريات,فاتورة مشتريات,خصم 10% على الشراء,DeferredByUser,,Do not add or run automation in this module
+PU02-034,المشتريات,فاتورة مشتريات,مرجع فاتورة مورد,DeferredByUser,,Do not add or run automation in this module
+PU02-035,المشتريات,فاتورة مشتريات,مصاريف إضافية على الفاتورة,DeferredByUser,,Do not add or run automation in this module
+PU02-036,المشتريات,فاتورة مشتريات,تعديل شراء يزيد الرصيد بالفرق,DeferredByUser,,Do not add or run automation in this module
+ST01-001,المخازن,إذن صرف,فتح شاشة إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-002,المخازن,إذن صرف,إضافة إذن صرف ببيانات صحيحة مستقلة,DeferredByUser,EduPro.Tests.Stores.ExchangeOrderTest.addExchangeOrder,Do not add or run automation in this module
+ST01-003,المخازن,إذن صرف,تعديل إذن صرف والتحقق بعد إعادة الفتح,DeferredByUser,EduPro.Tests.Stores.ExchangeOrderTest.editExchangeOrder,Do not add or run automation in this module
+ST01-004,المخازن,إذن صرف,حذف إذن صرف غير مرتبط,DeferredByUser,EduPro.Tests.Stores.ExchangeOrderTest.deleteExchangeOrder,Do not add or run automation in this module
+ST01-005,المخازن,إذن صرف,إلغاء إدخال إذن صرف قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST01-006,المخازن,إذن صرف,إلغاء تعديل إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-007,المخازن,إذن صرف,إلغاء تأكيد حذف إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-008,المخازن,إذن صرف,ضغط حفظ متكرر على إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-009,المخازن,إذن صرف,البحث عن سجل محدد في إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-010,المخازن,إذن صرف,بحث دون نتائج في إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-011,المخازن,إذن صرف,تصفح وترتيب قائمة إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-012,المخازن,إذن صرف,رفض عملية غير مصرح بها في إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-013,المخازن,إذن صرف,السجل المرتبط عند محاولة الحذف في إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-014,المخازن,إذن صرف,فشل اتصال أثناء حفظ إذن صرف,DeferredByUser,,Do not add or run automation in this module
+ST01-015,المخازن,إذن صرف,تاريخ الحركة عند بداية الفترة,DeferredByUser,,Do not add or run automation in this module
+ST01-016,المخازن,إذن صرف,تاريخ الحركة عند نهاية الفترة,DeferredByUser,,Do not add or run automation in this module
+ST01-017,المخازن,إذن صرف,تاريخ خارج الفترة المالية,DeferredByUser,,Do not add or run automation in this module
+ST01-018,المخازن,إذن صرف,قراءة رقم المستند والملاحظات بعد الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST01-019,المخازن,إذن صرف,إلزامية حقل المخزن,DeferredByUser,,Do not add or run automation in this module
+ST01-020,المخازن,إذن صرف,إلزامية حقل الطالب,DeferredByUser,,Do not add or run automation in this module
+ST01-021,المخازن,إذن صرف,إضافة صنف بالباركود,DeferredByUser,,Do not add or run automation in this module
+ST01-022,المخازن,إذن صرف,باركود غير موجود,DeferredByUser,,Do not add or run automation in this module
+ST01-023,المخازن,إذن صرف,كمية صفر,DeferredByUser,,Do not add or run automation in this module
+ST01-024,المخازن,إذن صرف,كمية سالبة,DeferredByUser,,Do not add or run automation in this module
+ST01-025,المخازن,إذن صرف,إزالة بند قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST01-026,المخازن,إذن صرف,تغيير المخزن بعد وجود بنود,DeferredByUser,,Do not add or run automation in this module
+ST01-027,المخازن,إذن صرف,اختيار وحدة فرعية,DeferredByUser,,Do not add or run automation in this module
+ST01-028,المخازن,إذن صرف,الصنف نفسه مرتين,DeferredByUser,,Do not add or run automation in this module
+ST01-029,المخازن,إذن صرف,حفظ دون صنف,DeferredByUser,,Do not add or run automation in this module
+ST01-030,المخازن,إذن صرف,حركة بكمية كسرية,DeferredByUser,,Do not add or run automation in this module
+ST01-031,المخازن,إذن صرف,صرف 2 من رصيد 10,DeferredByUser,,Do not add or run automation in this module
+ST01-032,المخازن,إذن صرف,صرف أكبر من الرصيد,DeferredByUser,,Do not add or run automation in this module
+ST01-033,المخازن,إذن صرف,إعادة فحص تعديل الكمية 1 إلى 2,DeferredByUser,,Do not add or run automation in this module
+ST01-034,المخازن,إذن صرف,تعديل الملاحظات دون تغيير الكمية,DeferredByUser,,Do not add or run automation in this module
+ST02-001,المخازن,إذن استلام,فتح شاشة إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-002,المخازن,إذن استلام,إضافة إذن استلام ببيانات صحيحة مستقلة,DeferredByUser,EduPro.Tests.Stores.AdditionOrderTest.addAdditionOrder,Do not add or run automation in this module
+ST02-003,المخازن,إذن استلام,تعديل إذن استلام والتحقق بعد إعادة الفتح,DeferredByUser,EduPro.Tests.Stores.AdditionOrderTest.editAdditionOrder,Do not add or run automation in this module
+ST02-004,المخازن,إذن استلام,حذف إذن استلام غير مرتبط,DeferredByUser,EduPro.Tests.Stores.AdditionOrderTest.deleteAdditionOrder,Do not add or run automation in this module
+ST02-005,المخازن,إذن استلام,إلغاء إدخال إذن استلام قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST02-006,المخازن,إذن استلام,إلغاء تعديل إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-007,المخازن,إذن استلام,إلغاء تأكيد حذف إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-008,المخازن,إذن استلام,ضغط حفظ متكرر على إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-009,المخازن,إذن استلام,البحث عن سجل محدد في إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-010,المخازن,إذن استلام,بحث دون نتائج في إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-011,المخازن,إذن استلام,تصفح وترتيب قائمة إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-012,المخازن,إذن استلام,رفض عملية غير مصرح بها في إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-013,المخازن,إذن استلام,السجل المرتبط عند محاولة الحذف في إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-014,المخازن,إذن استلام,فشل اتصال أثناء حفظ إذن استلام,DeferredByUser,,Do not add or run automation in this module
+ST02-015,المخازن,إذن استلام,تاريخ الحركة عند بداية الفترة,DeferredByUser,,Do not add or run automation in this module
+ST02-016,المخازن,إذن استلام,تاريخ الحركة عند نهاية الفترة,DeferredByUser,,Do not add or run automation in this module
+ST02-017,المخازن,إذن استلام,تاريخ خارج الفترة المالية,DeferredByUser,,Do not add or run automation in this module
+ST02-018,المخازن,إذن استلام,قراءة رقم المستند والملاحظات بعد الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST02-019,المخازن,إذن استلام,إلزامية حقل المخزن,DeferredByUser,,Do not add or run automation in this module
+ST02-020,المخازن,إذن استلام,إلزامية حقل المورد,DeferredByUser,,Do not add or run automation in this module
+ST02-021,المخازن,إذن استلام,إضافة صنف بالباركود,DeferredByUser,,Do not add or run automation in this module
+ST02-022,المخازن,إذن استلام,باركود غير موجود,DeferredByUser,,Do not add or run automation in this module
+ST02-023,المخازن,إذن استلام,كمية صفر,DeferredByUser,,Do not add or run automation in this module
+ST02-024,المخازن,إذن استلام,كمية سالبة,DeferredByUser,,Do not add or run automation in this module
+ST02-025,المخازن,إذن استلام,إزالة بند قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST02-026,المخازن,إذن استلام,تغيير المخزن بعد وجود بنود,DeferredByUser,,Do not add or run automation in this module
+ST02-027,المخازن,إذن استلام,اختيار وحدة فرعية,DeferredByUser,,Do not add or run automation in this module
+ST02-028,المخازن,إذن استلام,الصنف نفسه مرتين,DeferredByUser,,Do not add or run automation in this module
+ST02-029,المخازن,إذن استلام,حفظ دون صنف,DeferredByUser,,Do not add or run automation in this module
+ST02-030,المخازن,إذن استلام,حركة بكمية كسرية,DeferredByUser,,Do not add or run automation in this module
+ST02-031,المخازن,إذن استلام,استلام يرفع الرصيد بالكمية,DeferredByUser,,Do not add or run automation in this module
+ST02-032,المخازن,إذن استلام,مورد الاستلام,DeferredByUser,,Do not add or run automation in this module
+ST02-033,المخازن,إذن استلام,تعديل كمية الاستلام 1 إلى 2,DeferredByUser,,Do not add or run automation in this module
+ST03-001,المخازن,تحويل بين المخازن,فتح شاشة تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-002,المخازن,تحويل بين المخازن,إضافة تحويل بين المخازن ببيانات صحيحة مستقلة,DeferredByUser,EduPro.Tests.Stores.StorageTransferTest.addStorageTransfer,Do not add or run automation in this module
+ST03-003,المخازن,تحويل بين المخازن,تعديل تحويل بين المخازن والتحقق بعد إعادة الفتح,DeferredByUser,EduPro.Tests.Stores.StorageTransferTest.editStorageTransfer,Do not add or run automation in this module
+ST03-004,المخازن,تحويل بين المخازن,حذف تحويل بين المخازن غير مرتبط,DeferredByUser,EduPro.Tests.Stores.StorageTransferTest.deleteStorageTransfer,Do not add or run automation in this module
+ST03-005,المخازن,تحويل بين المخازن,إلغاء إدخال تحويل بين المخازن قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST03-006,المخازن,تحويل بين المخازن,إلغاء تعديل تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-007,المخازن,تحويل بين المخازن,إلغاء تأكيد حذف تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-008,المخازن,تحويل بين المخازن,ضغط حفظ متكرر على تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-009,المخازن,تحويل بين المخازن,البحث عن سجل محدد في تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-010,المخازن,تحويل بين المخازن,بحث دون نتائج في تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-011,المخازن,تحويل بين المخازن,تصفح وترتيب قائمة تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-012,المخازن,تحويل بين المخازن,رفض عملية غير مصرح بها في تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-013,المخازن,تحويل بين المخازن,السجل المرتبط عند محاولة الحذف في تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-014,المخازن,تحويل بين المخازن,فشل اتصال أثناء حفظ تحويل بين المخازن,DeferredByUser,,Do not add or run automation in this module
+ST03-015,المخازن,تحويل بين المخازن,تاريخ الحركة عند بداية الفترة,DeferredByUser,,Do not add or run automation in this module
+ST03-016,المخازن,تحويل بين المخازن,تاريخ الحركة عند نهاية الفترة,DeferredByUser,,Do not add or run automation in this module
+ST03-017,المخازن,تحويل بين المخازن,تاريخ خارج الفترة المالية,DeferredByUser,,Do not add or run automation in this module
+ST03-018,المخازن,تحويل بين المخازن,قراءة رقم المستند والملاحظات بعد الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST03-019,المخازن,تحويل بين المخازن,إلزامية حقل من مخزن,DeferredByUser,,Do not add or run automation in this module
+ST03-020,المخازن,تحويل بين المخازن,إلزامية حقل إلى مخزن,DeferredByUser,,Do not add or run automation in this module
+ST03-021,المخازن,تحويل بين المخازن,إضافة صنف بالباركود,DeferredByUser,,Do not add or run automation in this module
+ST03-022,المخازن,تحويل بين المخازن,باركود غير موجود,DeferredByUser,,Do not add or run automation in this module
+ST03-023,المخازن,تحويل بين المخازن,كمية صفر,DeferredByUser,,Do not add or run automation in this module
+ST03-024,المخازن,تحويل بين المخازن,كمية سالبة,DeferredByUser,,Do not add or run automation in this module
+ST03-025,المخازن,تحويل بين المخازن,إزالة بند قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST03-026,المخازن,تحويل بين المخازن,تغيير المخزن بعد وجود بنود,DeferredByUser,,Do not add or run automation in this module
+ST03-027,المخازن,تحويل بين المخازن,اختيار وحدة فرعية,DeferredByUser,,Do not add or run automation in this module
+ST03-028,المخازن,تحويل بين المخازن,الصنف نفسه مرتين,DeferredByUser,,Do not add or run automation in this module
+ST03-029,المخازن,تحويل بين المخازن,حفظ دون صنف,DeferredByUser,,Do not add or run automation in this module
+ST03-030,المخازن,تحويل بين المخازن,حركة بكمية كسرية,DeferredByUser,,Do not add or run automation in this module
+ST03-031,المخازن,تحويل بين المخازن,تحويل 2 بين مخزنين مختلفين,DeferredByUser,,Do not add or run automation in this module
+ST03-032,المخازن,تحويل بين المخازن,نفس المصدر والوجهة,DeferredByUser,,Do not add or run automation in this module
+ST03-033,المخازن,تحويل بين المخازن,فرع به مخزن واحد,DeferredByUser,,Do not add or run automation in this module
+ST03-034,المخازن,تحويل بين المخازن,أسماء مخازن متشابهة,DeferredByUser,,Do not add or run automation in this module
+ST03-035,المخازن,تحويل بين المخازن,تحويل أعلى من المصدر,DeferredByUser,,Do not add or run automation in this module
+ST03-036,المخازن,تحويل بين المخازن,إلغاء تحويل يعكس الطرفين,DeferredByUser,,Do not add or run automation in this module
+ST04-001,المخازن,تسوية التوالف,فتح شاشة تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-002,المخازن,تسوية التوالف,إضافة تسوية التوالف ببيانات صحيحة مستقلة,DeferredByUser,EduPro.Tests.Stores.DamageAdjustmentTest.addDamageAdjustment,Do not add or run automation in this module
+ST04-003,المخازن,تسوية التوالف,تعديل تسوية التوالف والتحقق بعد إعادة الفتح,DeferredByUser,EduPro.Tests.Stores.DamageAdjustmentTest.editDamageAdjustment,Do not add or run automation in this module
+ST04-004,المخازن,تسوية التوالف,حذف تسوية التوالف غير مرتبط,DeferredByUser,EduPro.Tests.Stores.DamageAdjustmentTest.deleteDamageAdjustment,Do not add or run automation in this module
+ST04-005,المخازن,تسوية التوالف,إلغاء إدخال تسوية التوالف قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST04-006,المخازن,تسوية التوالف,إلغاء تعديل تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-007,المخازن,تسوية التوالف,إلغاء تأكيد حذف تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-008,المخازن,تسوية التوالف,ضغط حفظ متكرر على تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-009,المخازن,تسوية التوالف,البحث عن سجل محدد في تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-010,المخازن,تسوية التوالف,بحث دون نتائج في تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-011,المخازن,تسوية التوالف,تصفح وترتيب قائمة تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-012,المخازن,تسوية التوالف,رفض عملية غير مصرح بها في تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-013,المخازن,تسوية التوالف,السجل المرتبط عند محاولة الحذف في تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-014,المخازن,تسوية التوالف,فشل اتصال أثناء حفظ تسوية التوالف,DeferredByUser,,Do not add or run automation in this module
+ST04-015,المخازن,تسوية التوالف,تاريخ الحركة عند بداية الفترة,DeferredByUser,,Do not add or run automation in this module
+ST04-016,المخازن,تسوية التوالف,تاريخ الحركة عند نهاية الفترة,DeferredByUser,,Do not add or run automation in this module
+ST04-017,المخازن,تسوية التوالف,تاريخ خارج الفترة المالية,DeferredByUser,,Do not add or run automation in this module
+ST04-018,المخازن,تسوية التوالف,قراءة رقم المستند والملاحظات بعد الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST04-019,المخازن,تسوية التوالف,إلزامية حقل المخزن,DeferredByUser,,Do not add or run automation in this module
+ST04-020,المخازن,تسوية التوالف,إضافة صنف بالباركود,DeferredByUser,,Do not add or run automation in this module
+ST04-021,المخازن,تسوية التوالف,باركود غير موجود,DeferredByUser,,Do not add or run automation in this module
+ST04-022,المخازن,تسوية التوالف,كمية صفر,DeferredByUser,,Do not add or run automation in this module
+ST04-023,المخازن,تسوية التوالف,كمية سالبة,DeferredByUser,,Do not add or run automation in this module
+ST04-024,المخازن,تسوية التوالف,إزالة بند قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+ST04-025,المخازن,تسوية التوالف,تغيير المخزن بعد وجود بنود,DeferredByUser,,Do not add or run automation in this module
+ST04-026,المخازن,تسوية التوالف,اختيار وحدة فرعية,DeferredByUser,,Do not add or run automation in this module
+ST04-027,المخازن,تسوية التوالف,الصنف نفسه مرتين,DeferredByUser,,Do not add or run automation in this module
+ST04-028,المخازن,تسوية التوالف,حفظ دون صنف,DeferredByUser,,Do not add or run automation in this module
+ST04-029,المخازن,تسوية التوالف,حركة بكمية كسرية,DeferredByUser,,Do not add or run automation in this module
+ST04-030,المخازن,تسوية التوالف,تالف 2 من رصيد 10,DeferredByUser,,Do not add or run automation in this module
+ST04-031,المخازن,تسوية التوالف,تالف يتجاوز المتاح,DeferredByUser,,Do not add or run automation in this module
+IN01-001,جرد المخازن,محضر الجرد,فتح شاشة محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-002,جرد المخازن,محضر الجرد,إضافة محضر الجرد ببيانات صحيحة مستقلة,DeferredByUser,EduPro.Tests.Inventory.StocktakingTest.addStocktaking,Do not add or run automation in this module
+IN01-003,جرد المخازن,محضر الجرد,تعديل محضر الجرد والتحقق بعد إعادة الفتح,DeferredByUser,EduPro.Tests.Inventory.StocktakingTest.editStocktaking,Do not add or run automation in this module
+IN01-004,جرد المخازن,محضر الجرد,حذف محضر الجرد غير مرتبط,DeferredByUser,EduPro.Tests.Inventory.StocktakingTest.deleteStocktaking,Do not add or run automation in this module
+IN01-005,جرد المخازن,محضر الجرد,إلغاء إدخال محضر الجرد قبل الحفظ,DeferredByUser,,Do not add or run automation in this module
+IN01-006,جرد المخازن,محضر الجرد,إلغاء تعديل محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-007,جرد المخازن,محضر الجرد,إلغاء تأكيد حذف محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-008,جرد المخازن,محضر الجرد,ضغط حفظ متكرر على محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-009,جرد المخازن,محضر الجرد,البحث عن سجل محدد في محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-010,جرد المخازن,محضر الجرد,بحث دون نتائج في محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-011,جرد المخازن,محضر الجرد,تصفح وترتيب قائمة محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-012,جرد المخازن,محضر الجرد,رفض عملية غير مصرح بها في محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-013,جرد المخازن,محضر الجرد,السجل المرتبط عند محاولة الحذف في محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-014,جرد المخازن,محضر الجرد,فشل اتصال أثناء حفظ محضر الجرد,DeferredByUser,,Do not add or run automation in this module
+IN01-015,جرد المخازن,محضر الجرد,تاريخ الحركة عند بداية الفترة,DeferredByUser,,Do not add or run automation in this module
+IN01-016,جرد المخازن,محضر الجرد,تاريخ الحركة عند نهاية الفترة,DeferredByUser,,Do not add or run automation in this module
+IN01-017,جرد المخازن,محضر الجرد,تاريخ خارج الفترة المالية,DeferredByUser,,Do not add or run automation in this module
+IN01-018,جرد المخازن,محضر الجرد,قراءة رقم المستند والملاحظات بعد الحفظ,DeferredByUser,,Do not add or run automation in this module
+IN01-019,جرد المخازن,محضر الجرد,إلزامية حقل المخزن,DeferredByUser,,Do not add or run automation in this module
+IN01-020,جرد المخازن,محضر الجرد,فعلي يساوي دفتري,DeferredByUser,,Do not add or run automation in this module
+IN01-021,جرد المخازن,محضر الجرد,عجز وحدتين,DeferredByUser,,Do not add or run automation in this module
+IN01-022,جرد المخازن,محضر الجرد,فائض وحدتين,DeferredByUser,,Do not add or run automation in this module
+IN01-023,جرد المخازن,محضر الجرد,رصيد فعلي صفر,DeferredByUser,,Do not add or run automation in this module
+IN01-024,جرد المخازن,محضر الجرد,رصيد فعلي سالب,DeferredByUser,,Do not add or run automation in this module
+IN01-025,جرد المخازن,محضر الجرد,إغلاق محضر يولد التسوية المناسبة,DeferredByUser,,Do not add or run automation in this module
+IN01-026,جرد المخازن,محضر الجرد,إلغاء تأكيد الإغلاق,DeferredByUser,,Do not add or run automation in this module
+IN01-027,جرد المخازن,محضر الجرد,منع تعديل محضر مغلق,DeferredByUser,,Do not add or run automation in this module
+IN01-028,جرد المخازن,محضر الجرد,إغلاق متكرر,DeferredByUser,,Do not add or run automation in this module
+IN01-029,جرد المخازن,محضر الجرد,استيراد ملف جرد صحيح,DeferredByUser,,Do not add or run automation in this module
+IN01-030,جرد المخازن,محضر الجرد,استيراد باركود غير معروف أو مكرر,DeferredByUser,,Do not add or run automation in this module
+IN02-001,جرد المخازن,تسوية العجز,فتح شاشة تسوية العجز,DeferredByUser,,Do not add or run automation in this module
+IN02-002,جرد المخازن,تسوية العجز,البحث عن سجل محدد في تسوية العجز,DeferredByUser,,Do not add or run automation in this module
+IN02-003,جرد المخازن,تسوية العجز,بحث دون نتائج في تسوية العجز,DeferredByUser,,Do not add or run automation in this module
+IN02-004,جرد المخازن,تسوية العجز,تصفح وترتيب قائمة تسوية العجز,DeferredByUser,,Do not add or run automation in this module
+IN02-005,جرد المخازن,تسوية العجز,رفض عملية غير مصرح بها في تسوية العجز,DeferredByUser,,Do not add or run automation in this module
+IN02-006,جرد المخازن,تسوية العجز,السجل المرتبط عند محاولة الحذف في تسوية العجز,DeferredByUser,,Do not add or run automation in this module
+IN02-007,جرد المخازن,تسوية العجز,تاريخ الحركة عند بداية الفترة,DeferredByUser,,Do not add or run automation in this module
+IN02-008,جرد المخازن,تسوية العجز,تاريخ الحركة عند نهاية الفترة,DeferredByUser,,Do not add or run automation in this module
+IN02-009,جرد المخازن,تسوية العجز,تاريخ خارج الفترة المالية,DeferredByUser,,Do not add or run automation in this module
+IN02-010,جرد المخازن,تسوية العجز,قراءة رقم المستند والملاحظات بعد الحفظ,DeferredByUser,,Do not add or run automation in this module
+IN02-011,جرد المخازن,تسوية العجز,التحقق من مسار إنشاء تسوية العجز,DeferredByUser,,Do not add or run automation in this module
+IN02-012,جرد المخازن,تسوية العجز,تسوية العجز من محضر جرد,DeferredByUser,,Do not add or run automation in this module
+IN02-013,جرد المخازن,تسوية العجز,مراجعة كمية وقيمة التسوية,DeferredByUser,,Do not add or run automation in this module
+IN02-014,جرد المخازن,تسوية العجز,تعديل تسوية مولدة مرتبط بمصدرها,DeferredByUser,,Do not add or run automation in this module
+IN02-015,جرد المخازن,تسوية العجز,حذف تسوية مولدة,DeferredByUser,,Do not add or run automation in this module
+IN02-016,جرد المخازن,تسوية العجز,محضر بلا فرق لا يولد العجز,DeferredByUser,,Do not add or run automation in this module
+IN03-001,جرد المخازن,تسوية الفائض,فتح شاشة تسوية الفائض,DeferredByUser,,Do not add or run automation in this module
+IN03-002,جرد المخازن,تسوية الفائض,البحث عن سجل محدد في تسوية الفائض,DeferredByUser,,Do not add or run automation in this module
+IN03-003,جرد المخازن,تسوية الفائض,بحث دون نتائج في تسوية الفائض,DeferredByUser,,Do not add or run automation in this module
+IN03-004,جرد المخازن,تسوية الفائض,تصفح وترتيب قائمة تسوية الفائض,DeferredByUser,,Do not add or run automation in this module
+IN03-005,جرد المخازن,تسوية الفائض,رفض عملية غير مصرح بها في تسوية الفائض,DeferredByUser,,Do not add or run automation in this module
+IN03-006,جرد المخازن,تسوية الفائض,السجل المرتبط عند محاولة الحذف في تسوية الفائض,DeferredByUser,,Do not add or run automation in this module
+IN03-007,جرد المخازن,تسوية الفائض,تاريخ الحركة عند بداية الفترة,DeferredByUser,,Do not add or run automation in this module
+IN03-008,جرد المخازن,تسوية الفائض,تاريخ الحركة عند نهاية الفترة,DeferredByUser,,Do not add or run automation in this module
+IN03-009,جرد المخازن,تسوية الفائض,تاريخ خارج الفترة المالية,DeferredByUser,,Do not add or run automation in this module
+IN03-010,جرد المخازن,تسوية الفائض,قراءة رقم المستند والملاحظات بعد الحفظ,DeferredByUser,,Do not add or run automation in this module
+IN03-011,جرد المخازن,تسوية الفائض,التحقق من مسار إنشاء تسوية الفائض,DeferredByUser,,Do not add or run automation in this module
+IN03-012,جرد المخازن,تسوية الفائض,تسوية الفائض من محضر جرد,DeferredByUser,,Do not add or run automation in this module
+IN03-013,جرد المخازن,تسوية الفائض,مراجعة كمية وقيمة التسوية,DeferredByUser,,Do not add or run automation in this module
+IN03-014,جرد المخازن,تسوية الفائض,تعديل تسوية مولدة مرتبط بمصدرها,DeferredByUser,,Do not add or run automation in this module
+IN03-015,جرد المخازن,تسوية الفائض,حذف تسوية مولدة,DeferredByUser,,Do not add or run automation in this module
+IN03-016,جرد المخازن,تسوية الفائض,محضر بلا فرق لا يولد الفائض,DeferredByUser,,Do not add or run automation in this module
+FM01-001,الحركات المالية,سند قبض,فتح شاشة سند قبض,NotImplemented,,سلوك مستهدف
+FM01-002,الحركات المالية,سند قبض,إضافة سند قبض ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.FinancialMovements.CollectionVoucherTest.addCollectionVoucher,A similar code reference is not exact manual coverage
+FM01-003,الحركات المالية,سند قبض,تعديل سند قبض والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.FinancialMovements.CollectionVoucherTest.editCollectionVoucher,A similar code reference is not exact manual coverage
+FM01-004,الحركات المالية,سند قبض,حذف سند قبض غير مرتبط,ExistingPartialReference,EduPro.Tests.FinancialMovements.CollectionVoucherTest.deleteCollectionVoucher,A similar code reference is not exact manual coverage
+FM01-005,الحركات المالية,سند قبض,إلغاء إدخال سند قبض قبل الحفظ,NotImplemented,,سلوك مستهدف
+FM01-006,الحركات المالية,سند قبض,إلغاء تعديل سند قبض,NotImplemented,,سلوك مستهدف
+FM01-007,الحركات المالية,سند قبض,إلغاء تأكيد حذف سند قبض,NotImplemented,,سلوك مستهدف
+FM01-008,الحركات المالية,سند قبض,ضغط حفظ متكرر على سند قبض,NotImplemented,,سلوك مستهدف
+FM01-009,الحركات المالية,سند قبض,البحث عن سجل محدد في سند قبض,NotImplemented,,مشروط بفلتر القائمة
+FM01-010,الحركات المالية,سند قبض,بحث دون نتائج في سند قبض,NotImplemented,,مشروط بفلتر القائمة
+FM01-011,الحركات المالية,سند قبض,تصفح وترتيب قائمة سند قبض,NotImplemented,,مشروط بوجود تصفح وترتيب
+FM01-012,الحركات المالية,سند قبض,رفض عملية غير مصرح بها في سند قبض,NotImplemented,,سلوك مستهدف
+FM01-013,الحركات المالية,سند قبض,السجل المرتبط عند محاولة الحذف في سند قبض,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+FM01-014,الحركات المالية,سند قبض,فشل اتصال أثناء حفظ سند قبض,NotImplemented,,سلوك مستهدف
+FM01-015,الحركات المالية,سند قبض,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM01-016,الحركات المالية,سند قبض,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM01-017,الحركات المالية,سند قبض,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+FM01-018,الحركات المالية,سند قبض,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+FM01-019,الحركات المالية,سند قبض,إلزامية حقل القيمة,NotImplemented,,قاعدة ظاهرة بالكود
+FM01-020,الحركات المالية,سند قبض,قيمة مالية موجبة 10,NotImplemented,,سيناريو أعمال مقترح
+FM01-021,الحركات المالية,سند قبض,قيمة مالية صفر,NotImplemented,,السماح بقيمة صفر يحتاج اعتماد
+FM01-022,الحركات المالية,سند قبض,قيمة مالية سالبة,NotImplemented,,سيناريو أعمال مقترح
+FM01-023,الحركات المالية,سند قبض,قيمة 0.01,NotImplemented,,عدد المنازل النقدية يحتاج اعتماد
+FM01-024,الحركات المالية,سند قبض,تغيير وسيلة الدفع قبل الحفظ,NotImplemented,,مشروط بوسيلتين محليتين غير إلكترونيتين
+FM01-025,الحركات المالية,سند قبض,المعاينة تطابق السند,NotImplemented,,مشروط بإتاحة المعاينة
+FM01-026,الحركات المالية,سند قبض,الدفع المقدم أو رصيد أول المدة,NotImplemented,,سيناريو أعمال مقترح
+FM01-027,الحركات المالية,سند قبض,تخصيص سند لفاتورة واحدة,NotImplemented,,سياسة تخصيص الدفع تحتاج اعتماد
+FM01-028,الحركات المالية,سند قبض,تخصيص على فاتورتين,NotImplemented,,سيناريو أعمال مقترح
+FM01-029,الحركات المالية,سند قبض,تخصيص أعلى من المستحق,NotImplemented,,سيناريو أعمال مقترح
+FM01-030,الحركات المالية,سند قبض,مجموع طرق دفع أقل من السند,NotImplemented,,توازن المدفوعات يحتاج اعتماد
+FM01-031,الحركات المالية,سند قبض,مجموع طرق دفع أعلى من السند,NotImplemented,,سياسة رد الباقي تحتاج اعتماد
+FM01-032,الحركات المالية,سند قبض,استبدال الطالب يحدث بيانات الولي والرصيد,NotImplemented,,سيناريو أعمال مقترح
+FM01-033,الحركات المالية,سند قبض,وسيلتا دفع محليتان,NotImplemented,,مشروط بتعدد وسائل الدفع
+FM01-034,الحركات المالية,سند قبض,حذف سند يعيد الرصيد الصحيح,NotImplemented,,سياسة عكس الأثر تحتاج اعتماد
+FM02-001,الحركات المالية,سند دفع,فتح شاشة سند دفع,NotImplemented,,سلوك مستهدف
+FM02-002,الحركات المالية,سند دفع,إضافة سند دفع ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.FinancialMovements.PaymentVoucherTest.addPaymentVoucher,A similar code reference is not exact manual coverage
+FM02-003,الحركات المالية,سند دفع,تعديل سند دفع والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.FinancialMovements.PaymentVoucherTest.editPaymentVoucher,A similar code reference is not exact manual coverage
+FM02-004,الحركات المالية,سند دفع,حذف سند دفع غير مرتبط,ExistingPartialReference,EduPro.Tests.FinancialMovements.PaymentVoucherTest.deletePaymentVoucher,A similar code reference is not exact manual coverage
+FM02-005,الحركات المالية,سند دفع,إلغاء إدخال سند دفع قبل الحفظ,NotImplemented,,سلوك مستهدف
+FM02-006,الحركات المالية,سند دفع,إلغاء تعديل سند دفع,NotImplemented,,سلوك مستهدف
+FM02-007,الحركات المالية,سند دفع,إلغاء تأكيد حذف سند دفع,NotImplemented,,سلوك مستهدف
+FM02-008,الحركات المالية,سند دفع,ضغط حفظ متكرر على سند دفع,NotImplemented,,سلوك مستهدف
+FM02-009,الحركات المالية,سند دفع,البحث عن سجل محدد في سند دفع,NotImplemented,,مشروط بفلتر القائمة
+FM02-010,الحركات المالية,سند دفع,بحث دون نتائج في سند دفع,NotImplemented,,مشروط بفلتر القائمة
+FM02-011,الحركات المالية,سند دفع,تصفح وترتيب قائمة سند دفع,NotImplemented,,مشروط بوجود تصفح وترتيب
+FM02-012,الحركات المالية,سند دفع,رفض عملية غير مصرح بها في سند دفع,NotImplemented,,سلوك مستهدف
+FM02-013,الحركات المالية,سند دفع,السجل المرتبط عند محاولة الحذف في سند دفع,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+FM02-014,الحركات المالية,سند دفع,فشل اتصال أثناء حفظ سند دفع,NotImplemented,,سلوك مستهدف
+FM02-015,الحركات المالية,سند دفع,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM02-016,الحركات المالية,سند دفع,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM02-017,الحركات المالية,سند دفع,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+FM02-018,الحركات المالية,سند دفع,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+FM02-019,الحركات المالية,سند دفع,إلزامية حقل القيمة,NotImplemented,,قاعدة ظاهرة بالكود
+FM02-020,الحركات المالية,سند دفع,قيمة مالية موجبة 10,NotImplemented,,سيناريو أعمال مقترح
+FM02-021,الحركات المالية,سند دفع,قيمة مالية صفر,NotImplemented,,السماح بقيمة صفر يحتاج اعتماد
+FM02-022,الحركات المالية,سند دفع,قيمة مالية سالبة,NotImplemented,,سيناريو أعمال مقترح
+FM02-023,الحركات المالية,سند دفع,قيمة 0.01,NotImplemented,,عدد المنازل النقدية يحتاج اعتماد
+FM02-024,الحركات المالية,سند دفع,تغيير وسيلة الدفع قبل الحفظ,NotImplemented,,مشروط بوسيلتين محليتين غير إلكترونيتين
+FM02-025,الحركات المالية,سند دفع,المعاينة تطابق السند,NotImplemented,,مشروط بإتاحة المعاينة
+FM02-026,الحركات المالية,سند دفع,الدفع المقدم أو رصيد أول المدة,NotImplemented,,سيناريو أعمال مقترح
+FM02-027,الحركات المالية,سند دفع,تخصيص سند لفاتورة واحدة,NotImplemented,,سياسة تخصيص الدفع تحتاج اعتماد
+FM02-028,الحركات المالية,سند دفع,تخصيص على فاتورتين,NotImplemented,,سيناريو أعمال مقترح
+FM02-029,الحركات المالية,سند دفع,تخصيص أعلى من المستحق,NotImplemented,,سيناريو أعمال مقترح
+FM02-030,الحركات المالية,سند دفع,مجموع طرق دفع أقل من السند,NotImplemented,,توازن المدفوعات يحتاج اعتماد
+FM02-031,الحركات المالية,سند دفع,مجموع طرق دفع أعلى من السند,NotImplemented,,سياسة رد الباقي تحتاج اعتماد
+FM02-032,الحركات المالية,سند دفع,استبدال الطالب يحدث بيانات الولي والرصيد,NotImplemented,,سيناريو أعمال مقترح
+FM02-033,الحركات المالية,سند دفع,وسيلتا دفع محليتان,NotImplemented,,مشروط بتعدد وسائل الدفع
+FM02-034,الحركات المالية,سند دفع,حذف سند يعيد الرصيد الصحيح,NotImplemented,,سياسة عكس الأثر تحتاج اعتماد
+FM03-001,الحركات المالية,حركة الإيرادات,فتح شاشة حركة الإيرادات,NotImplemented,,سلوك مستهدف
+FM03-002,الحركات المالية,حركة الإيرادات,إضافة حركة الإيرادات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.FinancialMovements.IncomeTransactionTest.addIncomeTransaction,A similar code reference is not exact manual coverage
+FM03-003,الحركات المالية,حركة الإيرادات,تعديل حركة الإيرادات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.FinancialMovements.IncomeTransactionTest.editIncomeTransaction,A similar code reference is not exact manual coverage
+FM03-004,الحركات المالية,حركة الإيرادات,حذف حركة الإيرادات غير مرتبط,ExistingPartialReference,EduPro.Tests.FinancialMovements.IncomeTransactionTest.deleteIncomeTransaction,A similar code reference is not exact manual coverage
+FM03-005,الحركات المالية,حركة الإيرادات,إلغاء إدخال حركة الإيرادات قبل الحفظ,NotImplemented,,سلوك مستهدف
+FM03-006,الحركات المالية,حركة الإيرادات,إلغاء تعديل حركة الإيرادات,NotImplemented,,سلوك مستهدف
+FM03-007,الحركات المالية,حركة الإيرادات,إلغاء تأكيد حذف حركة الإيرادات,NotImplemented,,سلوك مستهدف
+FM03-008,الحركات المالية,حركة الإيرادات,ضغط حفظ متكرر على حركة الإيرادات,NotImplemented,,سلوك مستهدف
+FM03-009,الحركات المالية,حركة الإيرادات,البحث عن سجل محدد في حركة الإيرادات,NotImplemented,,مشروط بفلتر القائمة
+FM03-010,الحركات المالية,حركة الإيرادات,بحث دون نتائج في حركة الإيرادات,NotImplemented,,مشروط بفلتر القائمة
+FM03-011,الحركات المالية,حركة الإيرادات,تصفح وترتيب قائمة حركة الإيرادات,NotImplemented,,مشروط بوجود تصفح وترتيب
+FM03-012,الحركات المالية,حركة الإيرادات,رفض عملية غير مصرح بها في حركة الإيرادات,NotImplemented,,سلوك مستهدف
+FM03-013,الحركات المالية,حركة الإيرادات,السجل المرتبط عند محاولة الحذف في حركة الإيرادات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+FM03-014,الحركات المالية,حركة الإيرادات,فشل اتصال أثناء حفظ حركة الإيرادات,NotImplemented,,سلوك مستهدف
+FM03-015,الحركات المالية,حركة الإيرادات,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM03-016,الحركات المالية,حركة الإيرادات,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM03-017,الحركات المالية,حركة الإيرادات,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+FM03-018,الحركات المالية,حركة الإيرادات,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+FM03-019,الحركات المالية,حركة الإيرادات,إلزامية حقل القيمة,NotImplemented,,قاعدة ظاهرة بالكود
+FM03-020,الحركات المالية,حركة الإيرادات,إلزامية حقل المورد,NotImplemented,,قاعدة ظاهرة بالكود
+FM03-021,الحركات المالية,حركة الإيرادات,إلزامية حقل رقم فاتورة المورد,NotImplemented,,قاعدة ظاهرة بالكود
+FM03-022,الحركات المالية,حركة الإيرادات,قيمة مالية موجبة 10,NotImplemented,,سيناريو أعمال مقترح
+FM03-023,الحركات المالية,حركة الإيرادات,قيمة مالية صفر,NotImplemented,,السماح بقيمة صفر يحتاج اعتماد
+FM03-024,الحركات المالية,حركة الإيرادات,قيمة مالية سالبة,NotImplemented,,سيناريو أعمال مقترح
+FM03-025,الحركات المالية,حركة الإيرادات,قيمة 0.01,NotImplemented,,عدد المنازل النقدية يحتاج اعتماد
+FM03-026,الحركات المالية,حركة الإيرادات,تغيير وسيلة الدفع قبل الحفظ,NotImplemented,,مشروط بوسيلتين محليتين غير إلكترونيتين
+FM03-027,الحركات المالية,حركة الإيرادات,المعاينة تطابق السند,NotImplemented,,مشروط بإتاحة المعاينة
+FM03-028,الحركات المالية,حركة الإيرادات,تصنيف الإيراد الصحيح,NotImplemented,,سيناريو أعمال مقترح
+FM03-029,الحركات المالية,حركة الإيرادات,اختيار الخزنة المحلية,NotImplemented,,سيناريو أعمال مقترح
+FM04-001,الحركات المالية,حركة المصروفات,فتح شاشة حركة المصروفات,NotImplemented,,سلوك مستهدف
+FM04-002,الحركات المالية,حركة المصروفات,إضافة حركة المصروفات ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.FinancialMovements.ExpenseTransactionTest.addExpenseTransaction,A similar code reference is not exact manual coverage
+FM04-003,الحركات المالية,حركة المصروفات,تعديل حركة المصروفات والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.FinancialMovements.ExpenseTransactionTest.editExpenseTransaction,A similar code reference is not exact manual coverage
+FM04-004,الحركات المالية,حركة المصروفات,حذف حركة المصروفات غير مرتبط,ExistingPartialReference,EduPro.Tests.FinancialMovements.ExpenseTransactionTest.deleteExpenseTransaction,A similar code reference is not exact manual coverage
+FM04-005,الحركات المالية,حركة المصروفات,إلغاء إدخال حركة المصروفات قبل الحفظ,NotImplemented,,سلوك مستهدف
+FM04-006,الحركات المالية,حركة المصروفات,إلغاء تعديل حركة المصروفات,NotImplemented,,سلوك مستهدف
+FM04-007,الحركات المالية,حركة المصروفات,إلغاء تأكيد حذف حركة المصروفات,NotImplemented,,سلوك مستهدف
+FM04-008,الحركات المالية,حركة المصروفات,ضغط حفظ متكرر على حركة المصروفات,NotImplemented,,سلوك مستهدف
+FM04-009,الحركات المالية,حركة المصروفات,البحث عن سجل محدد في حركة المصروفات,NotImplemented,,مشروط بفلتر القائمة
+FM04-010,الحركات المالية,حركة المصروفات,بحث دون نتائج في حركة المصروفات,NotImplemented,,مشروط بفلتر القائمة
+FM04-011,الحركات المالية,حركة المصروفات,تصفح وترتيب قائمة حركة المصروفات,NotImplemented,,مشروط بوجود تصفح وترتيب
+FM04-012,الحركات المالية,حركة المصروفات,رفض عملية غير مصرح بها في حركة المصروفات,NotImplemented,,سلوك مستهدف
+FM04-013,الحركات المالية,حركة المصروفات,السجل المرتبط عند محاولة الحذف في حركة المصروفات,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+FM04-014,الحركات المالية,حركة المصروفات,فشل اتصال أثناء حفظ حركة المصروفات,NotImplemented,,سلوك مستهدف
+FM04-015,الحركات المالية,حركة المصروفات,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM04-016,الحركات المالية,حركة المصروفات,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM04-017,الحركات المالية,حركة المصروفات,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+FM04-018,الحركات المالية,حركة المصروفات,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+FM04-019,الحركات المالية,حركة المصروفات,إلزامية حقل القيمة,NotImplemented,,قاعدة ظاهرة بالكود
+FM04-020,الحركات المالية,حركة المصروفات,إلزامية حقل المورد,NotImplemented,,قاعدة ظاهرة بالكود
+FM04-021,الحركات المالية,حركة المصروفات,إلزامية حقل رقم فاتورة المورد,NotImplemented,,قاعدة ظاهرة بالكود
+FM04-022,الحركات المالية,حركة المصروفات,قيمة مالية موجبة 10,NotImplemented,,سيناريو أعمال مقترح
+FM04-023,الحركات المالية,حركة المصروفات,قيمة مالية صفر,NotImplemented,,السماح بقيمة صفر يحتاج اعتماد
+FM04-024,الحركات المالية,حركة المصروفات,قيمة مالية سالبة,NotImplemented,,سيناريو أعمال مقترح
+FM04-025,الحركات المالية,حركة المصروفات,قيمة 0.01,NotImplemented,,عدد المنازل النقدية يحتاج اعتماد
+FM04-026,الحركات المالية,حركة المصروفات,تغيير وسيلة الدفع قبل الحفظ,NotImplemented,,مشروط بوسيلتين محليتين غير إلكترونيتين
+FM04-027,الحركات المالية,حركة المصروفات,المعاينة تطابق السند,NotImplemented,,مشروط بإتاحة المعاينة
+FM04-028,الحركات المالية,حركة المصروفات,المصروف ورقم فاتورة المورد,NotImplemented,,مشروط بوضع المورد
+FM04-029,الحركات المالية,حركة المصروفات,فاتورة مورد مكررة لنفس المورد,NotImplemented,,تفرد فاتورة المورد يحتاج اعتماد
+FM04-030,الحركات المالية,حركة المصروفات,مصروف خاضع للضريبة,NotImplemented,,معدل وأساس ضريبة المصروف يحتاجان اعتماد
+FM05-001,الحركات المالية,خصومات الطلاب,فتح شاشة خصومات الطلاب,NotImplemented,,سلوك مستهدف
+FM05-002,الحركات المالية,خصومات الطلاب,إضافة خصومات الطلاب ببيانات صحيحة مستقلة,ExistingPartialReference,EduPro.Tests.FinancialMovements.StudentDiscountTest.addStudentDiscount,A similar code reference is not exact manual coverage
+FM05-003,الحركات المالية,خصومات الطلاب,تعديل خصومات الطلاب والتحقق بعد إعادة الفتح,ExistingPartialReference,EduPro.Tests.FinancialMovements.StudentDiscountTest.editStudentDiscount,A similar code reference is not exact manual coverage
+FM05-004,الحركات المالية,خصومات الطلاب,حذف خصومات الطلاب غير مرتبط,ExistingPartialReference,EduPro.Tests.FinancialMovements.StudentDiscountTest.deleteStudentDiscount,A similar code reference is not exact manual coverage
+FM05-005,الحركات المالية,خصومات الطلاب,إلغاء إدخال خصومات الطلاب قبل الحفظ,NotImplemented,,سلوك مستهدف
+FM05-006,الحركات المالية,خصومات الطلاب,إلغاء تعديل خصومات الطلاب,NotImplemented,,سلوك مستهدف
+FM05-007,الحركات المالية,خصومات الطلاب,إلغاء تأكيد حذف خصومات الطلاب,NotImplemented,,سلوك مستهدف
+FM05-008,الحركات المالية,خصومات الطلاب,ضغط حفظ متكرر على خصومات الطلاب,NotImplemented,,سلوك مستهدف
+FM05-009,الحركات المالية,خصومات الطلاب,البحث عن سجل محدد في خصومات الطلاب,NotImplemented,,مشروط بفلتر القائمة
+FM05-010,الحركات المالية,خصومات الطلاب,بحث دون نتائج في خصومات الطلاب,NotImplemented,,مشروط بفلتر القائمة
+FM05-011,الحركات المالية,خصومات الطلاب,تصفح وترتيب قائمة خصومات الطلاب,NotImplemented,,مشروط بوجود تصفح وترتيب
+FM05-012,الحركات المالية,خصومات الطلاب,رفض عملية غير مصرح بها في خصومات الطلاب,NotImplemented,,سلوك مستهدف
+FM05-013,الحركات المالية,خصومات الطلاب,السجل المرتبط عند محاولة الحذف في خصومات الطلاب,NotImplemented,,قاعدة حذف مرتبطة تحتاج اعتماد
+FM05-014,الحركات المالية,خصومات الطلاب,فشل اتصال أثناء حفظ خصومات الطلاب,NotImplemented,,سلوك مستهدف
+FM05-015,الحركات المالية,خصومات الطلاب,تاريخ الحركة عند بداية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM05-016,الحركات المالية,خصومات الطلاب,تاريخ الحركة عند نهاية الفترة,NotImplemented,,مشروط بسماح تعديل تاريخ الحركة
+FM05-017,الحركات المالية,خصومات الطلاب,تاريخ خارج الفترة المالية,NotImplemented,,سياسة الفترة تحتاج اعتماد
+FM05-018,الحركات المالية,خصومات الطلاب,قراءة رقم المستند والملاحظات بعد الحفظ,NotImplemented,,الملاحظات على مستوى البند في الرسوم والمرتجع
+FM05-019,الحركات المالية,خصومات الطلاب,إلزامية حقل الطالب,NotImplemented,,قاعدة ظاهرة بالكود
+FM05-020,الحركات المالية,خصومات الطلاب,خصم 10 على خدمة 100,NotImplemented,,سياسة الخصم تحتاج اعتماد
+FM05-021,الحركات المالية,خصومات الطلاب,خصم يتجاوز المتبقي,NotImplemented,,سيناريو أعمال مقترح
+FM05-022,الحركات المالية,خصومات الطلاب,تخصيص خصم على أكثر من فاتورة,NotImplemented,,مشروط بتخصيصات متعددة
+FM05-023,الحركات المالية,خصومات الطلاب,تغيير نوع الخصم والخدمة,NotImplemented,,سيناريو أعمال مقترح
+FM05-024,الحركات المالية,خصومات الطلاب,خصم صفري أو سالب,NotImplemented,,الخصم الصفري يحتاج اعتماد
+FM05-025,الحركات المالية,خصومات الطلاب,إلغاء خصم يعيد المستحق,NotImplemented,,سياسة عكس الخصم تحتاج اعتماد
+FM06-001,الحركات المالية,سند قبض مؤقت,فتح شاشة سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-002,الحركات المالية,سند قبض مؤقت,إضافة سند قبض مؤقت ببيانات صحيحة مستقلة,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-003,الحركات المالية,سند قبض مؤقت,تعديل سند قبض مؤقت والتحقق بعد إعادة الفتح,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-004,الحركات المالية,سند قبض مؤقت,حذف سند قبض مؤقت غير مرتبط,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-005,الحركات المالية,سند قبض مؤقت,إلغاء إدخال سند قبض مؤقت قبل الحفظ,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-006,الحركات المالية,سند قبض مؤقت,إلغاء تعديل سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-007,الحركات المالية,سند قبض مؤقت,إلغاء تأكيد حذف سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-008,الحركات المالية,سند قبض مؤقت,ضغط حفظ متكرر على سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-009,الحركات المالية,سند قبض مؤقت,البحث عن سجل محدد في سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-010,الحركات المالية,سند قبض مؤقت,بحث دون نتائج في سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-011,الحركات المالية,سند قبض مؤقت,تصفح وترتيب قائمة سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-012,الحركات المالية,سند قبض مؤقت,رفض عملية غير مصرح بها في سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-013,الحركات المالية,سند قبض مؤقت,السجل المرتبط عند محاولة الحذف في سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-014,الحركات المالية,سند قبض مؤقت,فشل اتصال أثناء حفظ سند قبض مؤقت,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-015,الحركات المالية,سند قبض مؤقت,تاريخ الحركة عند بداية الفترة,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-016,الحركات المالية,سند قبض مؤقت,تاريخ الحركة عند نهاية الفترة,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-017,الحركات المالية,سند قبض مؤقت,تاريخ خارج الفترة المالية,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-018,الحركات المالية,سند قبض مؤقت,قراءة رقم المستند والملاحظات بعد الحفظ,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-019,الحركات المالية,سند قبض مؤقت,إلزامية حقل الطالب,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-020,الحركات المالية,سند قبض مؤقت,إلزامية حقل القيمة,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-021,الحركات المالية,سند قبض مؤقت,قيمة مالية موجبة 10,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-022,الحركات المالية,سند قبض مؤقت,قيمة مالية صفر,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-023,الحركات المالية,سند قبض مؤقت,قيمة مالية سالبة,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-024,الحركات المالية,سند قبض مؤقت,قيمة 0.01,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-025,الحركات المالية,سند قبض مؤقت,تغيير وسيلة الدفع قبل الحفظ,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-026,الحركات المالية,سند قبض مؤقت,المعاينة تطابق السند,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-027,الحركات المالية,سند قبض مؤقت,إعادة فحص خطأ source أثناء الحفظ,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-028,الحركات المالية,سند قبض مؤقت,تعديل سند مؤقت محفوظ مسبقًا,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-029,الحركات المالية,سند قبض مؤقت,حذف سند مؤقت بلا تحصيل فعلي,RemovedByUser,,TemporaryVoucher removed from source and execution
+FM06-030,الحركات المالية,سند قبض مؤقت,عدم خلط المؤقت بالنهائي,RemovedByUser,,TemporaryVoucher removed from source and execution
+XX01-001,سيناريوهات مترابطة,التكامل والصلاحيات,رحلة طالب إلى رسوم ثم قبض ثم مرتجع,NotImplemented,,سياسة ترتيب المرتجع والتحصيل تحتاج اعتماد
+XX01-002,سيناريوهات مترابطة,التكامل والصلاحيات,رحلة مخزون استلام ثم صرف ثم تحويل,NotImplemented,,توقيت تأثير الحركات يحتاج اعتماد
+XX01-003,سيناريوهات مترابطة,التكامل والصلاحيات,رحلة موظف إلى سلفة ومسير,NotImplemented,,يحتاج بيئة رواتب منفصلة وقاعدة معتمدة
+XX01-004,سيناريوهات مترابطة,التكامل والصلاحيات,استقلال إضافة وتعديل وحذف المانويل,NotImplemented,,سيناريو أعمال مقترح
+XX01-005,سيناريوهات مترابطة,التكامل والصلاحيات,منع تغيير سجل مستخدم آخر بالتشابه,NotImplemented,,سلوك هوية مستهدف
+XX01-006,سيناريوهات مترابطة,التكامل والصلاحيات,جلسة ثانية تعدل نفس السجل,NotImplemented,,سياسة التزامن تحتاج اعتماد
+XX01-007,سيناريوهات مترابطة,التكامل والصلاحيات,تحديث صفحة بعد نجاح الحفظ,NotImplemented,,سلوك idempotency مستهدف
+XX01-008,سيناريوهات مترابطة,التكامل والصلاحيات,عزل فشل حفظ عن التبعيات,NotImplemented,,سيناريو أعمال مقترح
+XX01-009,سيناريوهات مترابطة,التكامل والصلاحيات,قراءة الأرقام العربية والإنجليزية,NotImplemented,,دعم الأرقام المحلية يحتاج اعتماد
+XX01-010,سيناريوهات مترابطة,التكامل والصلاحيات,تاريخ حول منتصف الليل,NotImplemented,,سياسة timezone تحتاج اعتماد
+XX01-011,سيناريوهات مترابطة,التكامل والصلاحيات,تكبير العرض والتنقل بالكيبورد,NotImplemented,,سيناريو أعمال مقترح
+XX01-012,سيناريوهات مترابطة,التكامل والصلاحيات,عدم تسريب أسرار في التقرير,NotImplemented,,متطلب أدلة الاختبار
+XX01-013,سيناريوهات مترابطة,التكامل والصلاحيات,التنظيف بترتيب الاعتماد,NotImplemented,,منهج تنظيف الاختبار
+FEE-BUS-001,الفواتير,الرسوم المستحقة,New fee overview,VerifiedBusinessScenario,EduPro.Tests.Invoices.DeservedFeeConversionTest.newFeeHasNoInvoiceAndFullRemaining,fees-business-release: passed; supplemental user-confirmed requirement outside original workbook
+FEE-BUS-002,الفواتير,الرسوم المستحقة,Partial40 of100,VerifiedBusinessScenario,EduPro.Tests.Invoices.DeservedFeeConversionTest.partiallyConvertFeeToSales,fees-business-release: passed; supplemental user-confirmed requirement outside original workbook
+FEE-BUS-003,الفواتير,الرسوم المستحقة,Full100,VerifiedBusinessScenario,EduPro.Tests.Invoices.DeservedFeeConversionTest.fullyConvertFeeToSales,fees-business-release: passed; supplemental user-confirmed requirement outside original workbook
+FEE-BUS-004,الفواتير,الرسوم المستحقة,Partial40 then remaining60,VerifiedBusinessScenario,EduPro.Tests.Invoices.DeservedFeeConversionTest.completeRemainingAfterPartialConversion,fees-business-release: passed; supplemental user-confirmed requirement outside original workbook

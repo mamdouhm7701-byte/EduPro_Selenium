@@ -7,6 +7,5 @@
     <class name="EduPro.Tests.FinancialMovements.IncomeTransactionTest"/>
     <class name="EduPro.Tests.FinancialMovements.ExpenseTransactionTest"/>
     <class name="EduPro.Tests.FinancialMovements.StudentDiscountTest"/>
-    <class name="EduPro.Tests.FinancialMovements.TemporaryVoucherTest"/>
   </classes></test>
 </suite>

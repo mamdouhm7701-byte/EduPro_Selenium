@@ -26,8 +26,8 @@ public final class DocumentAssertions {
         }
         if(kind.equals("BenefitDeduction"))number(saved.path("value"),benefit,"Benefit amount");
         if(kind.equals("AdvancePayment"))number(saved.path("total"),"100","Advance amount");
-        if(Set.of("IncomeTransaction","ExpenseTransaction","CollectionVoucher","PaymentVoucher","TemporaryVoucher").contains(kind)) {
-            String field=Set.of("CollectionVoucher","PaymentVoucher","TemporaryVoucher").contains(kind)?"voucherValue":"value";
+        if(Set.of("IncomeTransaction","ExpenseTransaction","CollectionVoucher","PaymentVoucher").contains(kind)) {
+            String field=Set.of("CollectionVoucher","PaymentVoucher").contains(kind)?"voucherValue":"value";
             number(saved.path(field),"10","Financial document amount");
         }
     }

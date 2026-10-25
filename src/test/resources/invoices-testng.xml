@@ -5,5 +5,6 @@
     <class name="EduPro.Tests.Invoices.SalesInvoiceTest"/>
     <class name="EduPro.Tests.Invoices.ReturnInvoiceTest"/>
     <class name="EduPro.Tests.Invoices.DeservedFeeTest"/>
+    <class name="EduPro.Tests.Invoices.DeservedFeeConversionTest"/>
   </classes></test>
 </suite>

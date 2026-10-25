@@ -1,24 +1,24 @@
 # نتائج التشغيل الفعلية
 
-هذا **ملخص مجمّع لأحدث محاولة لكل حالة عبر عدة تشغيلات يوم 25 أكتوبر 2026**، وليس تشغيلًا واحدًا جديدًا لكل الحالات على آخر نسخة. يحدد `target/runs/active-delivery-latest/origins.json` مصدر كل نتيجة؛ وتبقى أدلة كل تشغيل أصلي محفوظة.
+الملخص الحالي **154 حالة ناجحة** يمثل أحدث محاولات متعددة، وليس تشغيلًا شاملًا جديدًا واحدًا لكل الحالات على آخر نسخة. مصدر كل حالة في `target/runs/sheet-delivery-latest/origins.json`. استُبعد سند القبض المؤقت بالكامل بطلب المستخدم، كما استُبعدت المشتريات والمخازن والجرد من التشغيل الحالي. الملفات التاريخية لا تعني أن هذه الشاشات مشمولة الآن.
 
-النطاق الحالي يستبعد المشتريات والمخازن والجرد المؤجلة بطلب المستخدم، ويستبعد الحسابات العامة. العدد 132 يشمل 129 حالة CRUD موزعة على 43 شاشة، وحالتي عرض للرواتب، وحالة تحقق من الفرع وأحدث سنة مالية. اختبارات الرواتب لا تنفذ احتسابًا أو CRUD لمسير.
+دفعة الشيت الجديدة: **20 حالة** عبر عشر شاشات للأكواد العامة (إلغاء الإضافة وحفظ العربي والإنجليزي مستقلين). نجحت18في التشغيل الأول ثم الحالتان الباقيتان في إعادة التحقق. لا تعادل هذه الدفعة أتمتة1414حالة الشيت؛ الخريطة التفصيلية في `MANUAL_AUTOMATION_MAP.csv` تفرق بين الكود الجزئي والباقي والعمليات المؤجلة.
 
-- الملخص: **129 ناجح، 3 أخطاء تنفيذ، 0 متجاوز**. الحالات الثلاث تخص سند القبض المؤقت؛ رفض الخادم إضافة المستند برسالة `Value cannot be null. (Parameter 'source')`، ولذلك لم يصل سيناريو التعديل أو الحذف إلى إجراءه المستهدف.
-- آخر إعادة تحقق بعد تصحيح انتظار الحقول: **6/6 ناجحة** لسند القبض ومرتجع المبيعات، في `20261025-144526-selected`.
-- الفحوص المحلية: **4/4 ناجحة** على النسخة الأخيرة. اختيار طريقة اختبار غير موجودة أعاد رمز فشل 1 ورسالة `No tests were executed`، كما هو مطلوب لمنع النجاح الفارغ.
-- السياق: الفرع «الفنطاس» 73، والفترة المالية الأحدث المتاحة أثناء التشغيل `2026/2027`؛ الاختيار ديناميكي ويعاد التحقق منه بعد تحديث الصفحة.
-- التنظيف النهائي: **0 سجلات استرجاع تحتوي بيانات معلقة**. لم يُعدل مشروع المرجع `Plugin_ERP`.
+الرسوم المستحقة: **5/5 ناجحة في تشغيل مستقل نهائي** `fees-business-release` على النسخة الأخيرة: جديد0/متبقي100؛ تحويل جزئي40/متبقي60؛ كلي100/متبقي0؛ استكمال60بعد40مع فاتورتين مجموعهما100؛ واكتشاف الفاتورة الثانية بعلامتها عندما لم يسجل معرفها بالطريق المعتاد. قورنت المبالغ والطالب والخدمة والفواتير المرتبطة وحالة الاستعراض. هذا تحويل إلى مبيعات، وليس تحصيلًا بسند قبض.
 
-مصدر الأدلة: `G:\EduPro_Selenium\target\runs\active-delivery-latest\allure-results`. تاريخ إنشاء التقرير: 2026-10-25 14:48:04 +03:00.
+استرجاع السجلات التجريبية المحددة: **1/1 ناجح** في `sheet-recovery`، و**1/1 ناجح** في `fees-uncaptured-recovery`. الفحوص المحلية النهائية **4/4 ناجحة**. جرى فحص سجلات التنظيف بعد انتهاء جميع الاختبارات؛ لا تستخدم `mvn clean` لحذف الأدلة.
+
+الحدود: حالات الرواتب القديمة للعرض فقط؛ قواعد الخصم والضريبة متعددة الخدمات وعكس تحويل الرسوم ليست مثبتة بهذه الحالات الخمس. الحسابات العامة خارج النطاق. لا تعديل لمشروع المرجع Plugin_ERP.
+
+مصدر الأدلة: `G:\EduPro_Selenium\target\runs\sheet-delivery-latest\allure-results`. تاريخ إنشاء التقرير: 2026-10-26 00:12:19 +03:00.
 
 هذه نتائج الحالات الموجودة في التشغيل المحدد فقط؛ لا تشمل تلقائيًا حالات لم تُشغّل. الخطأ أو التجاوز لا يُحسب نجاحًا. راجع أيضًا أخطاء Before/After في سجل Maven؛ نجاح جسم الحالة لا يلغي فشل التنظيف.
 
 | الحالة | العدد |
 |---|---:|
-| ناجح | 129 |
+| ناجح | 154 |
 | فشل تحقق | 0 |
-| خطأ أثناء التنفيذ | 3 |
+| خطأ أثناء التنفيذ | 0 |
 | متجاوز | 0 |
 | غير محدد | 0 |
 
@@ -50,39 +50,56 @@
 | `EduPro.Tests.FinancialMovements.StudentDiscountTest.addStudentDiscount` | ناجح |  |
 | `EduPro.Tests.FinancialMovements.StudentDiscountTest.deleteStudentDiscount` | ناجح |  |
 | `EduPro.Tests.FinancialMovements.StudentDiscountTest.editStudentDiscount` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.TemporaryVoucherTest.addTemporaryVoucher` | خطأ أثناء التنفيذ | Application rejected save: خطأ×Value cannot be null. (Parameter 'source')OKNoCancel |
-| `EduPro.Tests.FinancialMovements.TemporaryVoucherTest.deleteTemporaryVoucher` | خطأ أثناء التنفيذ | Application rejected save: خطأ×Value cannot be null. (Parameter 'source')OKNoCancel |
-| `EduPro.Tests.FinancialMovements.TemporaryVoucherTest.editTemporaryVoucher` | خطأ أثناء التنفيذ | Application rejected save: خطأ×Value cannot be null. (Parameter 'source')OKNoCancel |
 | `EduPro.Tests.GeneralCodes.AreaTest.addArea` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.AreaTest.cancelAddArea` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.AreaTest.deleteArea` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.AreaTest.editArea` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.AreaTest.preserveBilingualArea` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.BankTest.addBank` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.BankTest.cancelAddBank` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.BankTest.deleteBank` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.BankTest.editBank` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.BankTest.preserveBilingualBank` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.BusTest.addBus` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.BusTest.cancelAddBus` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.BusTest.deleteBus` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.BusTest.editBus` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.BusTest.preserveBilingualBus` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.DiscountTest.addDiscount` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.DiscountTest.cancelAddDiscount` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.DiscountTest.deleteDiscount` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.DiscountTest.editDiscount` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.DiscountTest.preserveBilingualDiscount` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.DriverTest.addDriver` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.DriverTest.cancelAddDriver` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.DriverTest.deleteDriver` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.DriverTest.editDriver` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.DriverTest.preserveBilingualDriver` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.ExpenseTest.addExpense` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.ExpenseTest.cancelAddExpense` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.ExpenseTest.deleteExpense` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.ExpenseTest.editExpense` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.ExpenseTest.preserveBilingualExpense` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.IncomeTest.addIncome` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.IncomeTest.cancelAddIncome` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.IncomeTest.deleteIncome` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.IncomeTest.editIncome` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.IncomeTest.preserveBilingualIncome` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.PaymentMethodTest.addPaymentMethod` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.PaymentMethodTest.cancelAddPaymentMethod` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.PaymentMethodTest.deletePaymentMethod` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.PaymentMethodTest.editPaymentMethod` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.PaymentMethodTest.preserveBilingualPaymentMethod` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.SafeTest.addSafe` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.SafeTest.cancelAddSafe` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.SafeTest.deleteSafe` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.SafeTest.editSafe` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.SafeTest.preserveBilingualSafe` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.SupplierTest.addSupplier` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.SupplierTest.cancelAddSupplier` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.SupplierTest.deleteSupplier` | ناجح |  |
 | `EduPro.Tests.GeneralCodes.SupplierTest.editSupplier` | ناجح |  |
+| `EduPro.Tests.GeneralCodes.SupplierTest.preserveBilingualSupplier` | ناجح |  |
 | `EduPro.Tests.HumanResources.DepartmentTest.addDepartment` | ناجح |  |
 | `EduPro.Tests.HumanResources.DepartmentTest.deleteDepartment` | ناجح |  |
 | `EduPro.Tests.HumanResources.DepartmentTest.editDepartment` | ناجح |  |
@@ -110,6 +127,11 @@
 | `EduPro.Tests.HumanResources.VacationTypeTest.addVacationType` | ناجح |  |
 | `EduPro.Tests.HumanResources.VacationTypeTest.deleteVacationType` | ناجح |  |
 | `EduPro.Tests.HumanResources.VacationTypeTest.editVacationType` | ناجح |  |
+| `EduPro.Tests.Invoices.DeservedFeeConversionTest.completeRemainingAfterPartialConversion` | ناجح |  |
+| `EduPro.Tests.Invoices.DeservedFeeConversionTest.fullyConvertFeeToSales` | ناجح |  |
+| `EduPro.Tests.Invoices.DeservedFeeConversionTest.newFeeHasNoInvoiceAndFullRemaining` | ناجح |  |
+| `EduPro.Tests.Invoices.DeservedFeeConversionTest.partiallyConvertFeeToSales` | ناجح |  |
+| `EduPro.Tests.Invoices.DeservedFeeConversionTest.recoverUncapturedSecondInvoice` | ناجح |  |
 | `EduPro.Tests.Invoices.DeservedFeeTest.addDeservedFee` | ناجح |  |
 | `EduPro.Tests.Invoices.DeservedFeeTest.deleteDeservedFee` | ناجح |  |
 | `EduPro.Tests.Invoices.DeservedFeeTest.editDeservedFee` | ناجح |  |

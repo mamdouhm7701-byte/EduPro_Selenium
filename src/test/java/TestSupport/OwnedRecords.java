@@ -89,11 +89,23 @@ public class OwnedRecords implements AutoCloseable {
     private boolean owns(OwnedRecord record,JsonNode value) {
         var reference=references.get(record);
         if(reference==null) {
-            JsonNode identity=record.identityField().startsWith("/")?value.at(record.identityField()):value.path(record.identityField());
+            JsonNode identity=identity(record,value);
             return identity.asText().startsWith(record.marker()+"_");
         }
         JsonNode foreign=reference.field().startsWith("/")?value.at(reference.field()):value.path(reference.field());
-        return foreign.asInt()==reference.id() && owns(reference.owner(),read(reference.owner()));
+        if(foreign.asInt()!=reference.id() || !owns(reference.owner(),read(reference.owner())))return false;
+        // A converted fee can create several invoices for one owned student.
+        // Require the independent conversion marker as well as its owned parent.
+        return !record.identityField().equals("/invoiceLines/0/notes")
+                || identity(record,value).asText().startsWith(record.marker()+"_");
+    }
+    private JsonNode identity(OwnedRecord record,JsonNode value) {
+        if(record.endpoint().equals("Invoices") && record.identityField().equals("/invoiceLines/0/notes")
+                && value.at(record.identityField()).isMissingNode() && value.path("id").asInt()>0) {
+            // Invoice list responses deliberately omit invoiceLines; detail is required.
+            return api.get("Invoices/"+value.path("id").asInt()).at(record.identityField());
+        }
+        return record.identityField().startsWith("/")?value.at(record.identityField()):value.path(record.identityField());
     }
     public OwnedRecord createMaster(String endpoint,String purpose,Map<String,Object> extras) {
         OwnedRecord record=reserve(endpoint,purpose);

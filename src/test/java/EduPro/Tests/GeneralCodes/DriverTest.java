@@ -15,4 +15,10 @@ public class DriverTest extends MasterScenarioTest {
 
     @Test(groups="ui", description="السائقون — حذف سجل مجهز للحالة والتحقق من غيابه")
     public void deleteDriver() { deleteAndVerify(new DriverPage(driver,settings),"Driver","Drivers"); }
+
+    @Test(groups={"ui","sheet-expansion","GC09-005"}, description="GC09-005 — إلغاء إدخال السائقون قبل الحفظ")
+    public void cancelAddDriver() { cancelAddAndVerify(new DriverPage(driver,settings),"Driver","Drivers"); }
+
+    @Test(groups={"ui","sheet-expansion","GC09-015"}, description="GC09-015 — حفظ الاسم العربي والإنجليزي بشكل مستقل")
+    public void preserveBilingualDriver() { preserveBilingualAndVerify(new DriverPage(driver,settings),"Driver","Drivers"); }
 }

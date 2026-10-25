@@ -15,4 +15,10 @@ public class BankTest extends MasterScenarioTest {
 
     @Test(groups="ui", description="البنوك — حذف سجل مجهز للحالة والتحقق من غيابه")
     public void deleteBank() { deleteAndVerify(new BankPage(driver,settings),"Bank","Banks"); }
+
+    @Test(groups={"ui","sheet-expansion","GC04-005"}, description="GC04-005 — إلغاء إدخال البنوك قبل الحفظ")
+    public void cancelAddBank() { cancelAddAndVerify(new BankPage(driver,settings),"Bank","Banks"); }
+
+    @Test(groups={"ui","sheet-expansion","GC04-015"}, description="GC04-015 — حفظ الاسم العربي والإنجليزي بشكل مستقل")
+    public void preserveBilingualBank() { preserveBilingualAndVerify(new BankPage(driver,settings),"Bank","Banks"); }
 }

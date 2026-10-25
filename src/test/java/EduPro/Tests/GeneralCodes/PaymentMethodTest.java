@@ -15,4 +15,10 @@ public class PaymentMethodTest extends MasterScenarioTest {
 
     @Test(groups="ui", description="طرق الدفع — حذف سجل مجهز للحالة والتحقق من غيابه")
     public void deletePaymentMethod() { deleteAndVerify(new PaymentMethodPage(driver,settings),"PaymentMethod","PaymentMethods"); }
+
+    @Test(groups={"ui","sheet-expansion","GC05-005"}, description="GC05-005 — إلغاء إدخال طرق الدفع قبل الحفظ")
+    public void cancelAddPaymentMethod() { cancelAddAndVerify(new PaymentMethodPage(driver,settings),"PaymentMethod","PaymentMethods"); }
+
+    @Test(groups={"ui","sheet-expansion","GC05-015"}, description="GC05-015 — حفظ الاسم العربي والإنجليزي بشكل مستقل")
+    public void preserveBilingualPaymentMethod() { preserveBilingualAndVerify(new PaymentMethodPage(driver,settings),"PaymentMethod","PaymentMethods"); }
 }

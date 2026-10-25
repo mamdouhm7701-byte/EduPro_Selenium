@@ -18,10 +18,10 @@ public class DocumentFixtures {
                 choices.put(income?"income":"expense",category.name());
                 safe=fixtures.createMaster("Safes","transaction-safe").name();fields.put("value","10");
             }
-            case "CollectionVoucher","PaymentVoucher","TemporaryVoucher","StudentDiscount","SalesInvoice","ReturnInvoice","DeservedFee" -> {
+            case "CollectionVoucher","PaymentVoucher","StudentDiscount","SalesInvoice","ReturnInvoice","DeservedFee" -> {
                 var prepared=new MasterFixtures(fixtures,context).prepare("Student","student-fixture");
                 var ownedStudent=fixtures.createMaster("Students","document-student",prepared.extras());
-                if(kind.equals("DeservedFee") || kind.equals("TemporaryVoucher"))fixtures.bindOwner(record,ownedStudent,"studentId");
+                if(kind.equals("DeservedFee"))fixtures.bindOwner(record,ownedStudent,"studentId");
                 student=ownedStudent.name();
                 if(kind.equals("CollectionVoucher") || kind.equals("PaymentVoucher")) {
                     safe=fixtures.createMaster("Safes","voucher-safe").name();fields.put("value","10");
@@ -44,11 +44,7 @@ public class DocumentFixtures {
                     var discount=fixtures.createMaster("Discounts","student-discount-type",discountData.extras());
                     choices.put("discountType",discount.name());fields.put("discountValue","10");
                 }
-                if(kind.equals("TemporaryVoucher")) {
-                    var electronic=api.list("PaymentMethods?includeElectronic=true").stream().filter(p -> p.path("isElectronicPayment").asBoolean()).findFirst()
-                            .orElseThrow(() -> new IllegalStateException("No electronic payment method is configured for temporary vouchers"));
-                    choices.put("PaymentMethods",electronic.path("arabicName").asText());fields.put("value","10");
-                }
+
             }
             case "VacationRequest","BenefitDeduction","AdvancePayment" -> {
                 var prepared=new MasterFixtures(fixtures,context).prepare("Employee","employee-fixture");

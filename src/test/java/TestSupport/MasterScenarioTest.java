@@ -12,6 +12,33 @@ public abstract class MasterScenarioTest extends BaseTest {
         api=new ApiSession(driver,settings,context);fixtures=new OwnedRecords(api);
     }
     @AfterMethod(alwaysRun=true) public void cleanupScenario() {if(fixtures!=null) {fixtures.close();fixtures=null;}}
+    protected void cancelAddAndVerify(MasterPage page,String kind,String endpoint) {
+        var record=fixtures.reserve(endpoint,kind+"-cancel-add");
+        var data=new MasterFixtures(fixtures,context).prepare(kind,record.name());
+        page.open();page.beginAdd();page.fill(data.ui());page.closeWithoutSaving();
+        page.open();
+        Assert.assertTrue(fixtures.read(record).isNull(),"Cancelled input must be absent from the complete saved collection");
+        Assert.assertFalse(page.containsExact(record.name()),"Cancelled input must not appear in the refreshed list");
+        fixtures.releaseUnwritten(record);
+    }
+    protected void preserveBilingualAndVerify(MasterPage page,String kind,String endpoint) {
+        var record=fixtures.reserve(endpoint,kind+"-bilingual");
+        String arabic=record.marker()+"_عربي",english=record.marker()+"_English";
+        var data=new MasterFixtures(fixtures,context).prepare(kind,record.name());
+        data.ui().field("arabicName",arabic).field("englishName",english);
+        page.open();page.beginAdd();page.fill(data.ui());
+        var observer=new SaveObserver(driver);observer.watch(fixtures.saveIdentity(record));
+        fixtures.retainUncertainSave(record);
+        try {page.save();}
+        catch(RuntimeException failure) {
+            if(observer.definitelyUnwritten())fixtures.releaseUnwritten(record);
+            throw failure;
+        }
+        var saved=fixtures.awaitRecord(record);
+        Assert.assertEquals(saved.path("arabicName").asText(),arabic,"Arabic characters must persist independently");
+        Assert.assertEquals(saved.path("englishName").asText(),english,"English characters must persist independently");
+        page.open();Assert.assertTrue(page.waitForExact(arabic),"Arabic name must survive refresh");
+    }
     protected void addAndVerify(MasterPage page,String kind,String endpoint) {
         var record=fixtures.reserve(endpoint,kind+"-add");
         var data=new MasterFixtures(fixtures,context).prepare(kind,record.name());

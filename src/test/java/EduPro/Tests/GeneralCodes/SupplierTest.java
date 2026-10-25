@@ -15,4 +15,10 @@ public class SupplierTest extends MasterScenarioTest {
 
     @Test(groups="ui", description="الموردون — حذف سجل مجهز للحالة والتحقق من غيابه")
     public void deleteSupplier() { deleteAndVerify(new SupplierPage(driver,settings),"Supplier","Suppliers"); }
+
+    @Test(groups={"ui","sheet-expansion","GC07-005"}, description="GC07-005 — إلغاء إدخال الموردون قبل الحفظ")
+    public void cancelAddSupplier() { cancelAddAndVerify(new SupplierPage(driver,settings),"Supplier","Suppliers"); }
+
+    @Test(groups={"ui","sheet-expansion","GC07-015"}, description="GC07-015 — حفظ الاسم العربي والإنجليزي بشكل مستقل")
+    public void preserveBilingualSupplier() { preserveBilingualAndVerify(new SupplierPage(driver,settings),"Supplier","Suppliers"); }
 }

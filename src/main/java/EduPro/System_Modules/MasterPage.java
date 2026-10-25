@@ -29,7 +29,19 @@ public abstract class MasterPage {
         actions.waits.settled();
     }
     @Step("فتح نموذج الإضافة") public void beginAdd() {
-        actions.click(By.xpath("//button[@data-action-type='new'][normalize-space()='إضافة']"));
+        By create=By.xpath("//button[@data-action-type='new'][normalize-space()='إضافة']");
+        By form=By.cssSelector("[role='dialog'] input#arabicName,[role='dialog'] input[name='arabicName']");
+        long[] lastClick={0};
+        actions.waits.until.until(d -> {
+            if(actions.waits.visible(form))return true;
+            if(System.nanoTime()-lastClick[0]>java.time.Duration.ofSeconds(2).toNanos()) {
+                try {
+                    var buttons=d.findElements(create).stream().filter(WebElement::isDisplayed).filter(WebElement::isEnabled).toList();
+                    if(!buttons.isEmpty()) {buttons.getFirst().click();lastClick[0]=System.nanoTime();}
+                } catch(StaleElementReferenceException | ElementClickInterceptedException rendering) {return false;}
+            }
+            return false;
+        });
         awaitForm();
     }
     protected void awaitForm() {
