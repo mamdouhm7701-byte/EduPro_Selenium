@@ -11,5 +11,7 @@
     <class name="EduPro.Tests.SchoolData.ClassroomTest"/>
     <class name="EduPro.Tests.SchoolData.GuardianTest"/>
     <class name="EduPro.Tests.SchoolData.StudentTest"/>
-  </classes></test>
+      <class name="EduPro.Tests.SchoolData.SchoolDataCoverageTest"/>
+  <class name="EduPro.Tests.SchoolData.SchoolDataFiltersTest"/>
+</classes></test>
 </suite>

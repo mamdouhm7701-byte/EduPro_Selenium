@@ -13,6 +13,7 @@ public class FormFields {
         return By.xpath("//*[self::input or self::textarea][@name="+literal+" or @id="+literal+"] | //fieldset[@name="+literal+" or @label-text="+literal+"]//input[not(@type='hidden')]");
     }
     public void type(String name,String value) { actions.type(input(name),value); }
+    public void blur(String name) {actions.waits.visibleElement(input(name)).sendKeys(Keys.TAB);}
     public String read(String name) { return actions.value(input(name)); }
     public void select(String name,String exactText) {
         exactText=exactText.replace('\u00a0',' ').strip().replaceAll("\\s+"," ");
@@ -36,7 +37,20 @@ public class FormFields {
         });
     }
     public void date(String name,java.time.LocalDate date) {
-        type(name,date.format(java.time.format.DateTimeFormatter.ofPattern("yyyy/MM/dd")));
-        actions.waits.visibleElement(input(name)).sendKeys(Keys.TAB,Keys.ESCAPE);
+        String expected=date.format(java.time.format.DateTimeFormatter.ofPattern("yyyy/MM/dd"));
+        long[] lastInput={0};
+        try {actions.waits.until.until(d -> {
+            var element=actions.waits.visibleElement(input(name));
+            String value=element.getDomProperty("value");
+            if(EduPro.Utilities.DateValues.represents(value,date))return true;
+            if(System.nanoTime()-lastInput[0]>java.time.Duration.ofSeconds(2).toNanos()) {
+                type(name,expected);actions.waits.visibleElement(input(name)).sendKeys(Keys.TAB,Keys.ESCAPE);lastInput[0]=System.nanoTime();
+            }
+            return false;
+        });} catch(TimeoutException failure) {
+            String actual=read(name);
+            io.qameta.allure.Allure.addAttachment("قيمة التاريخ الفعلية عند انتهاء الانتظار",name+" expected="+date+" actual=["+actual+"] codePoints="+actual.codePoints().mapToObj(Integer::toHexString).toList());
+            throw failure;
+        }
     }
 }

@@ -11,9 +11,20 @@ public final class SaveObserver {
     public SaveObserver(WebDriver driver) {this.driver=driver;}
     public void watch(Map<String,Object> identity) {
         ((JavascriptExecutor)driver).executeScript("""
-            window.__eduproCapture = {...arguments[0], savedId:0, status:0, sent:false, anyWriteSent:false, pendingWrites:0, allWritesRejected:true, requests:[]};
+            window.__eduproCapture = {...arguments[0], savedId:0, status:0, sent:false, anyWriteSent:false, pendingWrites:0, allWritesRejected:true, requests:[], formEvents:[]};
             if (!window.__eduproCaptureInstalled) {
               window.__eduproCaptureInstalled = true;
+              document.addEventListener('click',event=>{
+                const button=event.target.closest?.('button[data-action-type="save"]');
+                if(button && window.__eduproCapture)window.__eduproCapture.formEvents.push({type:'save-click',disabled:button.disabled});
+              },true);
+              document.addEventListener('submit',event=>{
+                if(window.__eduproCapture)window.__eduproCapture.formEvents.push({type:'form-submit'});
+              },true);
+              document.addEventListener('invalid',event=>{
+                const e=event.target;
+                if(window.__eduproCapture)window.__eduproCapture.formEvents.push({type:'native-invalid',field:e.name||e.id,message:e.validationMessage});
+              },true);
               const open=XMLHttpRequest.prototype.open,send=XMLHttpRequest.prototype.send;
               XMLHttpRequest.prototype.open=function(method,url,...rest) {this.__eduproMethod=method;this.__eduproUrl=url;return open.call(this,method,url,...rest);};
               XMLHttpRequest.prototype.send=function(body) {
@@ -34,6 +45,7 @@ public final class SaveObserver {
             """,identity);
     }
     public int peekId() {return ((Number)((JavascriptExecutor)driver).executeScript("return window.__eduproCapture?.savedId || 0")).intValue();}
+    public int ownedResponseStatus() {return ((Number)((JavascriptExecutor)driver).executeScript("return window.__eduproCapture?.sent ? window.__eduproCapture.status : 0")).intValue();}
     public boolean definitelyUnwritten() {return (Boolean)((JavascriptExecutor)driver).executeScript("const c=window.__eduproCapture;return !!c && (!c.anyWriteSent || (c.pendingWrites===0 && c.allWritesRejected))");}
     public int savedId() {
         return new WebDriverWait(driver,Duration.ofSeconds(25)).until(d -> {

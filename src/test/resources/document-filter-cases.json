@@ -1,0 +1,533 @@
+[
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-009",
+    "operation": "number",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-010",
+    "operation": "none",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-FLT-reset",
+    "operation": "reset",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-FLT-from",
+    "operation": "from",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-FLT-to",
+    "operation": "to",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-FLT-exact",
+    "operation": "exact",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-FLT-conflict",
+    "operation": "conflict",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-009",
+    "operation": "number",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-010",
+    "operation": "none",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-FLT-reset",
+    "operation": "reset",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-FLT-from",
+    "operation": "from",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-FLT-to",
+    "operation": "to",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-FLT-exact",
+    "operation": "exact",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-FLT-conflict",
+    "operation": "conflict",
+    "route": "invoices"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-009",
+    "operation": "number",
+    "route": "deservedFees/"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-010",
+    "operation": "none",
+    "route": "deservedFees/"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-FLT-reset",
+    "operation": "reset",
+    "route": "deservedFees/"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-FLT-from",
+    "operation": "from",
+    "route": "deservedFees/"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-FLT-to",
+    "operation": "to",
+    "route": "deservedFees/"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-FLT-exact",
+    "operation": "exact",
+    "route": "deservedFees/"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-FLT-conflict",
+    "operation": "conflict",
+    "route": "deservedFees/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-009",
+    "operation": "number",
+    "route": "collection-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-010",
+    "operation": "none",
+    "route": "collection-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-FLT-reset",
+    "operation": "reset",
+    "route": "collection-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-FLT-from",
+    "operation": "from",
+    "route": "collection-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-FLT-to",
+    "operation": "to",
+    "route": "collection-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-FLT-exact",
+    "operation": "exact",
+    "route": "collection-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-FLT-conflict",
+    "operation": "conflict",
+    "route": "collection-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-009",
+    "operation": "number",
+    "route": "payment-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-010",
+    "operation": "none",
+    "route": "payment-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-FLT-reset",
+    "operation": "reset",
+    "route": "payment-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-FLT-from",
+    "operation": "from",
+    "route": "payment-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-FLT-to",
+    "operation": "to",
+    "route": "payment-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-FLT-exact",
+    "operation": "exact",
+    "route": "payment-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-FLT-conflict",
+    "operation": "conflict",
+    "route": "payment-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-009",
+    "operation": "number",
+    "route": "income-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-010",
+    "operation": "none",
+    "route": "income-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-FLT-reset",
+    "operation": "reset",
+    "route": "income-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-FLT-from",
+    "operation": "from",
+    "route": "income-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-FLT-to",
+    "operation": "to",
+    "route": "income-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-FLT-exact",
+    "operation": "exact",
+    "route": "income-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-FLT-conflict",
+    "operation": "conflict",
+    "route": "income-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-009",
+    "operation": "number",
+    "route": "expense-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-010",
+    "operation": "none",
+    "route": "expense-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-FLT-reset",
+    "operation": "reset",
+    "route": "expense-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-FLT-from",
+    "operation": "from",
+    "route": "expense-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-FLT-to",
+    "operation": "to",
+    "route": "expense-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-FLT-exact",
+    "operation": "exact",
+    "route": "expense-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-FLT-conflict",
+    "operation": "conflict",
+    "route": "expense-transactions/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-009",
+    "operation": "number",
+    "route": "studentDiscounts/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-010",
+    "operation": "none",
+    "route": "studentDiscounts/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-FLT-reset",
+    "operation": "reset",
+    "route": "studentDiscounts/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-FLT-from",
+    "operation": "from",
+    "route": "studentDiscounts/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-FLT-to",
+    "operation": "to",
+    "route": "studentDiscounts/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-FLT-exact",
+    "operation": "exact",
+    "route": "studentDiscounts/"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-FLT-conflict",
+    "operation": "conflict",
+    "route": "studentDiscounts/"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "VacationRequest",
+    "screen": "طلب إجازة",
+    "endpoint": "RequestVacation",
+    "id": "EM01-009",
+    "operation": "employee",
+    "route": "vacationRequest/"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "BenefitDeduction",
+    "screen": "استحقاقات واستقطاعات",
+    "endpoint": "EmployeeBenefitsDeductions",
+    "id": "EM02-009",
+    "operation": "employee",
+    "route": "benefitsAndDeductions/"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "AdvancePayment",
+    "screen": "السلف",
+    "endpoint": "EmployeeBenefitsDeductions",
+    "id": "EM03-009",
+    "operation": "employee",
+    "route": "employeeAdvancePayment/"
+  }
+]

@@ -1,0 +1,2369 @@
+[
+  {
+    "module": "GeneralCodes",
+    "kind": "Income",
+    "screen": "الإيرادات",
+    "endpoint": "Incomes",
+    "id": "GC01-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Income",
+    "screen": "الإيرادات",
+    "endpoint": "Incomes",
+    "id": "GC01-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Income",
+    "screen": "الإيرادات",
+    "endpoint": "Incomes",
+    "id": "GC01-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Income",
+    "screen": "الإيرادات",
+    "endpoint": "Incomes",
+    "id": "GC01-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Income",
+    "screen": "الإيرادات",
+    "endpoint": "Incomes",
+    "id": "GC01-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Income",
+    "screen": "الإيرادات",
+    "endpoint": "Incomes",
+    "id": "GC01-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Expense",
+    "screen": "المصروفات",
+    "endpoint": "Expenses",
+    "id": "GC02-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Expense",
+    "screen": "المصروفات",
+    "endpoint": "Expenses",
+    "id": "GC02-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Expense",
+    "screen": "المصروفات",
+    "endpoint": "Expenses",
+    "id": "GC02-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Expense",
+    "screen": "المصروفات",
+    "endpoint": "Expenses",
+    "id": "GC02-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Expense",
+    "screen": "المصروفات",
+    "endpoint": "Expenses",
+    "id": "GC02-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Expense",
+    "screen": "المصروفات",
+    "endpoint": "Expenses",
+    "id": "GC02-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Discount",
+    "screen": "أنواع الخصومات",
+    "endpoint": "Discounts",
+    "id": "GC03-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Discount",
+    "screen": "أنواع الخصومات",
+    "endpoint": "Discounts",
+    "id": "GC03-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Discount",
+    "screen": "أنواع الخصومات",
+    "endpoint": "Discounts",
+    "id": "GC03-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Discount",
+    "screen": "أنواع الخصومات",
+    "endpoint": "Discounts",
+    "id": "GC03-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Discount",
+    "screen": "أنواع الخصومات",
+    "endpoint": "Discounts",
+    "id": "GC03-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Discount",
+    "screen": "أنواع الخصومات",
+    "endpoint": "Discounts",
+    "id": "GC03-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bank",
+    "screen": "البنوك",
+    "endpoint": "Banks",
+    "id": "GC04-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bank",
+    "screen": "البنوك",
+    "endpoint": "Banks",
+    "id": "GC04-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bank",
+    "screen": "البنوك",
+    "endpoint": "Banks",
+    "id": "GC04-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bank",
+    "screen": "البنوك",
+    "endpoint": "Banks",
+    "id": "GC04-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bank",
+    "screen": "البنوك",
+    "endpoint": "Banks",
+    "id": "GC04-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bank",
+    "screen": "البنوك",
+    "endpoint": "Banks",
+    "id": "GC04-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "PaymentMethod",
+    "screen": "طرق الدفع",
+    "endpoint": "PaymentMethods",
+    "id": "GC05-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "PaymentMethod",
+    "screen": "طرق الدفع",
+    "endpoint": "PaymentMethods",
+    "id": "GC05-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "PaymentMethod",
+    "screen": "طرق الدفع",
+    "endpoint": "PaymentMethods",
+    "id": "GC05-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "PaymentMethod",
+    "screen": "طرق الدفع",
+    "endpoint": "PaymentMethods",
+    "id": "GC05-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "PaymentMethod",
+    "screen": "طرق الدفع",
+    "endpoint": "PaymentMethods",
+    "id": "GC05-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "PaymentMethod",
+    "screen": "طرق الدفع",
+    "endpoint": "PaymentMethods",
+    "id": "GC05-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Safe",
+    "screen": "الخزن",
+    "endpoint": "Safes",
+    "id": "GC06-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Safe",
+    "screen": "الخزن",
+    "endpoint": "Safes",
+    "id": "GC06-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Safe",
+    "screen": "الخزن",
+    "endpoint": "Safes",
+    "id": "GC06-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Safe",
+    "screen": "الخزن",
+    "endpoint": "Safes",
+    "id": "GC06-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Safe",
+    "screen": "الخزن",
+    "endpoint": "Safes",
+    "id": "GC06-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Safe",
+    "screen": "الخزن",
+    "endpoint": "Safes",
+    "id": "GC06-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Supplier",
+    "screen": "الموردون",
+    "endpoint": "Suppliers",
+    "id": "GC07-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Supplier",
+    "screen": "الموردون",
+    "endpoint": "Suppliers",
+    "id": "GC07-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Supplier",
+    "screen": "الموردون",
+    "endpoint": "Suppliers",
+    "id": "GC07-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Supplier",
+    "screen": "الموردون",
+    "endpoint": "Suppliers",
+    "id": "GC07-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Supplier",
+    "screen": "الموردون",
+    "endpoint": "Suppliers",
+    "id": "GC07-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Supplier",
+    "screen": "الموردون",
+    "endpoint": "Suppliers",
+    "id": "GC07-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Area",
+    "screen": "المناطق",
+    "endpoint": "Areas",
+    "id": "GC08-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Area",
+    "screen": "المناطق",
+    "endpoint": "Areas",
+    "id": "GC08-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Area",
+    "screen": "المناطق",
+    "endpoint": "Areas",
+    "id": "GC08-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Area",
+    "screen": "المناطق",
+    "endpoint": "Areas",
+    "id": "GC08-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Area",
+    "screen": "المناطق",
+    "endpoint": "Areas",
+    "id": "GC08-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Area",
+    "screen": "المناطق",
+    "endpoint": "Areas",
+    "id": "GC08-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Driver",
+    "screen": "السائقون",
+    "endpoint": "Drivers",
+    "id": "GC09-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Driver",
+    "screen": "السائقون",
+    "endpoint": "Drivers",
+    "id": "GC09-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Driver",
+    "screen": "السائقون",
+    "endpoint": "Drivers",
+    "id": "GC09-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Driver",
+    "screen": "السائقون",
+    "endpoint": "Drivers",
+    "id": "GC09-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Driver",
+    "screen": "السائقون",
+    "endpoint": "Drivers",
+    "id": "GC09-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Driver",
+    "screen": "السائقون",
+    "endpoint": "Drivers",
+    "id": "GC09-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-REQ-plateNumber",
+    "operation": "required",
+    "field": "plateNumber"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-REQ-passengerCount",
+    "operation": "required",
+    "field": "passengerCount"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-REQ-serviceFees",
+    "operation": "required",
+    "field": "serviceFees"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-REQ-rowsCount",
+    "operation": "required",
+    "field": "rowsCount"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-REQ-studentsCount",
+    "operation": "required",
+    "field": "studentsCount"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-REQ-phone",
+    "operation": "required",
+    "field": "phone"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "Items",
+    "kind": "Unit",
+    "screen": "الوحدات",
+    "endpoint": "Units",
+    "id": "IT01-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Unit",
+    "screen": "الوحدات",
+    "endpoint": "Units",
+    "id": "IT01-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Unit",
+    "screen": "الوحدات",
+    "endpoint": "Units",
+    "id": "IT01-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Unit",
+    "screen": "الوحدات",
+    "endpoint": "Units",
+    "id": "IT01-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Unit",
+    "screen": "الوحدات",
+    "endpoint": "Units",
+    "id": "IT01-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Unit",
+    "screen": "الوحدات",
+    "endpoint": "Units",
+    "id": "IT01-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "ItemCategory",
+    "screen": "فئات الأصناف",
+    "endpoint": "ItemCategories",
+    "id": "IT02-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "ItemCategory",
+    "screen": "فئات الأصناف",
+    "endpoint": "ItemCategories",
+    "id": "IT02-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "ItemCategory",
+    "screen": "فئات الأصناف",
+    "endpoint": "ItemCategories",
+    "id": "IT02-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "ItemCategory",
+    "screen": "فئات الأصناف",
+    "endpoint": "ItemCategories",
+    "id": "IT02-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "ItemCategory",
+    "screen": "فئات الأصناف",
+    "endpoint": "ItemCategories",
+    "id": "IT02-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "ItemCategory",
+    "screen": "فئات الأصناف",
+    "endpoint": "ItemCategories",
+    "id": "IT02-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-REQ-barcode",
+    "operation": "required",
+    "field": "barcode"
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-REQ-basicSalary",
+    "operation": "required",
+    "field": "basicSalary"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-006",
+    "operation": "cancelEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-007",
+    "operation": "cancelDelete",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-010",
+    "operation": "searchReset",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-EXT-isolatedEdit",
+    "operation": "isolatedEdit",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-005",
+    "operation": "cancelAdd",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-015",
+    "operation": "bilingual",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-REQ-arabicName",
+    "operation": "required",
+    "field": "arabicName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-016",
+    "operation": "whitespace",
+    "field": "arabicName"
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Income",
+    "screen": "الإيرادات",
+    "endpoint": "Incomes",
+    "id": "GC01-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Expense",
+    "screen": "المصروفات",
+    "endpoint": "Expenses",
+    "id": "GC02-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Discount",
+    "screen": "أنواع الخصومات",
+    "endpoint": "Discounts",
+    "id": "GC03-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bank",
+    "screen": "البنوك",
+    "endpoint": "Banks",
+    "id": "GC04-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "PaymentMethod",
+    "screen": "طرق الدفع",
+    "endpoint": "PaymentMethods",
+    "id": "GC05-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Safe",
+    "screen": "الخزن",
+    "endpoint": "Safes",
+    "id": "GC06-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Supplier",
+    "screen": "الموردون",
+    "endpoint": "Suppliers",
+    "id": "GC07-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Area",
+    "screen": "المناطق",
+    "endpoint": "Areas",
+    "id": "GC08-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Driver",
+    "screen": "السائقون",
+    "endpoint": "Drivers",
+    "id": "GC09-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "GeneralCodes",
+    "kind": "Bus",
+    "screen": "الباصات",
+    "endpoint": "Buses",
+    "id": "GC10-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Nationality",
+    "screen": "الجنسيات",
+    "endpoint": "Nationalities",
+    "id": "SC01-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "StudentStatus",
+    "screen": "حالات الطلاب",
+    "endpoint": "StudentStatuses",
+    "id": "SC02-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "ServiceCategory",
+    "screen": "تصنيف الخدمات",
+    "endpoint": "ServicesCategories",
+    "id": "SC03-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Service",
+    "screen": "الخدمات",
+    "endpoint": "Services",
+    "id": "SC04-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Stage",
+    "screen": "المراحل",
+    "endpoint": "Stages",
+    "id": "SC05-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Row",
+    "screen": "الصفوف",
+    "endpoint": "Rows",
+    "id": "SC06-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Classroom",
+    "screen": "الفصول",
+    "endpoint": "Classrooms",
+    "id": "SC07-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Guardian",
+    "screen": "ولي الأمر",
+    "endpoint": "Guardians",
+    "id": "SC08-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Unit",
+    "screen": "الوحدات",
+    "endpoint": "Units",
+    "id": "IT01-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "ItemCategory",
+    "screen": "فئات الأصناف",
+    "endpoint": "ItemCategories",
+    "id": "IT02-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "MaritalStatus",
+    "screen": "الحالة الاجتماعية",
+    "endpoint": "MaritalStatuses",
+    "id": "HR02-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "SalaryItem",
+    "screen": "الاستحقاق والاستقطاع",
+    "endpoint": "SalaryItems",
+    "id": "HR03-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Qualification",
+    "screen": "المؤهل",
+    "endpoint": "Qualifications",
+    "id": "HR04-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Section",
+    "screen": "الأقسام",
+    "endpoint": "Divisions",
+    "id": "HR05-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Job",
+    "screen": "المسمى الوظيفي",
+    "endpoint": "Jobs",
+    "id": "HR06-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Department",
+    "screen": "الإدارة",
+    "endpoint": "Departments",
+    "id": "HR07-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Religion",
+    "screen": "الديانة",
+    "endpoint": "Religions",
+    "id": "HR08-009",
+    "operation": "positiveSearch",
+    "field": ""
+  },
+  {
+    "module": "HumanResources",
+    "kind": "VacationType",
+    "screen": "أنواع الإجازات",
+    "endpoint": "TypesVacations",
+    "id": "HR09-009",
+    "operation": "positiveSearch",
+    "field": ""
+  }
+]

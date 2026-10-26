@@ -36,7 +36,7 @@ public class OwnedRecords implements AutoCloseable {
             if(!entries.isArray())throw new IllegalArgumentException("Invalid journal records");
             for(JsonNode entry:entries) {
                 String endpoint=entry.path("endpoint").asText(),marker=entry.path("marker").asText(),name=entry.path("name").asText(),field=entry.path("identityField").asText("arabicName");
-                if(!RecoveryScopes.allowed(endpoint) || !marker.matches("EDUPRO_AUTO_[0-9a-f]{12}") || !name.startsWith(marker+"_") || !Set.of("notes","arabicName","/invoiceLines/0/notes").contains(field))
+                if(!RecoveryScopes.allowed(endpoint) || !marker.matches("EDUPRO_AUTO_[0-9a-f]{12}") || !name.startsWith(marker+"_") || !Set.of("notes","arabicName","englishName","/invoiceLines/0/notes").contains(field))
                     throw new IllegalArgumentException("Journal identity or endpoint is outside the owned test scope");
                 var record=new OwnedRecord(endpoint,name,marker,field);result.owned.add(record);
                 if(entry.path("uncertain").asBoolean())result.uncertain.add(record);
@@ -108,9 +108,16 @@ public class OwnedRecords implements AutoCloseable {
         return record.identityField().startsWith("/")?value.at(record.identityField()):value.path(record.identityField());
     }
     public OwnedRecord createMaster(String endpoint,String purpose,Map<String,Object> extras) {
+        return createMaster(endpoint,purpose,extras,false);
+    }
+    public OwnedRecord createMasterWithIndependentNames(String endpoint,String purpose,Map<String,Object> extras) {
+        return createMaster(endpoint,purpose,extras,true);
+    }
+    private OwnedRecord createMaster(String endpoint,String purpose,Map<String,Object> extras,boolean independentNames) {
         OwnedRecord record=reserve(endpoint,purpose);
         Map<String,Object> data=new LinkedHashMap<>(extras);
-        data.put("arabicName",record.name());data.put("englishName",record.name());data.put("notes",record.marker());
+        data.put("arabicName",independentNames?record.marker()+"_عربي":record.name());
+        data.put("englishName",independentNames?record.marker()+"_English":record.name());data.put("notes",record.marker());
         retainUncertainSave(record);
         JsonNode created;
         try {created=api.create(endpoint,data);}

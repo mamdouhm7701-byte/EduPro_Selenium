@@ -7,22 +7,33 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.MutableCapabilities;
+import org.openqa.selenium.remote.RemoteWebDriver;
 
 public final class WebDriverFactory {
     private WebDriverFactory() {}
-    public static WebDriver create(Settings settings) {
-        WebDriver driver;
+    public static MutableCapabilities options(Settings settings) {
         if (settings.browser().equalsIgnoreCase("edge")) {
             EdgeOptions options = new EdgeOptions();
             if (settings.headless()) options.addArguments("--headless=new");
             options.addArguments("--window-size=1920,1080", "--disable-notifications");
-            driver = new EdgeDriver(options);
+            return options;
         } else if (settings.browser().equalsIgnoreCase("chrome")) {
             ChromeOptions options = new ChromeOptions();
             if (settings.headless()) options.addArguments("--headless=new");
             options.addArguments("--window-size=1920,1080", "--disable-notifications");
-            driver = new ChromeDriver(options);
+            return options;
         } else throw new IllegalArgumentException("Supported browsers: edge, chrome");
+    }
+    public static WebDriver create(Settings settings) {
+        var options=options(settings);
+        var endpoint=settings.remoteEndpoint();
+        WebDriver driver;
+        if(endpoint!=null) {
+            try {driver=new RemoteWebDriver(endpoint.toURL(),options);}
+            catch(java.net.MalformedURLException invalid) {throw new IllegalArgumentException("Invalid Selenium Grid endpoint",invalid);}
+        } else if(options instanceof EdgeOptions edge)driver=new EdgeDriver(edge);
+        else driver=new ChromeDriver((ChromeOptions)options);
         driver.manage().window().setSize(new Dimension(1920,1080));
         driver.manage().timeouts().pageLoadTimeout(settings.timeout().multipliedBy(2));
         return driver;

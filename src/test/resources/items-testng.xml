@@ -5,5 +5,7 @@
     <class name="EduPro.Tests.Items.UnitTest"/>
     <class name="EduPro.Tests.Items.ItemCategoryTest"/>
     <class name="EduPro.Tests.Items.ItemTest"/>
-  </classes></test>
+      <class name="EduPro.Tests.Items.ItemsCoverageTest"/>
+  <class name="EduPro.Tests.Items.ItemsFiltersTest"/>
+</classes></test>
 </suite>

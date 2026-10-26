@@ -35,7 +35,8 @@ public class ElementActions {
                     element.click(); // Some search controls release their anti-autofill readonly flag on focus.
                     if(element.getDomAttribute("readonly")!=null)return false;
                 }
-                element.sendKeys(Keys.chord(Keys.CONTROL,"a"), value == null ? "" : value);
+                if(value==null || value.isEmpty())element.sendKeys(Keys.chord(Keys.CONTROL,"a"),Keys.BACK_SPACE);
+                else element.sendKeys(Keys.chord(Keys.CONTROL,"a"),value);
                 return true;
             } catch(StaleElementReferenceException | ElementNotInteractableException e) {return false;}
         });

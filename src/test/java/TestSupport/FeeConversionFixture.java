@@ -16,14 +16,19 @@ public final class FeeConversionFixture {
     private final Set<Integer> invoices=new HashSet<>();
     private OwnedRecord pendingInvoice;
     public FeeConversionFixture(OwnedRecords fixtures,ApiSession api,WorkContext context) {
+        this(fixtures,api,context,null,context.startDate().plusDays(2));
+    }
+    public FeeConversionFixture(OwnedRecords fixtures,ApiSession api,WorkContext context,OwnedRecord sharedStudent,java.time.LocalDate date) {
         this.fixtures=fixtures;this.api=api;
-        var prepared=new MasterFixtures(fixtures,context).prepare("Student","fee-conversion-student");
-        student=fixtures.createMaster("Students","fee-conversion-student",prepared.extras());
+        if(sharedStudent==null) {
+            var prepared=new MasterFixtures(fixtures,context).prepare("Student","fee-conversion-student");
+            student=fixtures.createMaster("Students","fee-conversion-student",prepared.extras());
+        } else student=sharedStudent;
         var category=fixtures.createMaster("ServicesCategories","fee-conversion-category");
         var service=fixtures.createMaster("Services","fee-conversion-service",Map.of("serviceFees",100,"serviceCategoryId",fixtures.read(category).path("id").asInt(),"isTaxable",false));
         serviceId=fixtures.read(service).path("id").asInt();
         var payload=new LinkedHashMap<String,Object>();
-        payload.put("studentId",fixtures.read(student).path("id").asInt());payload.put("transactionDate",context.startDate().plusDays(2).toString());
+        payload.put("studentId",fixtures.read(student).path("id").asInt());payload.put("transactionDate",date.toString());
         payload.put("transactionTime","12:00:00");payload.put("total",100);payload.put("net",100);payload.put("netBeforeTaxes",100);payload.put("totalTaxes",0);payload.put("discountValue",0);
         payload.put("invoiceLines",List.of(Map.of("lineSerial",1,"serviceId",serviceId,"price",100,"total",100,"net",100,"priceBeforeTax",100,"tax",0,"discountValue",0)));
         fee=fixtures.reserve("DeservedFees","fee-conversion");
@@ -33,7 +38,9 @@ public final class FeeConversionFixture {
         fixtures.captured(fee,created.isNumber()?created.asInt():created.path("id").asInt());
     }
     public String studentName() {return student.name();}
-    private int feeId() {return fixtures.read(fee).path("id").asInt();}
+    public OwnedRecord studentRecord() {return student;}
+    public int feeId() {return fixtures.read(fee).path("id").asInt();}
+    public String feeCode() {return fixtures.read(fee).path("code").asText();}
     private List<JsonNode> links() {return api.list("DeservedFees/GetFeesInvoices?feeId="+feeId());}
     public String beforeConversion() {
         pendingInvoice=fixtures.reserve("Invoices","fee-generated-invoice","/invoiceLines/0/notes");
@@ -57,6 +64,11 @@ public final class FeeConversionFixture {
         Assert.assertEquals(recovered.path("studentId").asInt(),fixtures.read(student).path("id").asInt(),"Recovered invoice student");
         number(recovered.path("net"),amount,"Recovered invoice amount");
         fixtures.captured(pendingInvoice,recovered.path("id").asInt());pendingInvoice=null;
+    }
+    public void releaseRejectedConversion(boolean definitelyUnwritten) {
+        if(!definitelyUnwritten)throw new IllegalStateException("Conversion outcome is uncertain; retain generated-invoice recovery entry");
+        Assert.assertTrue(fixtures.read(pendingInvoice).isNull(),"Rejected conversion must not create its marked invoice");
+        fixtures.releaseUnwritten(pendingInvoice);pendingInvoice=null;
     }
     public void assertAmounts(String converted,boolean full,int count) {
         var saved=fixtures.read(fee);

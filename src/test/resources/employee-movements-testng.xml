@@ -6,5 +6,7 @@
     <class name="EduPro.Tests.EmployeeMovements.BenefitDeductionTest"/>
     <class name="EduPro.Tests.EmployeeMovements.AdvancePaymentTest"/>
     <class name="EduPro.Tests.EmployeeMovements.PayrollOverviewTest"/>
-  </classes></test>
+    <class name="EduPro.Tests.EmployeeMovements.EmployeeMovementsDocumentCoverageTest"/>
+  <class name="EduPro.Tests.EmployeeMovements.EmployeeMovementsFiltersTest"/>
+</classes></test>
 </suite>

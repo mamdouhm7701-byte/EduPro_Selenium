@@ -32,15 +32,35 @@ public final class DeservedFeeConversionPage {
         actions.waits.visibleElement(priceField());
     }
     private By priceField() {return By.cssSelector(".service-feature input[type='number']");}
+    @Step("فتح تحويل الرسم ذي الكود {code} للطالب {student}")
+    public void openConversionForCode(String code,String student) {
+        overview(student);
+        String row="//tbody/tr[td[normalize-space(.)="+ElementActions.xpathLiteral(student)+"] and td[normalize-space(.)="+ElementActions.xpathLiteral(code)+"]]";
+        actions.click(By.xpath(row+"//button[.//*[name()='svg' and contains(@class,'feather-shopping-bag')]]"));
+        actions.waits.visibleElement(priceField());
+    }
     public void waitForPrice(String expected) {actions.waits.until.until(d -> number(actions.value(priceField())).compareTo(new BigDecimal(expected))==0);}
     @Step("إدخال قيمة التحويل {value} من الرسوم المتبقية")
-    public void price(String value) {actions.type(priceField(),value);actions.waits.visibleElement(priceField()).sendKeys(Keys.TAB);waitForPrice(value);}
+    public void price(String value) {
+        actions.type(priceField(),value);actions.waits.visibleElement(priceField()).sendKeys(Keys.TAB);
+        Allure.addAttachment("قيمة التحويل المدخلة والمعروضة","المدخل="+value+"؛ المعروض بعد مغادرة الحقل="+actions.value(priceField()));
+        waitForPrice(value);
+    }
     @Step("تحديد علامة مستقلة لفاتورة التحويل الحالية")
     public void conversionNotes(String value) {new EduPro.Components.ServiceLines(driver,settings).notes(value);}
     @Step("تحويل الرسوم إلى فاتورة مبيعات دون طباعة أو تحصيل")
     public void convert() {
+        new Feedback(driver,settings).performAndAwaitSuccess(() -> actions.click(By.cssSelector("button.btn-relief-primary[data-action-type='edit']")));
+    }
+    @Step("محاولة تحويل قيمة غير صالحة وقراءة سبب الرفض")
+    public String rejectedConversion() {
         actions.click(By.cssSelector("button.btn-relief-primary[data-action-type='edit']"));
-        new Feedback(driver,settings).awaitSuccess();
+        String message=actions.waits.until.until(d -> {
+            var popups=d.findElements(By.cssSelector(".swal2-popup"));
+            return popups.stream().filter(WebElement::isDisplayed).map(WebElement::getText).filter(t -> !t.isBlank()).findFirst().orElse(null);
+        });
+        if(actions.waits.visible(By.cssSelector(".swal2-icon-success")))throw new IllegalStateException("Invalid conversion unexpectedly succeeded: "+message);
+        new Feedback(driver,settings).dismiss();return message;
     }
     @Step("قراءة أصل الرسوم والمحَوّل والمتبقي والحالة من الاستعراض")
     public EduPro.Models.FeeOverview readOverview(String student) {

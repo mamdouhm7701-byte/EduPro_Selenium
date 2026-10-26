@@ -1,0 +1,266 @@
+[
+  {
+    "module": "EmployeeMovements",
+    "kind": "VacationRequest",
+    "screen": "طلب إجازة",
+    "endpoint": "RequestVacation",
+    "id": "EM01-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "VacationRequest",
+    "screen": "طلب إجازة",
+    "endpoint": "RequestVacation",
+    "id": "EM01-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "VacationRequest",
+    "screen": "طلب إجازة",
+    "endpoint": "RequestVacation",
+    "id": "EM01-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "BenefitDeduction",
+    "screen": "استحقاقات واستقطاعات",
+    "endpoint": "EmployeeBenefitsDeductions",
+    "id": "EM02-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "BenefitDeduction",
+    "screen": "استحقاقات واستقطاعات",
+    "endpoint": "EmployeeBenefitsDeductions",
+    "id": "EM02-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "BenefitDeduction",
+    "screen": "استحقاقات واستقطاعات",
+    "endpoint": "EmployeeBenefitsDeductions",
+    "id": "EM02-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "AdvancePayment",
+    "screen": "السلف",
+    "endpoint": "EmployeeBenefitsDeductions",
+    "id": "EM03-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "AdvancePayment",
+    "screen": "السلف",
+    "endpoint": "EmployeeBenefitsDeductions",
+    "id": "EM03-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "EmployeeMovements",
+    "kind": "AdvancePayment",
+    "screen": "السلف",
+    "endpoint": "EmployeeBenefitsDeductions",
+    "id": "EM03-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "Invoices",
+    "kind": "SalesInvoice",
+    "screen": "فاتورة مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV01-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "Invoices",
+    "kind": "ReturnInvoice",
+    "screen": "مرتجع مبيعات",
+    "endpoint": "Invoices",
+    "id": "IV02-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "Invoices",
+    "kind": "DeservedFee",
+    "screen": "رسوم مستحقة",
+    "endpoint": "DeservedFees",
+    "id": "IV03-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "CollectionVoucher",
+    "screen": "سند قبض",
+    "endpoint": "CollectionVouchers",
+    "id": "FM01-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "PaymentVoucher",
+    "screen": "سند دفع",
+    "endpoint": "PaymentVouchers",
+    "id": "FM02-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "IncomeTransaction",
+    "screen": "حركة الإيرادات",
+    "endpoint": "IncomeTransactions",
+    "id": "FM03-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "ExpenseTransaction",
+    "screen": "حركة المصروفات",
+    "endpoint": "ExpensesTransactions",
+    "id": "FM04-007",
+    "operation": "cancelDocumentDelete"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-005",
+    "operation": "cancelNewDocument"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-006",
+    "operation": "cancelDocumentEdit"
+  },
+  {
+    "module": "FinancialMovements",
+    "kind": "StudentDiscount",
+    "screen": "خصومات الطلاب",
+    "endpoint": "StudentDiscounts",
+    "id": "FM05-007",
+    "operation": "cancelDocumentDelete"
+  }
+]

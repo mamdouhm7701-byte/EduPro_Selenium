@@ -1,0 +1,242 @@
+[
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-studentCode",
+    "field": "studentCode"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-studentName",
+    "field": "studentName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-identityNumber",
+    "field": "identityNumber"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-mobileNumber",
+    "field": "mobileNumber"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-nationality",
+    "field": "nationality"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-gender",
+    "field": "gender"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-stage",
+    "field": "stage"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-row",
+    "field": "row"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-class",
+    "field": "class"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-guardianCode",
+    "field": "guardianCode"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-guardianName",
+    "field": "guardianName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-guardianIdentityNumber",
+    "field": "guardianIdentityNumber"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-motherName",
+    "field": "motherName"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-conflict",
+    "field": "conflict"
+  },
+  {
+    "module": "SchoolData",
+    "kind": "Student",
+    "screen": "الطلاب",
+    "endpoint": "Students",
+    "id": "SC09-FLT-reset",
+    "field": "reset"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-employeeCode",
+    "field": "employeeCode"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-employeeName",
+    "field": "employeeName"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-department",
+    "field": "department"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-division",
+    "field": "division"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-job",
+    "field": "job"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-mobileNumber",
+    "field": "mobileNumber"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-nationality",
+    "field": "nationality"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-conflict",
+    "field": "conflict"
+  },
+  {
+    "module": "HumanResources",
+    "kind": "Employee",
+    "screen": "الموظفون",
+    "endpoint": "Employees",
+    "id": "HR01-FLT-reset",
+    "field": "reset"
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-FLT-category",
+    "field": "category"
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-FLT-barcode",
+    "field": "barcode"
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-FLT-arabicName",
+    "field": "arabicName"
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-FLT-englishName",
+    "field": "englishName"
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-FLT-conflict",
+    "field": "conflict"
+  },
+  {
+    "module": "Items",
+    "kind": "Item",
+    "screen": "قائمة الأصناف",
+    "endpoint": "Items",
+    "id": "IT03-FLT-reset",
+    "field": "reset"
+  }
+]

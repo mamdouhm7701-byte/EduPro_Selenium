@@ -1,182 +1,72 @@
-# نتائج التشغيل الفعلية
+# نتائج التغطية الفعلية — 26 أكتوبر 2026
 
-الملخص الحالي **154 حالة ناجحة** يمثل أحدث محاولات متعددة، وليس تشغيلًا شاملًا جديدًا واحدًا لكل الحالات على آخر نسخة. مصدر كل حالة في `target/runs/sheet-delivery-latest/origins.json`. استُبعد سند القبض المؤقت بالكامل بطلب المستخدم، كما استُبعدت المشتريات والمخازن والجرد من التشغيل الحالي. الملفات التاريخية لا تعني أن هذه الشاشات مشمولة الآن.
+التقرير يجمع **أحدث محاولة لكل حالة من تشغيل أساسي وإعادات تحقق محددة**، وليس تشغيلًا شاملًا جديدًا واحدًا على آخر نسخة. توجد 563 حالة واجهة مختلفة في هذا التجميع؛ حالات المانويل 1546 حالة مستقلة ولا تُحسب منفذة بمجرد وجود أتمتة جزئية.
 
-دفعة الشيت الجديدة: **20 حالة** عبر عشر شاشات للأكواد العامة (إلغاء الإضافة وحفظ العربي والإنجليزي مستقلين). نجحت18في التشغيل الأول ثم الحالتان الباقيتان في إعادة التحقق. لا تعادل هذه الدفعة أتمتة1414حالة الشيت؛ الخريطة التفصيلية في `MANUAL_AUTOMATION_MAP.csv` تفرق بين الكود الجزئي والباقي والعمليات المؤجلة.
+## النتيجة
 
-الرسوم المستحقة: **5/5 ناجحة في تشغيل مستقل نهائي** `fees-business-release` على النسخة الأخيرة: جديد0/متبقي100؛ تحويل جزئي40/متبقي60؛ كلي100/متبقي0؛ استكمال60بعد40مع فاتورتين مجموعهما100؛ واكتشاف الفاتورة الثانية بعلامتها عندما لم يسجل معرفها بالطريق المعتاد. قورنت المبالغ والطالب والخدمة والفواتير المرتبطة وحالة الاستعراض. هذا تحويل إلى مبيعات، وليس تحصيلًا بسند قبض.
-
-استرجاع السجلات التجريبية المحددة: **1/1 ناجح** في `sheet-recovery`، و**1/1 ناجح** في `fees-uncaptured-recovery`. الفحوص المحلية النهائية **4/4 ناجحة**. جرى فحص سجلات التنظيف بعد انتهاء جميع الاختبارات؛ لا تستخدم `mvn clean` لحذف الأدلة.
-
-الحدود: حالات الرواتب القديمة للعرض فقط؛ قواعد الخصم والضريبة متعددة الخدمات وعكس تحويل الرسوم ليست مثبتة بهذه الحالات الخمس. الحسابات العامة خارج النطاق. لا تعديل لمشروع المرجع Plugin_ERP.
-
-مصدر الأدلة: `G:\EduPro_Selenium\target\runs\sheet-delivery-latest\allure-results`. تاريخ إنشاء التقرير: 2026-10-26 00:12:19 +03:00.
-
-هذه نتائج الحالات الموجودة في التشغيل المحدد فقط؛ لا تشمل تلقائيًا حالات لم تُشغّل. الخطأ أو التجاوز لا يُحسب نجاحًا. راجع أيضًا أخطاء Before/After في سجل Maven؛ نجاح جسم الحالة لا يلغي فشل التنظيف.
-
-| الحالة | العدد |
+| النتيجة الوظيفية | العدد |
 |---|---:|
-| ناجح | 154 |
-| فشل تحقق | 0 |
-| خطأ أثناء التنفيذ | 0 |
+| ناجح | 540 |
+| فشل تحقق | 22 |
+| توقف تقني أو انتظار | 1 |
 | متجاوز | 0 |
-| غير محدد | 0 |
 
-| الاختبار | النتيجة | سبب الفشل أو التجاوز |
+الجولة الأساسية `20261026-030721-150-full`:560حالة؛513ناجحة و18فشل تحقق و28توقفًا وحالة متجاوزة. شُغلت بمتصفحEdgeدون نافذة؛ ثبت توازي4حالات فعلًا في بياناتTimeline. أُعيدت المكونات المتأثرة بتصحيح المحددات والانتظار في دفعة `final-focused-verification` مع ثلاث حالات جديدة للمرحلة والصف والفصل في الرسوم المستحقة. لا تعني إعادة التحقق أن نتائج الجولة الأولى تُحذف.
+
+الفحوص المحلية النهائية22/22ناجحة. تحقق فتح المتصفح ظاهرًا في تشغيل السياق `20261026-005134-998-selected`؛ اختبار Grid مؤجل ولم يُنفذ على خادم بعيد. التشغيل يختار الفرع وأحدث سنة متاحة ديناميكيًا؛ السياق المثبت في هذه الأدلة الفنطاس73والفترة2026/2027.
+
+## مصادر أحدث المحاولات
+
+| مصدر التشغيل | الحالات المستخدمة منه |
+|---|---:|
+| `20261026-030721-150-full` | 293 |
+| `final-focused-verification` | 262 |
+| `final-diagnostic-eight02` | 8 |
+
+كل حالة ومصدرها ومعرفAllureموجودة في `EXECUTION_EVIDENCE.json`؛ الأدلة الكاملة في مجلد التشغيل الموضح أدناه. جميع سجلات التشغيل الأصلية محفوظة. تعرض ملفاتAllureأي إخفاقاتBefore/Afterكذلك؛ نجاح جسم الاختبار لا يلغي مشكلة التنظيف.
+
+## الرسوم المستحقة والفلاتر
+
+توجد13حالة تنفيذ لبيزنس الرسوم: جديد، جزئي40من100، كامل100، استكمال60بعد40،25+25يظلان جزئيين،25+25+50حتى الاكتمال، إلغاء قبل وبعد تحويل، رفض0والسالب والزيادة عن الأصل أو المتبقي، واسترجاع فاتورة ثانية لم يُلتقط معرفها. التحويل ينشئ فاتورة مبيعات؛ لا يعامل كسند قبض. تُقارن المبالغ والروابط والطالب والخدمة وحالة الاستعراض.
+
+توجد15حالة لفلترة الرسوم: حالات التحويل والكل وحدود التواريخ والرقم ودمج فلاتر متعارضة والمسح وعدم وجود نتائج والمرحلة والصف والفصل. فلاتر بقية النطاق تشمل البحث الموجب والسالب، مسح البحث، حقول الطالب والموظف والصنف، رقم المستند وحدود من/إلى والنطاق المطابق ودمج الشروط. تُثبت بيانات AوBواستبعاد السجل غير المطابق؛ فتح الشاشة وحده لا يُعد اختبار فلتر.
+
+## الحالات غير الناجحة
+
+لا يُفسر انتهاء الانتظار وحده على أنه عيب في التطبيق. `DEFECTS_AR.md` يميز العيوب المدعومة بالصورة والطلب من الحالات التي تحتاج تشخيصًا إضافيًا. داخلAllureشرح عربي للمتطلبات والخطوات والمتوقع وشرح مبسط للفشل ومرفقات الدليل.
+
+| الحالة | النتيجة | ما رُصد |
 |---|---|---|
-| `EduPro.Tests.EmployeeMovements.AdvancePaymentTest.addAdvancePayment` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.AdvancePaymentTest.deleteAdvancePayment` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.AdvancePaymentTest.editAdvancePayment` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.BenefitDeductionTest.addBenefitDeduction` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.BenefitDeductionTest.deleteBenefitDeduction` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.BenefitDeductionTest.editBenefitDeduction` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.PayrollOverviewTest.calculationExposesEmployeeAndPeriodScopes` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.PayrollOverviewTest.payrollResultsExposeEmployeeAndSalaryColumns` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.VacationRequestTest.addVacationRequest` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.VacationRequestTest.deleteVacationRequest` | ناجح |  |
-| `EduPro.Tests.EmployeeMovements.VacationRequestTest.editVacationRequest` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.CollectionVoucherTest.addCollectionVoucher` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.CollectionVoucherTest.deleteCollectionVoucher` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.CollectionVoucherTest.editCollectionVoucher` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.ExpenseTransactionTest.addExpenseTransaction` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.ExpenseTransactionTest.deleteExpenseTransaction` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.ExpenseTransactionTest.editExpenseTransaction` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.IncomeTransactionTest.addIncomeTransaction` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.IncomeTransactionTest.deleteIncomeTransaction` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.IncomeTransactionTest.editIncomeTransaction` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.PaymentVoucherTest.addPaymentVoucher` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.PaymentVoucherTest.deletePaymentVoucher` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.PaymentVoucherTest.editPaymentVoucher` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.StudentDiscountTest.addStudentDiscount` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.StudentDiscountTest.deleteStudentDiscount` | ناجح |  |
-| `EduPro.Tests.FinancialMovements.StudentDiscountTest.editStudentDiscount` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.AreaTest.addArea` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.AreaTest.cancelAddArea` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.AreaTest.deleteArea` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.AreaTest.editArea` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.AreaTest.preserveBilingualArea` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BankTest.addBank` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BankTest.cancelAddBank` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BankTest.deleteBank` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BankTest.editBank` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BankTest.preserveBilingualBank` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BusTest.addBus` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BusTest.cancelAddBus` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BusTest.deleteBus` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BusTest.editBus` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.BusTest.preserveBilingualBus` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DiscountTest.addDiscount` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DiscountTest.cancelAddDiscount` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DiscountTest.deleteDiscount` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DiscountTest.editDiscount` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DiscountTest.preserveBilingualDiscount` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DriverTest.addDriver` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DriverTest.cancelAddDriver` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DriverTest.deleteDriver` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DriverTest.editDriver` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.DriverTest.preserveBilingualDriver` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.ExpenseTest.addExpense` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.ExpenseTest.cancelAddExpense` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.ExpenseTest.deleteExpense` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.ExpenseTest.editExpense` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.ExpenseTest.preserveBilingualExpense` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.IncomeTest.addIncome` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.IncomeTest.cancelAddIncome` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.IncomeTest.deleteIncome` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.IncomeTest.editIncome` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.IncomeTest.preserveBilingualIncome` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.PaymentMethodTest.addPaymentMethod` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.PaymentMethodTest.cancelAddPaymentMethod` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.PaymentMethodTest.deletePaymentMethod` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.PaymentMethodTest.editPaymentMethod` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.PaymentMethodTest.preserveBilingualPaymentMethod` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SafeTest.addSafe` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SafeTest.cancelAddSafe` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SafeTest.deleteSafe` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SafeTest.editSafe` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SafeTest.preserveBilingualSafe` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SupplierTest.addSupplier` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SupplierTest.cancelAddSupplier` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SupplierTest.deleteSupplier` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SupplierTest.editSupplier` | ناجح |  |
-| `EduPro.Tests.GeneralCodes.SupplierTest.preserveBilingualSupplier` | ناجح |  |
-| `EduPro.Tests.HumanResources.DepartmentTest.addDepartment` | ناجح |  |
-| `EduPro.Tests.HumanResources.DepartmentTest.deleteDepartment` | ناجح |  |
-| `EduPro.Tests.HumanResources.DepartmentTest.editDepartment` | ناجح |  |
-| `EduPro.Tests.HumanResources.EmployeeTest.addEmployee` | ناجح |  |
-| `EduPro.Tests.HumanResources.EmployeeTest.deleteEmployee` | ناجح |  |
-| `EduPro.Tests.HumanResources.EmployeeTest.editEmployee` | ناجح |  |
-| `EduPro.Tests.HumanResources.JobTest.addJob` | ناجح |  |
-| `EduPro.Tests.HumanResources.JobTest.deleteJob` | ناجح |  |
-| `EduPro.Tests.HumanResources.JobTest.editJob` | ناجح |  |
-| `EduPro.Tests.HumanResources.MaritalStatusTest.addMaritalStatus` | ناجح |  |
-| `EduPro.Tests.HumanResources.MaritalStatusTest.deleteMaritalStatus` | ناجح |  |
-| `EduPro.Tests.HumanResources.MaritalStatusTest.editMaritalStatus` | ناجح |  |
-| `EduPro.Tests.HumanResources.QualificationTest.addQualification` | ناجح |  |
-| `EduPro.Tests.HumanResources.QualificationTest.deleteQualification` | ناجح |  |
-| `EduPro.Tests.HumanResources.QualificationTest.editQualification` | ناجح |  |
-| `EduPro.Tests.HumanResources.ReligionTest.addReligion` | ناجح |  |
-| `EduPro.Tests.HumanResources.ReligionTest.deleteReligion` | ناجح |  |
-| `EduPro.Tests.HumanResources.ReligionTest.editReligion` | ناجح |  |
-| `EduPro.Tests.HumanResources.SalaryItemTest.addSalaryItem` | ناجح |  |
-| `EduPro.Tests.HumanResources.SalaryItemTest.deleteSalaryItem` | ناجح |  |
-| `EduPro.Tests.HumanResources.SalaryItemTest.editSalaryItem` | ناجح |  |
-| `EduPro.Tests.HumanResources.SectionTest.addSection` | ناجح |  |
-| `EduPro.Tests.HumanResources.SectionTest.deleteSection` | ناجح |  |
-| `EduPro.Tests.HumanResources.SectionTest.editSection` | ناجح |  |
-| `EduPro.Tests.HumanResources.VacationTypeTest.addVacationType` | ناجح |  |
-| `EduPro.Tests.HumanResources.VacationTypeTest.deleteVacationType` | ناجح |  |
-| `EduPro.Tests.HumanResources.VacationTypeTest.editVacationType` | ناجح |  |
-| `EduPro.Tests.Invoices.DeservedFeeConversionTest.completeRemainingAfterPartialConversion` | ناجح |  |
-| `EduPro.Tests.Invoices.DeservedFeeConversionTest.fullyConvertFeeToSales` | ناجح |  |
-| `EduPro.Tests.Invoices.DeservedFeeConversionTest.newFeeHasNoInvoiceAndFullRemaining` | ناجح |  |
-| `EduPro.Tests.Invoices.DeservedFeeConversionTest.partiallyConvertFeeToSales` | ناجح |  |
-| `EduPro.Tests.Invoices.DeservedFeeConversionTest.recoverUncapturedSecondInvoice` | ناجح |  |
-| `EduPro.Tests.Invoices.DeservedFeeTest.addDeservedFee` | ناجح |  |
-| `EduPro.Tests.Invoices.DeservedFeeTest.deleteDeservedFee` | ناجح |  |
-| `EduPro.Tests.Invoices.DeservedFeeTest.editDeservedFee` | ناجح |  |
-| `EduPro.Tests.Invoices.ReturnInvoiceTest.addReturnInvoice` | ناجح |  |
-| `EduPro.Tests.Invoices.ReturnInvoiceTest.deleteReturnInvoice` | ناجح |  |
-| `EduPro.Tests.Invoices.ReturnInvoiceTest.editReturnInvoice` | ناجح |  |
-| `EduPro.Tests.Invoices.SalesInvoiceTest.addSalesInvoice` | ناجح |  |
-| `EduPro.Tests.Invoices.SalesInvoiceTest.deleteSalesInvoice` | ناجح |  |
-| `EduPro.Tests.Invoices.SalesInvoiceTest.editSalesInvoice` | ناجح |  |
-| `EduPro.Tests.Items.ItemCategoryTest.addItemCategory` | ناجح |  |
-| `EduPro.Tests.Items.ItemCategoryTest.deleteItemCategory` | ناجح |  |
-| `EduPro.Tests.Items.ItemCategoryTest.editItemCategory` | ناجح |  |
-| `EduPro.Tests.Items.ItemTest.addItem` | ناجح |  |
-| `EduPro.Tests.Items.ItemTest.deleteItem` | ناجح |  |
-| `EduPro.Tests.Items.ItemTest.editItem` | ناجح |  |
-| `EduPro.Tests.Items.UnitTest.addUnit` | ناجح |  |
-| `EduPro.Tests.Items.UnitTest.deleteUnit` | ناجح |  |
-| `EduPro.Tests.Items.UnitTest.editUnit` | ناجح |  |
-| `EduPro.Tests.SchoolData.ClassroomTest.addClassroom` | ناجح |  |
-| `EduPro.Tests.SchoolData.ClassroomTest.deleteClassroom` | ناجح |  |
-| `EduPro.Tests.SchoolData.ClassroomTest.editClassroom` | ناجح |  |
-| `EduPro.Tests.SchoolData.GuardianTest.addGuardian` | ناجح |  |
-| `EduPro.Tests.SchoolData.GuardianTest.deleteGuardian` | ناجح |  |
-| `EduPro.Tests.SchoolData.GuardianTest.editGuardian` | ناجح |  |
-| `EduPro.Tests.SchoolData.NationalityTest.addNationality` | ناجح |  |
-| `EduPro.Tests.SchoolData.NationalityTest.deleteNationality` | ناجح |  |
-| `EduPro.Tests.SchoolData.NationalityTest.editNationality` | ناجح |  |
-| `EduPro.Tests.SchoolData.RowTest.addRow` | ناجح |  |
-| `EduPro.Tests.SchoolData.RowTest.deleteRow` | ناجح |  |
-| `EduPro.Tests.SchoolData.RowTest.editRow` | ناجح |  |
-| `EduPro.Tests.SchoolData.ServiceCategoryTest.addServiceCategory` | ناجح |  |
-| `EduPro.Tests.SchoolData.ServiceCategoryTest.deleteServiceCategory` | ناجح |  |
-| `EduPro.Tests.SchoolData.ServiceCategoryTest.editServiceCategory` | ناجح |  |
-| `EduPro.Tests.SchoolData.ServiceTest.addService` | ناجح |  |
-| `EduPro.Tests.SchoolData.ServiceTest.deleteService` | ناجح |  |
-| `EduPro.Tests.SchoolData.ServiceTest.editService` | ناجح |  |
-| `EduPro.Tests.SchoolData.StageTest.addStage` | ناجح |  |
-| `EduPro.Tests.SchoolData.StageTest.deleteStage` | ناجح |  |
-| `EduPro.Tests.SchoolData.StageTest.editStage` | ناجح |  |
-| `EduPro.Tests.SchoolData.StudentStatusTest.addStudentStatus` | ناجح |  |
-| `EduPro.Tests.SchoolData.StudentStatusTest.deleteStudentStatus` | ناجح |  |
-| `EduPro.Tests.SchoolData.StudentStatusTest.editStudentStatus` | ناجح |  |
-| `EduPro.Tests.SchoolData.StudentTest.addStudent` | ناجح |  |
-| `EduPro.Tests.SchoolData.StudentTest.deleteStudent` | ناجح |  |
-| `EduPro.Tests.SchoolData.StudentTest.editStudent` | ناجح |  |
-| `EduPro.Tests.SessionContextTest.selectedBranchAndLatestYearPersistAfterReload` | ناجح |  |
+| HR04-016 — المؤهل — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| SC05-REQ-arabicName — المراحل — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| SC06-016 — الصفوف — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR05-REQ-arabicName — الأقسام — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR08-REQ-arabicName — الديانة — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR01-REQ-basicSalary — الموظفون — حقل إلزامي فارغ: الراتب الأساسي | failed | رُفض طلب حفظ السجل المملوك برمز HTTP 400 ولم يُحفظ السجل، لكن لم تظهر رسالة تشرح الرفض للمستخدم. |
+| HR05-016 — الأقسام — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR04-REQ-arabicName — المؤهل — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR01-FLT-conflict — الموظفون — فلتر دمج فلترين متعارضين | failed | بقيت نتائج بعد دمج شرطين متعارضين: اسم A وقيمة تخص B. المتوقع عدم وجود نتائج. راجع الصورة وطلبات الفلتر وترتيب وصول الاستجابات لتحديد سبب النتيجة القديمة. |
+| HR02-REQ-arabicName — الحالة الاجتماعية — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| SC05-016 — المراحل — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| SC06-REQ-arabicName — الصفوف — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR08-016 — الديانة — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| SC04-REQ-serviceFees — الخدمات — حقل إلزامي فارغ: قيمة الخدمة | broken | Expected condition failed: waiting for EduPro.System_Modules.MasterPage$$Lambda/0x000001cd814aac20@434173b3 (tried for 25 second(s) with 500 milliseconds interval) |
+| EM03-009 — السلف — فلتر بحث باسم الموظف واستبعاد موظف آخر | failed | لم يطبّق بحث الموظف النتيجة المتوقعة: يجب ظهور موظف Aواستبعاد موظف B. راجع ثبات نص البحث والصورة؛ لا تعتبر ظهور النص نجاحًا للفلتر. |
+| HR07-016 — الإدارة — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR07-REQ-arabicName — الإدارة — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR09-REQ-arabicName — أنواع الإجازات — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR06-REQ-arabicName — المسمى الوظيفي — حقل إلزامي فارغ: الاسم العربي | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR09-016 — أنواع الإجازات — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| SC07-REQ-studentsCount — الفصول — حقل إلزامي فارغ: عدد الطلاب | failed | رُفض طلب حفظ السجل المملوك برمز HTTP 400 ولم يُحفظ السجل، لكن لم تظهر رسالة تشرح الرفض للمستخدم. |
+| HR02-016 — الحالة الاجتماعية — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
+| HR06-016 — المسمى الوظيفي — الاسم العربي مسافات فقط | failed | الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة. expected [false] but found [true] |
 
-الحدود المعروفة موضحة في `APP_OBSERVATIONS_AR.md`. إعادة تشغيل الحالة لاحقًا لا تغير أدلة التشغيل الأصلي؛ احتفظ بمجلد كل تشغيل للمراجعة.
+## التنظيف وحدود التغطية
+
+في الجولة الأساسية فشل تنظيفClassrooms/3912برمز500. آخر محاولة استرجاع صريح للملف `bb779f85-225d-4f8b-b273-2504df54fa6c.json` نجحت1/1؛ لا يُنسب هذا النجاح للمحاولات السابقة التي استُدعيت بوسائط ناقصة. سجلات الاسترجاع تُراجع بعد توقف جميع الجلسات، ولا يُستخدم `mvn clean` لإزالة دليل فشل.
+
+المشتريات والمخازن والجرد والحسابات خارج الأتمتة الحالية؛ سند القبض المؤقت أزيل من المصدر والشيت. تبقى حالات مانويل للأقسام المؤجلة وفق طلب المانويل السابق. بقية الشيت مرشحة للتوسعة ولا يُدّعى أتمتتها كلها. سيناريوهات الرسوم ذات الضرائب والخصومات وتعدد الخدمات وعكس التحويل تحتاج توسعة مستقلة؛ لا تثبتها حالات الخدمة الواحدة بقيمة100.
+
+مصدر التجميع: `G:\EduPro_Selenium\target\runs\comprehensive-delivery-20261026-final`.
+
+فحص التنظيف النهائي بعد انتهاء الجلسات:2409ملف سجل استرجاع، وعدد الملفات التي تحتوي سجلات معلقة0. ارتبطت أحدث النتائج بمعرفات558حالة مانويل في عمود الملاحظات، مع بقاء حالة المانويل «لم يُنفّذ».

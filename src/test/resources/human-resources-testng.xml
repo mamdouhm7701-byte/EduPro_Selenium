@@ -11,5 +11,7 @@
     <class name="EduPro.Tests.HumanResources.ReligionTest"/>
     <class name="EduPro.Tests.HumanResources.VacationTypeTest"/>
     <class name="EduPro.Tests.HumanResources.EmployeeTest"/>
-  </classes></test>
+      <class name="EduPro.Tests.HumanResources.HumanResourcesCoverageTest"/>
+  <class name="EduPro.Tests.HumanResources.HumanResourcesFiltersTest"/>
+</classes></test>
 </suite>

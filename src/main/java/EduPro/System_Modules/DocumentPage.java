@@ -26,9 +26,13 @@ public abstract class DocumentPage {
     @Step("فتح المستند المحدد للتعديل من قائمته") public void openEdit(int id,String identity) {
         navigate(listRoute);actions.waits.visibleElement(By.cssSelector("table tbody"));
         String row="//tbody/tr[.//*[@id='invoice-row-"+id+"-preview-icon'] or td[contains(normalize-space(.),"+ElementActions.xpathLiteral(identity)+")]]";
-        By edit=By.xpath("//button[@data-action-type='edit'][.//*[@id='invoice-row-"+id+"-preview-icon']] | "+row+"//*[name()='svg' and contains(@class,'feather-edit')]");
-        actions.click(edit);
-        actions.waits.until.until(d -> d.getCurrentUrl().contains(editRoute.replace("{id}",Integer.toString(id))));
+        By edit=By.xpath(row+"//*[name()='svg' and contains(@class,'feather-edit')]/ancestor::button[1]");
+        String expected=editRoute.replace("{id}",Integer.toString(id));long[] lastClick={0};
+        actions.waits.until.until(d -> {
+            if(d.getCurrentUrl().contains(expected))return true;
+            if(System.nanoTime()-lastClick[0]>=java.time.Duration.ofSeconds(2).toNanos()) {actions.click(edit);lastClick[0]=System.nanoTime();}
+            return false;
+        });
         awaitForm();
     }
     private void awaitForm() {actions.waits.until.until(d -> !d.findElements(By.cssSelector(".content-body textarea,.content-body button[data-action-type='save']")).isEmpty());}
@@ -48,9 +52,12 @@ public abstract class DocumentPage {
     public void value(String field,String value) {if(field.equals("notes"))notes(value);else fields.type(field,value);}
     public void waitForValue(String field,String expected) {actions.waits.until.until(d -> value(field).equals(expected));}
     @Step("حفظ المستند من الواجهة") public void save() {
-        actions.click(By.xpath("//button[@data-action-type='save'][normalize-space()='حفظ']"));feedback.awaitSuccess();
+        feedback.performAndAwaitSuccess(() -> actions.click(By.xpath("//button[@data-action-type='save'][normalize-space()='حفظ']")));
     }
-    @Step("حذف المستند المحدد من قائمته") public void delete(int id,String code,String identity) {
+    @Step("الرجوع إلى قائمة المستندات دون حفظ التغييرات") public void discardChanges() {navigate(listRoute);actions.waits.visibleElement(By.cssSelector("table tbody"));}
+    @Step("حذف المستند المحدد من قائمته") public void delete(int id,String code,String identity) {requestDelete(id,code,identity);feedback.confirmDelete();}
+    @Step("إلغاء تأكيد حذف المستند المحدد") public void cancelDelete(int id,String code,String identity) {requestDelete(id,code,identity);feedback.cancelDelete();}
+    @Step("فتح تأكيد حذف المستند المحدد من قائمته") private void requestDelete(int id,String code,String identity) {
         navigate(listRoute);
         actions.waits.until.until(d -> !actions.waits.visible(By.cssSelector("textarea#textarea,textarea#notes")));
         actions.waits.visibleElement(By.cssSelector("table tbody"));
@@ -68,6 +75,6 @@ public abstract class DocumentPage {
             By search=By.cssSelector("input#transactionNumber,input#code,input[placeholder*='بحث']");
             actions.type(search,code);actions.waits.visibleElement(search).sendKeys(Keys.ENTER);actions.waits.settled();
         }
-        actions.click(target);feedback.confirmDelete();
+        actions.click(target);
     }
 }

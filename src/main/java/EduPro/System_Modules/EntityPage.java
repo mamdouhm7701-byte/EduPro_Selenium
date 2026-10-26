@@ -5,7 +5,7 @@ public abstract class EntityPage extends MasterPage {
     protected EntityPage(WebDriver driver,Settings settings,String route) {super(driver,settings,route);}
     @Override public void beginAdd() {
         By create=By.xpath("//button[@data-action-type='new'][normalize-space()='إضافة']");
-        By name=By.cssSelector(".content-body form input[name='arabicName']");
+        By name=By.cssSelector("form input#arabicName,form input[name='arabicName']");
         long[] lastClick={0};
         actions.waits.until.until(d -> {
             if(actions.waits.visible(name))return true;
@@ -24,4 +24,5 @@ public abstract class EntityPage extends MasterPage {
         actions.waits.until.until(d -> !d.findElements(By.cssSelector("button[data-action-type='save']")).isEmpty());
         actions.waits.settled();
     }
+    @Override public void closeWithoutSaving() {open();}
 }

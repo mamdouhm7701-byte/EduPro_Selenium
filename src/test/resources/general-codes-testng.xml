@@ -12,5 +12,6 @@
     <class name="EduPro.Tests.GeneralCodes.AreaTest"/>
     <class name="EduPro.Tests.GeneralCodes.DriverTest"/>
     <class name="EduPro.Tests.GeneralCodes.BusTest"/>
+      <class name="EduPro.Tests.GeneralCodes.GeneralCodesCoverageTest"/>
   </classes></test>
 </suite>
