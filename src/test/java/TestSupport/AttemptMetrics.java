@@ -7,7 +7,21 @@ import org.testng.*;
 import org.testng.xml.XmlSuite;
 
 /** One invocation's first-attempt KPI and retries; never merges independent runs. */
-public final class AttemptMetrics implements IReporter {
+public final class AttemptMetrics implements IReporter, IInvokedMethodListener {
+  private final java.util.concurrent.atomic.AtomicLong sequence =
+      new java.util.concurrent.atomic.AtomicLong();
+
+  @Override
+  public void beforeInvocation(IInvokedMethod invocation, ITestResult result) {
+    if (invocation.isTestMethod())
+      result.setAttribute("edupro.attemptSequence", sequence.incrementAndGet());
+  }
+
+  private static long attemptOrder(ITestResult result) {
+    Object value = result.getAttribute("edupro.attemptSequence");
+    return value instanceof Number number ? number.longValue() : result.getStartMillis();
+  }
+
   static String key(ITestResult result) {
     return result.getTestClass().getName()
         + "."
@@ -37,7 +51,7 @@ public final class AttemptMetrics implements IReporter {
     List<Map<String, Object>> details = new ArrayList<>();
     for (var entry : cases.entrySet()) {
       var results = entry.getValue();
-      results.sort(Comparator.comparingLong(ITestResult::getStartMillis));
+      results.sort(Comparator.comparingLong(AttemptMetrics::attemptOrder));
       boolean firstSuccess = results.getFirst().isSuccess();
       boolean recovered =
           !firstSuccess && results.stream().skip(1).anyMatch(ITestResult::isSuccess);
