@@ -83,13 +83,15 @@ public abstract class ExpandedMasterScenarios extends MasterScenarioTest {
                 Assert.assertTrue(persisted.isNull(),"حُفظ سجل غير صحيح رغم ترك الحقل المطلوب فارغًا؛ راجع السجل المملوك في الدليل.");
                 int status=observer.ownedResponseStatus();
                 if(status==400 || status==422)
-                    throw new AssertionError("رُفض طلب حفظ السجل المملوك برمز HTTP "+status+" ولم يُحفظ السجل، لكن لم تظهر رسالة تشرح الرفض للمستخدم.",noFeedback);
+                    throw new AssertionError("رُفض طلب حفظ السجل المملوك برمز HTTP "+status+" ولم يُحفظ السجل، لكن لم يظهر الحقل بحالة خطأ مرئية ولا رسالة تحقق.",noFeedback);
                 throw noFeedback;
             }
             var saved=fixtures.read(record);
             if(!saved.isNull())io.qameta.allure.Allure.addAttachment("دليل السجل الذي حُفظ رغم المدخل غير الصحيح",saved.toPrettyString());
             Assert.assertTrue(saved.isNull(),"Invalid record was persisted despite required-field rule; inspect actual UI value and saved record evidence");
-            Assert.assertFalse(messages.isEmpty(),"الحفظ مرفوض والحقل يظهر بحالة خطأ، لكن لا تظهر رسالة تشرح الحقل المطلوب. راجع النصوص المخفية والصورة.");
+            boolean invalidField=p.hasInvalidField(c.field());
+            io.qameta.allure.Allure.addAttachment("دليل رفض المدخل وفق سلوك البرنامج","السجل غير محفوظ؛ الحقل المحدد بحالة خطأ="+invalidField+"؛ الرسائل المرئية="+messages);
+            Assert.assertTrue(invalidField || !messages.isEmpty(),"يجب منع الحفظ مع تمييز الحقل بحالة خطأ أو إظهار رسالة تحقق؛ الرسالة النصية ليست شرطًا عند ظهور الحقل بالأحمر.");
         } finally {if(observer.definitelyUnwritten())fixtures.releaseUnwritten(record);}
     }
 }

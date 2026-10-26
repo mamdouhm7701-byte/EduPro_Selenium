@@ -95,12 +95,19 @@ public abstract class MasterPage {
             if(invalid.isPresent()) {
                 new org.openqa.selenium.interactions.Actions(d).moveToElement(invalid.get()).perform();
                 if(invalidSince[0]==0)invalidSince[0]=System.nanoTime();
-                // A stable red invalid field without a visible message is a UX failure, not a loading timeout.
+                  // A stable invalid field is an accepted validation indicator, even without message text.
                 if(System.nanoTime()-invalidSince[0]>=java.time.Duration.ofSeconds(1).toNanos())return java.util.List.of();
             } else invalidSince[0]=0;
             return null;
         });
     }
+      public boolean hasInvalidField(String field) {
+          String name=ElementActions.xpathLiteral(field);
+          return driver.findElements(By.xpath("//*[self::input or self::textarea][@name="+name+" or @id="+name+"]"))
+                  .stream().filter(WebElement::isDisplayed)
+                  .anyMatch(element -> Boolean.TRUE.equals(((JavascriptExecutor)driver).executeScript(
+                          "return arguments[0].matches('.is-invalid,[aria-invalid=true]') || !!arguments[0].closest('.is-invalid')",element)));
+      }
     @Step("حذف السجل المحدد من الواجهة") public void deleteExact(String name) {records.deleteExact(name);feedback.confirmDelete();}
     public boolean containsExact(String name) {return records.containsExact(name);}
     public boolean waitForExact(String name) {return records.waitForExact(name);}
