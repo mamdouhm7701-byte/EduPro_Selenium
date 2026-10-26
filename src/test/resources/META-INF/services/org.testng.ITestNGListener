@@ -1,2 +1,3 @@
 TestSupport.RetryTransformer
 TestSupport.AttemptMetrics
+TestSupport.AuthorizedScope

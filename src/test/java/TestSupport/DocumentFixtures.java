@@ -36,7 +36,8 @@ public class DocumentFixtures {
           "DeservedFee" -> {
         var prepared = new MasterFixtures(fixtures, context).prepare("Student", "student-fixture");
         var ownedStudent = fixtures.createMaster("Students", "document-student", prepared.extras());
-        if (kind.equals("DeservedFee")) fixtures.bindOwner(record, ownedStudent, "studentId");
+        if (kind.equals("DeservedFee") || kind.equals("ReturnInvoice"))
+          fixtures.bindOwner(record, ownedStudent, "studentId");
         student = ownedStudent.name();
         if (kind.equals("CollectionVoucher") || kind.equals("PaymentVoucher")) {
           safe = fixtures.createMaster("Safes", "voucher-safe").name();

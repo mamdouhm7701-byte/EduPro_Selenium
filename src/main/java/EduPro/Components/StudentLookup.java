@@ -20,7 +20,7 @@ public class StudentLookup {
             "//li[contains(@class,'autosuggest__results-item')][contains(normalize-space(.),"
                 + ElementActions.xpathLiteral(ownedName)
                 + ")]");
-    long[] lastTyped = {0};
+    var repeatInput = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(3));
     actions.waits.until.until(
         d -> {
           try {
@@ -36,11 +36,7 @@ public class StudentLookup {
                 driver.findElements(input).stream().filter(WebElement::isDisplayed).toList();
             if (fields.isEmpty()) return false;
             // The Vue field can be replaced or cleared while its initial lookups finish.
-            if (!ownedName.equals(fields.getFirst().getDomProperty("value"))
-                || System.nanoTime() - lastTyped[0] > java.time.Duration.ofSeconds(3).toNanos()) {
-              actions.type(input, ownedName);
-              lastTyped[0] = System.nanoTime();
-            }
+            repeatInput.run(() -> actions.type(input, ownedName));
             return false;
           } catch (StaleElementReferenceException
               | ElementNotInteractableException transientRender) {

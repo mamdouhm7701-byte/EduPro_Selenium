@@ -33,6 +33,9 @@ public class ElementActions {
             if (!element.isDisplayed()) return false;
             element.click();
             return true;
+          } catch (ElementClickInterceptedException overlay) {
+            // Interception happens before dispatch. Wait and retry the unperformed click.
+            return false;
           } catch (ElementNotInteractableException | StaleElementReferenceException e) {
             return false;
           }
@@ -58,9 +61,8 @@ public class ElementActions {
               // focus.
               if (element.getDomAttribute("readonly") != null) return false;
             }
-            if (value == null || value.isEmpty())
-              element.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
-            else element.sendKeys(Keys.chord(Keys.CONTROL, "a"), value);
+            if (value == null || value.isEmpty()) element.sendKeys(selectAll(), Keys.BACK_SPACE);
+            else element.sendKeys(selectAll(), value);
             return true;
           } catch (StaleElementReferenceException | ElementNotInteractableException e) {
             return false;
@@ -70,6 +72,15 @@ public class ElementActions {
 
   public String value(By by) {
     return waits.visibleElement(by).getDomProperty("value");
+  }
+
+  public String selectAll() {
+    Platform platform =
+        driver instanceof HasCapabilities remote
+            ? remote.getCapabilities().getPlatformName()
+            : Platform.getCurrent();
+    return Keys.chord(
+        platform != null && platform.is(Platform.MAC) ? Keys.COMMAND : Keys.CONTROL, "a");
   }
 
   public static String xpathLiteral(String text) {

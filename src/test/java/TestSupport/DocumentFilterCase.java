@@ -9,7 +9,8 @@ public record DocumentFilterCase(
     String endpoint,
     String id,
     String operation,
-    String route) {
+    String route)
+    implements DocumentedCase {
   public CaseNarrative narrative() {
     String label =
         switch (operation) {

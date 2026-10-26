@@ -7,15 +7,28 @@ import org.openqa.selenium.*;
 public class FormFields {
   private final WebDriver driver;
   private final ElementActions actions;
+  private final String root;
 
   public FormFields(WebDriver driver, Settings settings) {
+    this(driver, settings, "");
+  }
+
+  public FormFields(WebDriver driver, Settings settings, String root) {
+    this.root = root;
     this.driver = driver;
     actions = new ElementActions(driver, settings);
   }
 
+  private By scoped(String expression) {
+    return By.xpath(
+        java.util.Arrays.stream(expression.split(" \\| "))
+            .map(part -> root + part)
+            .collect(java.util.stream.Collectors.joining(" | ")));
+  }
+
   private By input(String name) {
     String literal = ElementActions.xpathLiteral(name);
-    return By.xpath(
+    return scoped(
         "//*[self::input or self::textarea][@name="
             + literal
             + " or @id="
@@ -43,7 +56,7 @@ public class FormFields {
     exactText = exactText.replace('\u00a0', ' ').strip().replaceAll("\\s+", " ");
     String literal = ElementActions.xpathLiteral(name);
     By control =
-        By.xpath(
+        scoped(
             "//div[contains(concat(' ',@class,' '),' v-select ')][@name="
                 + literal
                 + " or @label-text="
@@ -92,18 +105,18 @@ public class FormFields {
 
   public void date(String name, java.time.LocalDate date) {
     String expected = date.format(java.time.format.DateTimeFormatter.ofPattern("yyyy/MM/dd"));
-    long[] lastInput = {0};
+    var repeatInput = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(2));
     try {
       actions.waits.until.until(
           d -> {
             var element = actions.waits.visibleElement(input(name));
             String value = element.getDomProperty("value");
             if (EduPro.Utilities.DateValues.represents(value, date)) return true;
-            if (System.nanoTime() - lastInput[0] > java.time.Duration.ofSeconds(2).toNanos()) {
-              type(name, expected);
-              actions.waits.visibleElement(input(name)).sendKeys(Keys.TAB, Keys.ESCAPE);
-              lastInput[0] = System.nanoTime();
-            }
+            repeatInput.run(
+                () -> {
+                  type(name, expected);
+                  actions.waits.visibleElement(input(name)).sendKeys(Keys.TAB, Keys.ESCAPE);
+                });
             return false;
           });
     } catch (TimeoutException failure) {

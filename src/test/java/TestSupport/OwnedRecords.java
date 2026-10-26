@@ -222,7 +222,12 @@ public class OwnedRecords implements AutoCloseable {
         persist();
       }
     }
-    awaitRecord(record);
+    int savedId =
+        created.isNumber() || created.isTextual()
+            ? created.asInt()
+            : created.path("id").asInt(created.path("data").path("id").asInt());
+    if (savedId > 0) captured(record, savedId);
+    else awaitRecord(record);
     return record;
   }
 
@@ -262,7 +267,22 @@ public class OwnedRecords implements AutoCloseable {
         throw failure;
       }
     }
-    return api.findOwnedRecord(record.endpoint(), r -> owns(record, r));
+    // Resolve the owned parent once per scan, not once per unrelated invoice.
+    var reference = references.get(record);
+    if (reference != null && !owns(reference.owner(), read(reference.owner())))
+      throw new IllegalStateException("Recovery parent no longer belongs to this test");
+    return api.findOwnedRecord(
+        record.endpoint(),
+        value -> {
+          if (reference == null) return owns(record, value);
+          JsonNode foreign =
+              reference.field().startsWith("/")
+                  ? value.at(reference.field())
+                  : value.path(reference.field());
+          if (foreign.asInt() != reference.id()) return false;
+          return !record.identityField().equals("/invoiceLines/0/notes")
+              || identity(record, value).asText().startsWith(record.marker() + "_");
+        });
   }
 
   public void captured(OwnedRecord record, int id) {
@@ -298,6 +318,10 @@ public class OwnedRecords implements AutoCloseable {
                   JsonNode found = read(r);
                   return found.isNull() ? null : found;
                 });
+    if (!owns(record, value) || value.path("id").asInt() <= 0)
+      throw new IllegalStateException(
+          "Resolved record identity must be verified before caching its id");
+    ids.put(record, value.path("id").asInt());
     uncertain.remove(record);
     if (confirmed.add(record)) {
       owned.remove(record);
@@ -391,6 +415,12 @@ public class OwnedRecords implements AutoCloseable {
       var error = new AssertionError("Fixture cleanup failed; journal retained: " + journal);
       errors.forEach(error::addSuppressed);
       throw error;
+    }
+    try {
+      Files.deleteIfExists(journal);
+    } catch (java.io.IOException failure) {
+      throw new IllegalStateException(
+          "Cleanup finished but its journal could not be removed: " + journal, failure);
     }
   }
 }

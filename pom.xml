@@ -70,11 +70,6 @@
           <groups>${test.groups}</groups>
           <failIfNoTests>true</failIfNoTests>
           <argLine>-Dfile.encoding=UTF-8 -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
-          <excludes>
-            <exclude>**/Purchases/*Test.java</exclude>
-            <exclude>**/Stores/*Test.java</exclude>
-            <exclude>**/Inventory/*Test.java</exclude>
-          </excludes>
           <systemPropertyVariables>
             <allure.results.directory>${allure.results.directory}</allure.results.directory>
           </systemPropertyVariables>
@@ -116,6 +111,7 @@
       <id>live</id>
       <properties>
         <test.groups>ui</test.groups>
+        <surefire.suiteXmlFiles>src/test/resources/full-testng.xml</surefire.suiteXmlFiles>
       </properties>
     </profile>
   </profiles>

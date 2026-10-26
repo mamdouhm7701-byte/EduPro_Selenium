@@ -29,23 +29,22 @@ public class RecordList {
     By generic = By.cssSelector("input[placeholder*='بحث'],input[placeholder*='Search']");
     By specific = By.cssSelector("input#studentName,input#employeeName,input#arabicName");
     By filter = By.cssSelector("button.btn-filter");
-    long[] lastClick = {0};
+    var repeat = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(2));
     By search =
         actions.waits.until.until(
             d -> {
               if (actions.waits.visible(generic)) return generic;
               if (actions.waits.visible(specific)) return specific;
-              if (actions.waits.visible(filter)
-                  && System.nanoTime() - lastClick[0] > java.time.Duration.ofSeconds(2).toNanos()) {
-                actions.click(filter);
-                lastClick[0] = System.nanoTime();
+              if (actions.waits.visible(filter)) {
+                repeat.run(() -> actions.click(filter));
               }
               return null;
             });
     actions.type(search, text);
     // The shared table debounces filtering for700ms; wait for a retained query, not a transient
     // keystroke.
-    long[] stableSince = {0}, lastInput = {System.nanoTime()};
+    long[] stableSince = {0};
+    var repeatInput = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(1));
     int[] attempts = {1};
     actions.waits.until.until(
         d -> {
@@ -53,11 +52,11 @@ public class RecordList {
             stableSince[0] = 0;
             // A late component mount may replace the input and lose the first query. Re-enter only
             // a read-only filter.
-            if (System.nanoTime() - lastInput[0] >= java.time.Duration.ofSeconds(1).toNanos()) {
-              actions.type(search, text);
-              lastInput[0] = System.nanoTime();
-              attempts[0]++;
-            }
+            repeatInput.run(
+                () -> {
+                  actions.type(search, text);
+                  attempts[0]++;
+                });
             return false;
           }
           if (stableSince[0] == 0) stableSince[0] = System.nanoTime();
@@ -118,7 +117,7 @@ public class RecordList {
   public void deleteExact(String text) {
     search(text);
     By target = By.xpath("//tbody/tr[" + identity(text) + "]//button[@data-action-type='delete']");
-    long[] lastClick = {0};
+    var repeat = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(2));
     actions.waits.until.until(
         d -> {
           if (actions.waits.visible(By.cssSelector(".swal2-popup .swal2-cancel"))) return true;
@@ -127,10 +126,10 @@ public class RecordList {
                 "Expected cancellable delete confirmation: "
                     + actions.waits.visibleElement(By.cssSelector(".swal2-popup")).getText());
           if (actions.waits.visible(By.cssSelector(".swal2-popup"))) return false;
-          if (System.nanoTime() - lastClick[0] >= java.time.Duration.ofSeconds(2).toNanos()) {
-            actions.click(target);
-            lastClick[0] = System.nanoTime();
-          }
+          repeat.run(
+              () -> {
+                actions.click(target);
+              });
           return false;
         });
   }

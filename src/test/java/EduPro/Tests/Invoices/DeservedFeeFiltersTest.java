@@ -11,7 +11,7 @@ import org.testng.Assert;
 import org.testng.annotations.*;
 
 @Feature("الرسوم المستحقة — الفلاتر")
-public class DeservedFeeFiltersTest extends MasterScenarioTest {
+public class DeservedFeeFiltersTest extends MasterScenarioTest implements RuntimeCaseDocumentation {
   private record Data(
       FeeConversionFixture a, FeeConversionFixture b, FeeConversionFixture c, LocalDate firstDate) {
     Set<String> codes() {
@@ -62,6 +62,7 @@ public class DeservedFeeFiltersTest extends MasterScenarioTest {
             data,
             steps,
             expected);
+    org.testng.Reporter.getCurrentTestResult().setAttribute("edupro.runtimeNarrative", true);
     Allure.getLifecycle()
         .updateTestCase(t -> t.setName(n.id() + " — " + n.title()).setDescription(n.text()));
     Allure.addAttachment("شرح الفلتر والخطوات والمتوقع", n.text());

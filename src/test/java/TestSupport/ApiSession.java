@@ -13,7 +13,7 @@ import org.openqa.selenium.WebDriver;
 /** Fixture and assertion transport only. UI scenarios never delegate their tested action here. */
 public final class ApiSession {
   public static final ObjectMapper JSON = new ObjectMapper();
-  private final HttpClient client =
+  private static final HttpClient CLIENT =
       HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(25)).build();
   private final Settings settings;
   private final WorkContext context;
@@ -79,7 +79,7 @@ public final class ApiSession {
                       ? HttpRequest.BodyPublishers.noBody()
                       : HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(body)))
               .build();
-      var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+      var response = ReadRetry.send(CLIENT, request);
       if (response.statusCode() == 404 && (method.equals("GET") || method.equals("DELETE")))
         return JSON.nullNode();
       if (response.statusCode() < 200 || response.statusCode() >= 300)

@@ -55,4 +55,27 @@ public class RuntimeOptionsTest {
   public void remoteUrlNeedsHost() {
     settings("edge", true, "http:///missing").remoteEndpoint();
   }
+
+  @Test(groups = "local")
+  public void linuxContainerFlagsAreExplicitAndOptional() {
+    String previous = System.getProperty("edupro.linuxContainer");
+    try {
+      System.setProperty("edupro.linuxContainer", "true");
+      String arguments =
+          WebDriverFactory.options(settings("chrome", true, ""))
+              .getCapability("goog:chromeOptions")
+              .toString();
+      Assert.assertTrue(arguments.contains("--no-sandbox"));
+      Assert.assertTrue(arguments.contains("--disable-dev-shm-usage"));
+      System.setProperty("edupro.linuxContainer", "false");
+      Assert.assertFalse(
+          WebDriverFactory.options(settings("chrome", true, ""))
+              .getCapability("goog:chromeOptions")
+              .toString()
+              .contains("--no-sandbox"));
+    } finally {
+      if (previous == null) System.clearProperty("edupro.linuxContainer");
+      else System.setProperty("edupro.linuxContainer", previous);
+    }
+  }
 }

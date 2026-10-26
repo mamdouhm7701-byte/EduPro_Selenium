@@ -15,13 +15,21 @@ $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$false
 if($Headed -and $Headless) {throw 'Choose either Headed or Headless.'}
 $projectRoot=Split-Path -Parent $PSScriptRoot
+$authorizedClasses=[System.Collections.Generic.List[string]]::new()
+function Read-SuiteClasses([string]$File) {
+    $readerSettings=[System.Xml.XmlReaderSettings]::new()
+    $readerSettings.DtdProcessing=[System.Xml.DtdProcessing]::Ignore
+    $reader=[System.Xml.XmlReader]::Create($File,$readerSettings)
+    try {$xml=[System.Xml.XmlDocument]::new();$xml.Load($reader)} finally {$reader.Dispose()}
+    foreach($node in $xml.SelectNodes('//class')) {$authorizedClasses.Add($node.GetAttribute('name'))}
+    foreach($node in $xml.SelectNodes('//suite-file')) {Read-SuiteClasses (Join-Path (Split-Path -Parent $File) $node.GetAttribute('path'))}
+}
+Read-SuiteClasses (Join-Path $projectRoot 'src/test/resources/full-testng.xml')
+$allowedTests=@($authorizedClasses | ForEach-Object {$_.Split('.')[-1]})
 if($Test) {
-    $allowedTests=Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src/test/java/EduPro/Tests') -Recurse -Filter '*Test.java' |
-        Where-Object {$_.FullName -notmatch '[\\/](Purchases|Stores|Inventory)[\\/]' -and $_.BaseName -ne 'TemporaryVoucherTest'} |
-        ForEach-Object {$_.BaseName}
     foreach($selector in $Test.Split(',')) {
         $selectedClass=$selector.Trim().Split('#')[0].Split('.')[-1]
-        if($selectedClass -notin $allowedTests) {throw "Test class '$selectedClass' is outside the current scope or is not an explicit class name. Use -Suite full for the authorized scope."}
+        if($selectedClass -notin $allowedTests) {throw "Test '$selectedClass' is outside full-testng.xml authorized scope."}
     }
 }
 $runId=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
@@ -37,17 +45,9 @@ try {
         $arguments+="-Dtest.groups=$Groups"
         if($Test) {$arguments+=@("-Dtest=$Test",'-Dparallel=classes',"-DthreadCount=$Workers")}
         else {
-            $selectedClasses=[System.Collections.Generic.List[string]]::new()
-            function Read-SuiteClasses([string]$File) {
-                $readerSettings=[System.Xml.XmlReaderSettings]::new()
-                $readerSettings.DtdProcessing=[System.Xml.DtdProcessing]::Ignore
-                $reader=[System.Xml.XmlReader]::Create($File,$readerSettings)
-                try {$xml=[System.Xml.XmlDocument]::new();$xml.Load($reader)} finally {$reader.Dispose()}
-                foreach($node in $xml.SelectNodes('//class')) {$selectedClasses.Add($node.GetAttribute('name'))}
-                foreach($node in $xml.SelectNodes('//suite-file')) {Read-SuiteClasses (Join-Path (Split-Path -Parent $File) $node.GetAttribute('path'))}
-            }
+            $authorizedClasses.Clear()
             Read-SuiteClasses (Join-Path $projectRoot "src/test/resources/$Suite-testng.xml")
-            $classes=@($selectedClasses | Select-Object -Unique)
+            $classes=@($authorizedClasses | Select-Object -Unique)
             if(!$classes.Count) {throw 'The selected suite contains no test classes.'}
             $classXml=($classes | ForEach-Object {'<class name="'+[System.Security.SecurityElement]::Escape($_)+'"/>'}) -join "`n"
             $groupXml=($Groups.Split(',') | ForEach-Object {'<include name="'+[System.Security.SecurityElement]::Escape($_.Trim())+'"/>'}) -join ''

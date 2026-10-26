@@ -10,8 +10,6 @@ import org.openqa.selenium.*;
 public abstract class MasterPage {
   protected static final By ARABIC_NAME =
       By.cssSelector("input#arabicName,input[name='arabicName']");
-  private static final By DIALOG_ARABIC_NAME =
-      By.cssSelector("[role='dialog'] input#arabicName,[role='dialog'] input[name='arabicName']");
   protected static final By CREATE_BUTTON = By.cssSelector("button[data-action-type='new']");
   protected final WebDriver driver;
   protected final Settings settings;
@@ -20,13 +18,23 @@ public abstract class MasterPage {
   protected final RecordList records;
   private final Feedback feedback;
   private final String route;
+  protected final String formRoot;
+  protected final By formName;
+  protected final By saveButton;
 
   protected MasterPage(WebDriver driver, Settings settings, String route) {
+    this(driver, settings, route, "//*[@role='dialog']");
+  }
+
+  protected MasterPage(WebDriver driver, Settings settings, String route, String formRoot) {
+    this.formRoot = formRoot;
+    formName = By.xpath(formRoot + "//input[@name='arabicName' or @id='arabicName']");
+    saveButton = By.xpath(formRoot + "//button[@data-action-type='save']");
     this.driver = driver;
     this.settings = settings;
     this.route = route;
     actions = new ElementActions(driver, settings);
-    fields = new FormFields(driver, settings);
+    fields = new FormFields(driver, settings, formRoot);
     records = new RecordList(driver, settings);
     feedback = new Feedback(driver, settings);
   }
@@ -44,33 +52,42 @@ public abstract class MasterPage {
   @Step("فتح نموذج الإضافة")
   public void beginAdd() {
     By create = CREATE_BUTTON;
-    By form = DIALOG_ARABIC_NAME;
-    long[] lastClick = {0};
+    By form = formName;
+    var repeat = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(2));
     actions.waits.until.until(
         d -> {
           if (actions.waits.visible(form)) return true;
-          if (System.nanoTime() - lastClick[0] > java.time.Duration.ofSeconds(2).toNanos()) {
-            try {
-              var buttons =
-                  d.findElements(create).stream()
-                      .filter(WebElement::isDisplayed)
-                      .filter(WebElement::isEnabled)
-                      .toList();
-              if (!buttons.isEmpty()) {
-                buttons.getFirst().click();
-                lastClick[0] = System.nanoTime();
-              }
-            } catch (StaleElementReferenceException | ElementClickInterceptedException rendering) {
-              return false;
-            }
-          }
+          repeat.run(
+              () -> {
+                try {
+                  var buttons =
+                      d.findElements(create).stream()
+                          .filter(WebElement::isDisplayed)
+                          .filter(WebElement::isEnabled)
+                          .toList();
+                  if (!buttons.isEmpty()) {
+                    buttons.getFirst().click();
+                  }
+                } catch (StaleElementReferenceException
+                    | ElementClickInterceptedException rendering) {
+                  // Next poll retries navigation after rendering settles.
+                }
+              });
           return false;
         });
     awaitForm();
+    io.qameta.allure.Allure.addAttachment(
+        "Form selector scope",
+        "root="
+            + formRoot
+            + "; visible scoped arabicName="
+            + driver.findElements(formName).stream().filter(WebElement::isDisplayed).count()
+            + "; visible global arabicName="
+            + driver.findElements(ARABIC_NAME).stream().filter(WebElement::isDisplayed).count());
   }
 
   protected void awaitForm() {
-    actions.waits.visibleElement(DIALOG_ARABIC_NAME);
+    actions.waits.visibleElement(formName);
     actions.waits.until.until(
         d ->
             (Boolean)
@@ -96,8 +113,7 @@ public abstract class MasterPage {
 
   @Step("حفظ النموذج والتحقق من رسالة النجاح")
   public void save() {
-    feedback.performAndAwaitSuccess(
-        () -> actions.click(By.cssSelector("button[data-action-type='save']")));
+    feedback.performAndAwaitSuccess(() -> actions.click(saveButton));
   }
 
   @Step("إضافة سجل من الواجهة")
@@ -117,16 +133,12 @@ public abstract class MasterPage {
   @Step("فتح السجل المحدد للتعديل")
   public void beginEdit(String name) {
     records.search(name);
-    long[] lastClick = {0};
+    var repeat = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(2));
     actions.waits.until.until(
         d -> {
-          if (actions.waits.visible(ARABIC_NAME)
-              && actions.waits.visible(By.cssSelector("button[data-action-type='save']")))
-            return true;
-          if (records.containsExact(name)
-              && System.nanoTime() - lastClick[0] > java.time.Duration.ofSeconds(2).toNanos()) {
-            records.editExact(name);
-            lastClick[0] = System.nanoTime();
+          if (actions.waits.visible(formName) && actions.waits.visible(saveButton)) return true;
+          if (records.containsExact(name)) {
+            repeat.run(() -> records.editExact(name));
           }
           return false;
         });
@@ -175,7 +187,7 @@ public abstract class MasterPage {
 
   @Step("محاولة حفظ بيانات غير صحيحة للتحقق من رسالة الرفض")
   public void submitForValidation() {
-    actions.click(By.cssSelector("button[data-action-type='save']"));
+    actions.click(saveButton);
   }
 
   public java.util.List<String> validationMessages() {
@@ -224,7 +236,13 @@ public abstract class MasterPage {
     String name = ElementActions.xpathLiteral(field);
     return driver
         .findElements(
-            By.xpath("//*[self::input or self::textarea][@name=" + name + " or @id=" + name + "]"))
+            By.xpath(
+                formRoot
+                    + "//*[self::input or self::textarea][@name="
+                    + name
+                    + " or @id="
+                    + name
+                    + "]"))
         .stream()
         .filter(WebElement::isDisplayed)
         .anyMatch(

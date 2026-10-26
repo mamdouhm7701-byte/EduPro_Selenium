@@ -9,7 +9,8 @@ public record CoverageCase(
     String endpoint,
     String id,
     String operation,
-    String field) {
+    String field)
+    implements DocumentedCase {
   public CaseNarrative narrative() {
     String fieldName =
         switch (field) {

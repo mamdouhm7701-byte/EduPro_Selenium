@@ -3,7 +3,8 @@ package TestSupport;
 import java.util.List;
 
 public record DocumentCoverageCase(
-    String module, String kind, String screen, String endpoint, String id, String operation) {
+    String module, String kind, String screen, String endpoint, String id, String operation)
+    implements DocumentedCase {
   public CaseNarrative narrative() {
     String pre =
         "حساب QA؛ فرع محدد وأحدث سنة؛ مستند وتبعيات مستقلة بنفس العلامة. لا يوجد تحصيل أو دفع خارجي أو ترحيل ضريبي.";

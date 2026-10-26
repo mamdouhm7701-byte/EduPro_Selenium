@@ -26,7 +26,7 @@ public class CashPayments {
             .filter(WebElement::isDisplayed)
             .findFirst()
             .orElseThrow();
-    value.sendKeys(Keys.chord(Keys.CONTROL, "a"), amount);
+    value.sendKeys(actions.selectAll(), amount);
     WebElement add =
         row.findElements(By.cssSelector("button.btn-icon")).stream()
             .filter(WebElement::isDisplayed)

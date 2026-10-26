@@ -54,14 +54,14 @@ public abstract class DocumentPage {
     By edit =
         By.xpath(row + "//*[name()='svg' and contains(@class,'feather-edit')]/ancestor::button[1]");
     String expected = editRoute.replace("{id}", Integer.toString(id));
-    long[] lastClick = {0};
+    var repeat = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(2));
     actions.waits.until.until(
         d -> {
           if (d.getCurrentUrl().contains(expected)) return true;
-          if (System.nanoTime() - lastClick[0] >= java.time.Duration.ofSeconds(2).toNanos()) {
-            actions.click(edit);
-            lastClick[0] = System.nanoTime();
-          }
+          repeat.run(
+              () -> {
+                actions.click(edit);
+              });
           return false;
         });
     awaitForm();

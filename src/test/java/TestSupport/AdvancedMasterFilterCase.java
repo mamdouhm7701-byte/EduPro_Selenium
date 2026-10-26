@@ -3,7 +3,8 @@ package TestSupport;
 import java.util.List;
 
 public record AdvancedMasterFilterCase(
-    String module, String kind, String screen, String endpoint, String id, String field) {
+    String module, String kind, String screen, String endpoint, String id, String field)
+    implements DocumentedCase {
   public String label() {
     return switch (field) {
       case "studentCode", "employeeCode" -> "الكود";

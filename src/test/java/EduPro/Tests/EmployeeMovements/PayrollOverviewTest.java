@@ -12,21 +12,6 @@ public class PayrollOverviewTest extends BaseTest {
       groups = {"ui", "expanded", "filters"},
       description = "بحث بلا نتائج ثم استعادة مسير الرواتب دون تغيير أو احتساب")
   public void payrollSearchResetPreservesResults() {
-    var n =
-        new TestSupport.CaseNarrative(
-            "EM05-FLT-SEARCH-RESET",
-            "بحث بلا نتائج ثم استعادة المسير",
-            "التحقق من أن البحث لا يغير أي نتيجة راتب.",
-            "C0؛ توجد نتائج مسير قابلة للعرض؛ لا تنفذ احتسابًا أو حذفًا.",
-            "اسم UUIDغير موجود؛ أكواد الصفحة الأولى الأصلية",
-            java.util.List.of(
-                "افتح قائمة المسير وسجل أكوادها",
-                "ابحث برمز غير موجود وتحقق من خلو النتائج",
-                "امسح البحث وتحقق من عودة نفس الأكواد"),
-            "لا نتائج للبحث غير الموجود، ثم تعود الأكواد الأصلية نفسها.");
-    io.qameta.allure.Allure.getLifecycle()
-        .updateTestCase(t -> t.setName(n.id() + " — " + n.title()).setDescription(n.text()));
-    io.qameta.allure.Allure.addAttachment("شرح حالة الفلتر", n.text());
     var view = new PayrollOverviewPage(driver, settings);
     view.openResults();
     var page = new EduPro.System_Modules.FilteredListPage(driver, settings, "salary/");

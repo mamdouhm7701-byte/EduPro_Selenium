@@ -18,11 +18,15 @@ public final class WebDriverFactory {
       EdgeOptions options = new EdgeOptions();
       if (settings.headless()) options.addArguments("--headless=new");
       options.addArguments("--window-size=1920,1080", "--disable-notifications");
+      if (Boolean.getBoolean("edupro.linuxContainer"))
+        options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
       return options;
     } else if (settings.browser().equalsIgnoreCase("chrome")) {
       ChromeOptions options = new ChromeOptions();
       if (settings.headless()) options.addArguments("--headless=new");
       options.addArguments("--window-size=1920,1080", "--disable-notifications");
+      if (Boolean.getBoolean("edupro.linuxContainer"))
+        options.addArguments("--no-sandbox", "--disable-dev-shm-usage");
       return options;
     } else throw new IllegalArgumentException("Supported browsers: edge, chrome");
   }

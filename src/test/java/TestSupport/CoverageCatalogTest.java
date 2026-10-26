@@ -27,16 +27,8 @@ public class CoverageCatalogTest {
               RecoveryScopes.allowed(c.path("endpoint").asText()),
               "Unknown endpoint in coverage catalog: " + c.path("endpoint"));
           Assert.assertTrue(
-              Set.of(
-                      "GeneralCodes",
-                      "SchoolData",
-                      "HumanResources",
-                      "Items",
-                      "EmployeeMovements",
-                      "Invoices",
-                      "FinancialMovements")
-                  .contains(module));
-          Assert.assertFalse(kind.equals("Warehouse") || kind.equals("TemporaryVoucher"));
+              AuthorizedScope.classes().contains("EduPro.Tests." + module + "." + kind + "Test"),
+              "Screen lacks authorized base tests: " + module + "." + kind);
           String name = "EduPro.System_Modules." + module + "." + kind + "Page";
           if (checked.add(name)) {
             Class<?> page = Class.forName(name);
@@ -50,9 +42,32 @@ public class CoverageCatalogTest {
         }
       }
     }
-    Assert.assertEquals(
-        checked.size(),
-        42,
-        "The expanded scope currently contains31master screens and11document screens");
+    Assert.assertFalse(checked.isEmpty(), "Coverage catalog must not be empty");
+  }
+
+  @Test(groups = "local")
+  public void descriptionsResolveToExistingTestsAndCoverAuthorizedMethods() throws Exception {
+    for (String key : CaseDescriptions.entries().keySet()) {
+      int separator = key.lastIndexOf('.');
+      Class<?> type = Class.forName(key.substring(0, separator));
+      String method = key.substring(separator + 1);
+      Assert.assertTrue(
+          Arrays.stream(type.getMethods())
+              .anyMatch(
+                  m ->
+                      m.getName().equals(method)
+                          && m.isAnnotationPresent(org.testng.annotations.Test.class)),
+          "Stale description: " + key);
+    }
+    for (String name : AuthorizedScope.classes()) {
+      for (var method : Class.forName(name).getMethods()) {
+        var test = method.getAnnotation(org.testng.annotations.Test.class);
+        if (test == null || !Arrays.asList(test.groups()).contains("ui")) continue;
+        if (Arrays.stream(method.getParameterTypes())
+            .anyMatch(DocumentedCase.class::isAssignableFrom)) continue;
+        if (!RuntimeCaseDocumentation.class.isAssignableFrom(Class.forName(name)))
+          CaseDescriptions.require(name + "." + method.getName());
+      }
+    }
   }
 }

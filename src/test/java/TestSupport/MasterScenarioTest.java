@@ -58,7 +58,8 @@ public abstract class MasterScenarioTest extends BaseTest {
       if (observer.definitelyUnwritten()) fixtures.releaseUnwritten(record);
       throw failure;
     }
-    var saved = fixtures.awaitRecord(record);
+    fixtures.captured(record, observer.savedId());
+    var saved = fixtures.read(record);
     Assert.assertEquals(
         saved.path("arabicName").asText(), arabic, "Arabic characters must persist independently");
     Assert.assertEquals(
@@ -84,7 +85,8 @@ public abstract class MasterScenarioTest extends BaseTest {
       if (observer.definitelyUnwritten()) fixtures.releaseUnwritten(record);
       throw failure;
     }
-    var saved = fixtures.awaitRecord(record);
+    fixtures.captured(record, observer.savedId());
+    var saved = fixtures.read(record);
     Assert.assertEquals(saved.path("arabicName").asText(), record.name());
     Assert.assertEquals(saved.path("englishName").asText(), record.name());
     page.open();
