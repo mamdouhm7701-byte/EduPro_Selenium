@@ -24,6 +24,9 @@ public class RetryMetricsTest {
       Probe.attempts.clear();
       TestNG runner = new TestNG();
       runner.setUseDefaultListeners(false);
+      // Synthetic failures validate retry policy; do not publish them as application failures.
+      runner.setListenersToSkipFromBeingWiredInViaServiceLoaders(
+          "io.qameta.allure.testng.AllureTestNg");
       runner.setTestClasses(new Class<?>[] {Probe.class});
       runner.setGroups("probe");
       runner.setOutputDirectory(directory.resolve("testng").toString());
