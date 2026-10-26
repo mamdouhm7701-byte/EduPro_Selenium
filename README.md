@@ -1,6 +1,6 @@
 # EduPro — Selenium / Java / POM
 
-مشروع مستقل في `G:\EduPro_Selenium` مستلهم من تنظيم `Plugin_ERP`: Java 21، Selenium، TestNG، Maven، Allure. لا يعتمد على ملفات مشروع المرجع أثناء التشغيل.
+مشروع مستقل مستلهم من تنظيم `Plugin_ERP`: Java 21، Selenium، TestNG، Maven، Allure. لا يعتمد على ملفات مشروع المرجع أثناء التشغيل.
 
 ## التشغيل
 
@@ -9,7 +9,7 @@
 انسخ `config/application.example.properties` إلى `config/application.local.properties` وأدخل حساب الاختبار. الملف المحلي مستبعد من Git. يمكن استخدام `EDUPRO_USERNAME` و`EDUPRO_PASSWORD` بدل الملف.
 
 ```powershell
-cd G:\EduPro_Selenium
+cd EduPro_Selenium
 # الفحوص المحلية، دون فتح النظام
 .\scripts\Run-Tests.ps1
 # تشغيل قسم كامل بمتصفح ظاهر
@@ -22,7 +22,7 @@ cd G:\EduPro_Selenium
 mvn allure:report
 ```
 
-يحفظ مشغّل PowerShell نتائج كل تشغيل في مجلد منفصل داخل `target/runs`، ويعيد رمز فشل Maven عند وجود فشل. لتوليد تقرير تشغيل بعينه: `mvn "-Dallure.results.directory=G:/EduPro_Selenium/target/runs/<run>/allure-results" allure:report`.
+يحفظ مشغّل PowerShell نتائج كل تشغيل في مجلد منفصل داخل `target/runs`، ويعيد رمز فشل Maven عند وجود فشل. لتوليد تقرير تشغيل بعينه: `mvn "-Dallure.results.directory=target/runs/<run>/allure-results" allure:report`.
 
 ## قواعد التنفيذ
 
@@ -90,3 +90,23 @@ mvn allure:report
 تستبعد إعدادات Maven افتراضيًا اختبارات المشتريات والمخازن والجرد. يرفض مشغلPowerShellاختيار كلاس خارج النطاق أو نمطًا عامًا فياسم الكلاس؛ استخدم `-Suite full` لتشغيل النطاق المصرح.
 
 معيار التحقق من الحقول: منع الحفظ مع ظهور الحقل المحدد بالأحمر يكفي؛ الرسالة النصية اختيارية. يبقى التحقق المستقل من عدم إنشاء السجل إلزاميًا.
+
+## Maven وCI ومؤشر الجودة
+
+شغّل الأوامر من جذر المشروع باستخدام JDK 21:
+
+```sh
+mvn -B -ntp spotless:check test
+mvn -B -ntp -Plive -Dedupro.browser=chrome -Dedupro.headless=true -Dsurefire.suiteXmlFiles=src/test/resources/full-testng.xml test
+mvn -B -ntp allure:report
+```
+
+`mvn spotless:apply` يوحد تنسيق Java. السكريبتات الكبيرة في `src/main/resources/scripts` و`src/test/resources/scripts`.
+GitHub Actions يشغل الفحوص المحلية عند push/PR. تشغيل الواجهة يدوي عبر Run workflow مع live، ويتطلب Secrets باسم `EDUPRO_USERNAME` و`EDUPRO_PASSWORD`. يحفظ Allure والنتائج وسجلات الاسترجاع حتى عند الفشل؛ لا توجد بيانات دخول في المستودع.
+
+المؤشر الرئيسي التاريخي هو **513/560 = 91.61% من أول محاولة**، مع 18 فشل تحقق و28 توقفًا وحالة متجاوزة. 558/563 تجميع أحدث المحاولات، وليس KPI جولة واحدة.
+كل تشغيل جديد يكتب `target/attempt-metrics.json` (أو بجوار allure-results للمشغل): نسبة أول محاولة، الإعادات، الحالات التي نجحت بعد فشل، وأخطاء الإعداد والتنظيف.
+`-Dedupro.retryCount=1` اختياري، وافتراضيًا 0. يطبق IRetryAnalyzer فقط على مجموعة `retry-safe` بعد مراجعة أمانها، وحاليًا اختبار سياق الجلسة فقط، ولـ Timeout/StaleElement فقط. لا يعيد CRUD أو Assertions تلقائيًا، ولا يمحو المحاولة الأولى من Allure أو KPI.
+
+أسماء الحزم القديمة محفوظة عمدًا للتوافق مع تقسيم Plugin_ERP وملفات الحالات، لكن BaseTest أصبح داخل TestSupport لكسر الاعتماد الدائري. المحددات النصية المتبقية خاصة بعناوين أو عناصر بلا سمة مستقرة مؤكدة؛ لا نستبدلها بسمة تخمينية.
+ملفات خطط الأدوات والأدلة المولدة خارج Git، داخل `target/authoring-archive` و`target/delivery-evidence` محليًا؛ ملفات README وملخص النتائج وشيت المانويل تظل موثقة.

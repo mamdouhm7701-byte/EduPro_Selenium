@@ -6,5 +6,7 @@ import org.openqa.selenium.WebDriver;
 
 /** Page Object for الوحدات; common list/form behavior lives in focused components. */
 public class UnitPage extends MasterPage {
-    public UnitPage(WebDriver driver,Settings settings) { super(driver,settings,"units"); }
+  public UnitPage(WebDriver driver, Settings settings) {
+    super(driver, settings, "units");
+  }
 }

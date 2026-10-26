@@ -1,0 +1,77 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Run authorized live UI scope
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/tests/save-observer.test.cjs
+      - run: mvn -B -ntp spotless:check test
+      - name: Generate Allure
+        if: always()
+        run: mvn -B -ntp allure:report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-results
+          path: |
+            target/allure-results
+            target/allure-report
+            target/surefire-reports
+            target/attempt-metrics.json
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.live
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency:
+      group: edupro-live
+      cancel-in-progress: false
+    env:
+      EDUPRO_USERNAME: ${{ secrets.EDUPRO_USERNAME }}
+      EDUPRO_PASSWORD: ${{ secrets.EDUPRO_PASSWORD }}
+      EDUPRO_BROWSER: chrome
+      EDUPRO_HEADLESS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Check credentials
+        shell: bash
+        run: test -n "$EDUPRO_USERNAME" && test -n "$EDUPRO_PASSWORD"
+      - name: Authorized headless suite
+        run: mvn -B -ntp -Plive -Dsurefire.suiteXmlFiles=src/test/resources/full-testng.xml -Dparallel=classes -DthreadCount=2 test
+      - name: Generate Allure
+        if: always()
+        run: mvn -B -ntp allure:report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-results
+          retention-days: 14
+          path: |
+            target/allure-results
+            target/allure-report
+            target/surefire-reports
+            target/fixture-journals
+            target/attempt-metrics.json

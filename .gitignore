@@ -7,3 +7,6 @@
 /.allure/
 *.log
 *.iml
+
+/docs/superpowers/
+/docs/EXECUTION_EVIDENCE.json

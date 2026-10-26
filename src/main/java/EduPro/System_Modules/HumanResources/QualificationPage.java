@@ -6,5 +6,7 @@ import org.openqa.selenium.WebDriver;
 
 /** Page Object for المؤهل; common list/form behavior lives in focused components. */
 public class QualificationPage extends MasterPage {
-    public QualificationPage(WebDriver driver,Settings settings) { super(driver,settings,"qualification"); }
+  public QualificationPage(WebDriver driver, Settings settings) {
+    super(driver, settings, "qualification");
+  }
 }

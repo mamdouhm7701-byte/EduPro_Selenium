@@ -6,5 +6,7 @@ import org.openqa.selenium.WebDriver;
 
 /** Page Object for البنوك; common list/form behavior lives in focused components. */
 public class BankPage extends MasterPage {
-    public BankPage(WebDriver driver,Settings settings) { super(driver,settings,"banks"); }
+  public BankPage(WebDriver driver, Settings settings) {
+    super(driver, settings, "banks");
+  }
 }
