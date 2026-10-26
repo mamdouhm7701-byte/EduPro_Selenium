@@ -1,6 +1,5 @@
 # EduPro — Selenium / Java / POM
 
-مشروع مستقل في `G:\EduPro_Selenium` مستلهم من تنظيم `Plugin_ERP`: Java 21، Selenium، TestNG، Maven، Allure. لا يعتمد على ملفات مشروع المرجع أثناء التشغيل.
 
 ## التشغيل
 
