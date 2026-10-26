@@ -15,6 +15,15 @@ $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$false
 if($Headed -and $Headless) {throw 'Choose either Headed or Headless.'}
 $projectRoot=Split-Path -Parent $PSScriptRoot
+if($Test) {
+    $allowedTests=Get-ChildItem -LiteralPath (Join-Path $projectRoot 'src/test/java/EduPro/Tests') -Recurse -Filter '*Test.java' |
+        Where-Object {$_.FullName -notmatch '[\\/](Purchases|Stores|Inventory)[\\/]' -and $_.BaseName -ne 'TemporaryVoucherTest'} |
+        ForEach-Object {$_.BaseName}
+    foreach($selector in $Test.Split(',')) {
+        $selectedClass=$selector.Trim().Split('#')[0].Split('.')[-1]
+        if($selectedClass -notin $allowedTests) {throw "Test class '$selectedClass' is outside the current scope or is not an explicit class name. Use -Suite full for the authorized scope."}
+    }
+}
 $runId=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $runStarted=Get-Date
 $runName=if($Test) {'selected'} else {$Suite}
