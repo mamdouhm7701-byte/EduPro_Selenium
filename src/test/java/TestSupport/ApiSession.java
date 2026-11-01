@@ -18,8 +18,10 @@ public final class ApiSession {
   private final Settings settings;
   private final WorkContext context;
   private final String token;
+  private final WebDriver driver;
 
   public ApiSession(WebDriver driver, Settings settings, WorkContext context) {
+    this.driver = driver;
     this.settings = settings;
     this.context = context;
     token =
@@ -31,6 +33,10 @@ public final class ApiSession {
         || context.branchId() <= 0
         || context.fiscalYear().isBlank())
       throw new IllegalStateException("A verified authenticated work context is required");
+    verifyBrowserContext();
+  }
+
+  private void verifyBrowserContext() {
     Object branch =
         ((JavascriptExecutor) driver).executeScript("return localStorage.getItem('@BRANCH_ID')");
     Object year =
@@ -64,6 +70,7 @@ public final class ApiSession {
   }
 
   private JsonNode request(String method, String path, Object body) {
+    verifyBrowserContext();
     try {
       var request =
           HttpRequest.newBuilder(URI.create(settings.apiUrl() + path))

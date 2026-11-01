@@ -42,6 +42,23 @@ public class SessionContextPage {
         .toList();
   }
 
+  public List<String> availableBranches() {
+    return dropdown(false).findElements(By.cssSelector(".dropdown-item")).stream()
+        .map(e -> e.getDomProperty("textContent").trim())
+        .toList();
+  }
+
+  public List<String> availableYears() {
+    return periodLabels().stream().filter(label -> !label.equals("الكل")).toList();
+  }
+
+  @Step("تغيير السنة المالية إلى {year} عبر الواجهة")
+  public void selectYear(String year) {
+    if (!availableYears().contains(year))
+      throw new IllegalArgumentException("Fiscal year is not available in the current branch");
+    choose(true, year);
+  }
+
   private void choose(boolean years, String value) {
     actions.waits.until.until(
         d -> !actions.waits.visible(By.cssSelector(".Vue-Toastification__toast")));
