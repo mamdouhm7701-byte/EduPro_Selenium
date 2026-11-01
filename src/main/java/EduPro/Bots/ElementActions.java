@@ -14,22 +14,25 @@ public class ElementActions {
   }
 
   public void click(By by) {
+    click(
+        () ->
+            driver.findElements(by).stream()
+                .filter(WebElement::isEnabled)
+                .peek(this::scrollIntoView)
+                .filter(WebElement::isDisplayed)
+                .findFirst()
+                .orElse(null));
+  }
+
+  /** Re-resolves nested controls after a stale render or an intercepted, undispatched click. */
+  public void click(java.util.function.Supplier<WebElement> target) {
     waits.settled();
     waits.until.until(
         d -> {
           try {
-            WebElement element =
-                d.findElements(by).stream()
-                    .filter(WebElement::isEnabled)
-                    .sorted(java.util.Comparator.comparing(WebElement::isDisplayed).reversed())
-                    .findFirst()
-                    .orElse(null);
-            if (element == null) return false;
-            ((JavascriptExecutor) driver)
-                .executeScript(
-                    BrowserScript.source("scroll-into-viewport.js"),
-                    element,
-                    !element.isDisplayed());
+            WebElement element = target.get();
+            if (element == null || !element.isEnabled()) return false;
+            scrollIntoView(element);
             if (!element.isDisplayed()) return false;
             element.click();
             return true;
@@ -40,6 +43,28 @@ public class ElementActions {
             return false;
           }
         });
+  }
+
+  public void scrollIntoView(WebElement element) {
+    ((JavascriptExecutor) driver)
+        .executeScript(
+            BrowserScript.source("scroll-into-viewport.js"), element, !element.isDisplayed());
+  }
+
+  /** Native keyboard activation avoids a moving button losing mouseup when a select blurs. */
+  public void activateButton(By by) {
+    waits.settled();
+    WebElement button =
+        waits.until.until(
+            d ->
+                d.findElements(by).stream()
+                    .filter(WebElement::isDisplayed)
+                    .filter(WebElement::isEnabled)
+                    .findFirst()
+                    .orElse(null));
+    if (!button.getTagName().equalsIgnoreCase("button"))
+      throw new IllegalArgumentException("Keyboard activation requires a button");
+    button.sendKeys(Keys.SPACE);
   }
 
   public void type(By by, String value) {

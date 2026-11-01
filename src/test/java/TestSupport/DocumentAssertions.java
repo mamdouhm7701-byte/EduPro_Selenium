@@ -65,7 +65,27 @@ public final class DocumentAssertions {
       String field =
           Set.of("CollectionVoucher", "PaymentVoucher").contains(kind) ? "voucherValue" : "value";
       number(saved.path(field), "10", "Financial document amount");
+      if (input.safe() != null)
+        verifyCashPayment(saved, fixtures.ownedId("Safes", input.safe()), "10");
+      if (input.choices().containsKey("income"))
+        Assert.assertEquals(
+            saved.path("incomeId").asInt(),
+            fixtures.ownedId("Incomes", input.choices().get("income")),
+            "Saved income category");
+      if (input.choices().containsKey("expense"))
+        Assert.assertEquals(
+            saved.path("expenseId").asInt(),
+            fixtures.ownedId("Expenses", input.choices().get("expense")),
+            "Saved expense category");
     }
+  }
+
+  static void verifyCashPayment(JsonNode saved, int safeId, String amount) {
+    var payments = saved.path("payments");
+    Assert.assertTrue(payments.isArray(), "Saved cash payment lines must be present");
+    Assert.assertEquals(payments.size(), 1, "Exactly the prepared cash payment is saved");
+    Assert.assertEquals(payments.get(0).path("safeId").asInt(), safeId, "Saved payment safe");
+    number(payments.get(0).path("value"), amount, "Saved cash payment amount");
   }
 
   private static void number(JsonNode actual, String expected, String message) {

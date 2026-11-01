@@ -47,6 +47,11 @@ public abstract class EntityPage extends MasterPage {
 
   @Override
   public void closeWithoutSaving() {
-    open();
+    // A same-document hash navigation preserves the observer installed for cancellation.
+    // The scenario performs its independent refresh only after inspecting that observer.
+    driver.navigate().to(settings.baseUrl() + "/#/" + route);
+    actions.waits.visibleElement(CREATE_BUTTON);
+    actions.waits.visibleElement(By.cssSelector("table tbody"));
+    actions.waits.settled();
   }
 }

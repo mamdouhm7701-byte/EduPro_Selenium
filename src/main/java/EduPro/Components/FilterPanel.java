@@ -65,7 +65,8 @@ public final class FilterPanel {
       actions.click(By.cssSelector(".b-calendar button[aria-label='" + label + "']"));
       actions.waits.until.until(
           d -> !actions.waits.visibleElement(grid).getDomAttribute("data-month").equals(current));
-      if (attempt == 35) throw new IllegalArgumentException("Calendar navigation exceeded36months");
+      if (attempt == 35)
+        throw new IllegalArgumentException("Calendar navigation exceeded 36 months");
     }
     actions.click(
         By.cssSelector(".b-calendar [data-date='" + value + "']:not([aria-disabled='true']) span"));

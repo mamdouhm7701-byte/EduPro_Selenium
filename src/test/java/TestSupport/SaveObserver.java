@@ -27,7 +27,7 @@ public final class SaveObserver {
   }
 
   public int peekId() {
-    return number("savedId");
+    return ((Number) BrowserScript.execute(driver, "save-observer-resolved-id.js")).intValue();
   }
 
   public int ownedResponseStatus() {
@@ -36,6 +36,12 @@ public final class SaveObserver {
 
   public boolean definitelyUnwritten() {
     return Boolean.TRUE.equals(BrowserScript.execute(driver, "save-observer-unwritten.js"));
+  }
+
+  public void awaitUnwritten(Duration timeout) {
+    new WebDriverWait(driver, timeout)
+        .withMessage("Cannot prove that this action completed without saving an owned record")
+        .until(d -> definitelyUnwritten());
   }
 
   public String diagnostics() {
@@ -48,9 +54,24 @@ public final class SaveObserver {
     return new WebDriverWait(driver, Duration.ofSeconds(25))
         .until(
             d -> {
+              if (Boolean.TRUE.equals(
+                  ((JavascriptExecutor) driver)
+                      .executeScript("return (window.__eduproCapture?.savedIds?.length || 0) > 1")))
+                throw new IllegalStateException(
+                    "Multiple owned records were saved; recovery evidence retained");
+              if (number("pendingWrites") > 0) return null;
               int id = peekId();
               return id > 0 ? id : null;
             });
+  }
+
+  public int savedId(OwnedRecords records, OwnedRecord record) {
+    try {
+      return savedId();
+    } catch (RuntimeException failure) {
+      records.retainUnresolvedWrites(record);
+      throw failure;
+    }
   }
 
   public void awaitSuccessfulResponse() {

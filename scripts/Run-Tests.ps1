@@ -9,6 +9,7 @@ param(
     [string]$RemoteUrl,
     [switch]$NoReport,
     [string]$Test,
+    [string]$CaseIds,
     [ValidateRange(1,8)][int]$Workers=2
 )
 $ErrorActionPreference='Stop'
@@ -43,28 +44,57 @@ try {
     if($Suite -ne 'local' -or $Test) {
         $arguments+='-Plive'
         $arguments+="-Dtest.groups=$Groups"
-        if($Test) {$arguments+=@("-Dtest=$Test",'-Dparallel=classes',"-DthreadCount=$Workers")}
-        else {
+        if($Test) {
+            $selected=[ordered]@{}
+            foreach($selector in $Test.Split(',')) {
+                $parts=$selector.Trim().Split('#')
+                if($parts.Count -gt 2) {throw "Invalid selector: $selector"}
+                $shortName=$parts[0].Split('.')[-1]
+                $className=@($authorizedClasses | Where-Object {$_.Split('.')[-1] -eq $shortName})
+                if($className.Count -ne 1) {throw "Ambiguous test class: $shortName"}
+                $name=$className[0]
+                $methods=if($parts.Count -eq 2) {@($parts[1].Split('+'))} else {@('*')}
+                if($methods | Where-Object {$_ -ne '*' -and $_ -notmatch '^[A-Za-z_][A-Za-z0-9_]*$'}) {
+                    throw 'Use exact method names separated by +.'
+                }
+                if(!$selected.Contains($name)) {$selected[$name]=@()}
+                $selected[$name]+=$methods
+            }
+            $classes=@($selected.Keys)
+            $classXml=($classes | ForEach-Object {
+                $methods=@($selected[$_] | Select-Object -Unique)
+                $methodXml=if('*' -in $methods) {''} else {
+                    '<methods>'+(($methods | ForEach-Object {'<include name="'+$_+'"/>'}) -join '')+'</methods>'
+                }
+                '<class name="'+$_+'">'+$methodXml+'</class>'
+            }) -join "`n"
+        } else {
             $authorizedClasses.Clear()
             Read-SuiteClasses (Join-Path $projectRoot "src/test/resources/$Suite-testng.xml")
             $classes=@($authorizedClasses | Select-Object -Unique)
             if(!$classes.Count) {throw 'The selected suite contains no test classes.'}
             $classXml=($classes | ForEach-Object {'<class name="'+[System.Security.SecurityElement]::Escape($_)+'"/>'}) -join "`n"
-            $groupXml=($Groups.Split(',') | ForEach-Object {'<include name="'+[System.Security.SecurityElement]::Escape($_.Trim())+'"/>'}) -join ''
-            $suitePath=Join-Path $runRoot 'effective-testng.xml'
-            $suiteXml='<suite name="EduPro selected scope" parallel="classes" thread-count="'+$Workers+'" configfailurepolicy="continue"><test name="'+$Suite+'"><groups><run>'+$groupXml+'</run></groups><classes>'+$classXml+'</classes></test></suite>'
-            [System.IO.File]::WriteAllText($suitePath,$suiteXml,[System.Text.UTF8Encoding]::new($false))
-            $arguments+="-Dsurefire.suiteXmlFiles=$suitePath"
-            @{suite=$Suite;workers=$Workers;parallel='classes';groups=$Groups;classes=$classes} | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $runRoot 'execution.json') -Encoding UTF8
         }
+        $groupXml=($Groups.Split(',') | ForEach-Object {'<include name="'+[System.Security.SecurityElement]::Escape($_.Trim())+'"/>'}) -join ''
+        $suitePath=Join-Path $runRoot 'effective-testng.xml'
+        $suiteXml='<suite name="EduPro selected scope" parallel="classes" thread-count="'+$Workers+'" configfailurepolicy="continue"><test name="'+$runName+'"><groups><run>'+$groupXml+'</run></groups><classes>'+$classXml+'</classes></test></suite>'
+        [System.IO.File]::WriteAllText($suitePath,$suiteXml,[System.Text.UTF8Encoding]::new($false))
+        $arguments+="-Dsurefire.suiteXmlFiles=$suitePath"
+        @{suite=$Suite;selection=$Test;caseIds=$CaseIds;workers=$Workers;parallel='classes';groups=$Groups;classes=$classes} | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $runRoot 'execution.json') -Encoding UTF8
     }
+    if($CaseIds) {$arguments+="-Dedupro.caseIds=$CaseIds"}
     if($Headed) {$arguments+='-Dedupro.headless=false'}
     if($Headless) {$arguments+='-Dedupro.headless=true'}
     if($Browser) {$arguments+="-Dedupro.browser=$Browser"}
     if($RemoteUrl) {$arguments+="-Dedupro.remoteUrl=$RemoteUrl"}
     $arguments+='test'
+    $sourceFiles=@(Get-ChildItem src,config -Recurse -File | Where-Object {$_.Name -ne 'application.local.properties'}) + @(Get-Item pom.xml,scripts/Run-Tests.ps1)
+    $manifest=@{baseCommit=(& git rev-parse HEAD);files=@($sourceFiles | ForEach-Object {@{path=$_.FullName.Substring($projectRoot.Length+1);sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}})}
+    $manifest | ConvertTo-Json -Depth 4 | Set-Content (Join-Path $runRoot 'source-manifest.json') -Encoding UTF8
+    @{state='running';started=$runStarted.ToString('o')} | ConvertTo-Json | Set-Content (Join-Path $runRoot 'completion.json') -Encoding UTF8
     & mvn @arguments 2>&1 | Tee-Object -FilePath (Join-Path $runRoot 'maven.log')
     $result=$LASTEXITCODE
+    @{state='completed';started=$runStarted.ToString('o');finished=(Get-Date).ToString('o');exitCode=$result} | ConvertTo-Json | Set-Content (Join-Path $runRoot 'completion.json') -Encoding UTF8
     if(Test-Path -LiteralPath 'target/surefire-reports') {
         $surefireDestination=Join-Path $runRoot 'surefire-reports'
         New-Item -ItemType Directory -Path $surefireDestination -Force | Out-Null

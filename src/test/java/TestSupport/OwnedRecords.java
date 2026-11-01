@@ -11,6 +11,7 @@ public class OwnedRecords implements AutoCloseable {
   private final List<OwnedRecord> owned = new ArrayList<>();
   private final Set<OwnedRecord> confirmed = new HashSet<>();
   private final Set<OwnedRecord> uncertain = new HashSet<>();
+  private final Set<OwnedRecord> unresolvedWrites = new HashSet<>();
   private final Map<OwnedRecord, Integer> ids = new HashMap<>();
 
   private record OwnerReference(String field, int id, OwnedRecord owner) {}
@@ -62,6 +63,7 @@ public class OwnedRecords implements AutoCloseable {
         var record = new OwnedRecord(endpoint, name, marker, field);
         result.owned.add(record);
         if (entry.path("uncertain").asBoolean()) result.uncertain.add(record);
+        if (entry.path("unresolvedWrites").asBoolean()) result.unresolvedWrites.add(record);
         int id = entry.path("id").asInt();
         if (id > 0) result.ids.put(record, id);
         if (entry.path("verified").asBoolean()) result.confirmed.add(record);
@@ -92,6 +94,28 @@ public class OwnedRecords implements AutoCloseable {
     return owned.size();
   }
 
+  /** Explicit recovery after the original session ended; never called by normal teardown. */
+  public List<String> reconcileForRecovery(Set<String> reviewedAbsentMarkers) {
+    var evidence = new ArrayList<String>();
+    for (var record : List.copyOf(owned)) {
+      if (ids.containsKey(record)) continue;
+      if (unresolvedWrites.contains(record)) {
+        evidence.add(record.marker() + ": unresolved write outcomes retained");
+        continue;
+      }
+      // read() completes pagination and rejects ambiguous matches before returning absence.
+      JsonNode found = read(record);
+      if (!found.isNull()) {
+        captured(record, found.path("id").asInt());
+        evidence.add(record.marker() + ": recovered owned id " + found.path("id").asInt());
+      } else if (uncertain.contains(record) && reviewedAbsentMarkers.contains(record.marker())) {
+        releaseUnwritten(record);
+        evidence.add(record.marker() + ": reviewed ended session; complete collection is empty");
+      } else evidence.add(record.marker() + ": no matching record; uncertainty unchanged");
+    }
+    return evidence;
+  }
+
   public int ownedId(String endpoint, String name) {
     var record =
         owned.stream()
@@ -112,6 +136,11 @@ public class OwnedRecords implements AutoCloseable {
     owned.remove(record);
     owned.add(record);
     persist();
+  }
+
+  public void retainUnresolvedWrites(OwnedRecord record) {
+    unresolvedWrites.add(record);
+    retainUncertainSave(record);
   }
 
   public OwnedRecord reserve(String endpoint, String purpose) {
@@ -176,12 +205,12 @@ public class OwnedRecords implements AutoCloseable {
   }
 
   private JsonNode identity(OwnedRecord record, JsonNode value) {
-    if (record.endpoint().equals("Invoices")
+    if (Set.of("Invoices", "DeservedFees").contains(record.endpoint())
         && record.identityField().equals("/invoiceLines/0/notes")
         && value.at(record.identityField()).isMissingNode()
         && value.path("id").asInt() > 0) {
       // Invoice list responses deliberately omit invoiceLines; detail is required.
-      return api.get("Invoices/" + value.path("id").asInt()).at(record.identityField());
+      return api.get(record.endpoint() + "/" + value.path("id").asInt()).at(record.identityField());
     }
     return record.identityField().startsWith("/")
         ? value.at(record.identityField())
@@ -269,27 +298,53 @@ public class OwnedRecords implements AutoCloseable {
     }
     // Resolve the owned parent once per scan, not once per unrelated invoice.
     var reference = references.get(record);
-    if (reference != null && !owns(reference.owner(), read(reference.owner())))
+    JsonNode parent = reference == null ? null : read(reference.owner());
+    if (reference != null && !owns(reference.owner(), parent))
       throw new IllegalStateException("Recovery parent no longer belongs to this test");
-    return api.findOwnedRecord(
-        record.endpoint(),
-        value -> {
-          if (reference == null) return owns(record, value);
-          JsonNode foreign =
-              reference.field().startsWith("/")
-                  ? value.at(reference.field())
-                  : value.path(reference.field());
-          if (foreign.asInt() != reference.id()) return false;
-          return !record.identityField().equals("/invoiceLines/0/notes")
-              || identity(record, value).asText().startsWith(record.marker() + "_");
-        });
+    Map<Integer, JsonNode> details = new HashMap<>();
+    JsonNode matched =
+        api.findOwnedRecord(
+            record.endpoint(),
+            value -> {
+              if (reference == null) return owns(record, value);
+              if (record.endpoint().equals("DeservedFees") && !value.has("studentId")) {
+                // The fee summary contains student names, but omits studentId and invoiceLines.
+                // Narrow by the unique owned student's names before requesting any detail.
+                if (!value.has("studentNameAr") || !value.has("studentNameEn"))
+                  throw new IllegalStateException(
+                      "Cannot establish fee ownership from this list shape");
+                if (!value.path("studentNameAr").asText().equals(parent.path("arabicName").asText())
+                    || !value
+                        .path("studentNameEn")
+                        .asText()
+                        .equals(parent.path("englishName").asText())) return false;
+                value = api.get(record.endpoint() + "/" + value.path("id").asInt());
+                details.put(value.path("id").asInt(), value);
+              }
+              JsonNode foreign =
+                  reference.field().startsWith("/")
+                      ? value.at(reference.field())
+                      : value.path(reference.field());
+              if (foreign.asInt() != reference.id()) return false;
+              return !record.identityField().equals("/invoiceLines/0/notes")
+                  || identity(record, value).asText().startsWith(record.marker() + "_");
+            });
+    return details.getOrDefault(matched.path("id").asInt(), matched);
   }
 
   public void captured(OwnedRecord record, int id) {
     if (id <= 0) throw new IllegalArgumentException("A positive saved record id is required");
     ids.put(record, id);
     persist();
-    JsonNode value = api.get(record.endpoint() + "/" + id);
+    JsonNode value =
+        new FluentWait<>(record)
+            .withTimeout(Duration.ofSeconds(20))
+            .pollingEvery(Duration.ofMillis(350))
+            .until(
+                r -> {
+                  JsonNode found = api.get(r.endpoint() + "/" + id);
+                  return found.isNull() ? null : found;
+                });
     if (!owns(record, value))
       throw new IllegalStateException("Captured id does not belong to this test record");
     uncertain.remove(record);
@@ -339,41 +394,30 @@ public class OwnedRecords implements AutoCloseable {
   }
 
   private void persist() {
-    try {
-      Files.createDirectories(journal.getParent());
-      var entries =
-          owned.stream()
-              .map(
-                  r -> {
-                    var entry = new LinkedHashMap<String, Object>();
-                    entry.put("endpoint", r.endpoint());
-                    entry.put("name", r.name());
-                    entry.put("marker", r.marker());
-                    entry.put("identityField", r.identityField());
-                    entry.put("id", ids.getOrDefault(r, 0));
-                    entry.put("verified", confirmed.contains(r));
-                    entry.put("uncertain", uncertain.contains(r));
-                    var reference = references.get(r);
-                    if (reference != null) {
-                      entry.put("ownerField", reference.field());
-                      entry.put("ownerId", reference.id());
-                      entry.put("ownerEndpoint", reference.owner().endpoint());
-                      entry.put("ownerMarker", reference.owner().marker());
-                    }
-                    return entry;
-                  })
-              .toList();
-      Path temporary = journal.resolveSibling(journal.getFileName() + ".tmp");
-      ApiSession.JSON
-          .writerWithDefaultPrettyPrinter()
-          .writeValue(
-              temporary.toFile(),
-              Map.of("schemaVersion", 2, "context", api.journalContext(), "records", entries));
-      Files.move(
-          temporary, journal, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-    } catch (java.io.IOException e) {
-      throw new IllegalStateException("Cannot journal owned test records", e);
-    }
+    var entries =
+        owned.stream()
+            .map(
+                r -> {
+                  var entry = new LinkedHashMap<String, Object>();
+                  entry.put("endpoint", r.endpoint());
+                  entry.put("name", r.name());
+                  entry.put("marker", r.marker());
+                  entry.put("identityField", r.identityField());
+                  entry.put("id", ids.getOrDefault(r, 0));
+                  entry.put("verified", confirmed.contains(r));
+                  entry.put("uncertain", uncertain.contains(r));
+                  entry.put("unresolvedWrites", unresolvedWrites.contains(r));
+                  var reference = references.get(r);
+                  if (reference != null) {
+                    entry.put("ownerField", reference.field());
+                    entry.put("ownerId", reference.id());
+                    entry.put("ownerEndpoint", reference.owner().endpoint());
+                    entry.put("ownerMarker", reference.owner().marker());
+                  }
+                  return entry;
+                })
+            .toList();
+    FixtureJournal.write(journal, api.journalContext(), entries);
   }
 
   @Override
@@ -383,6 +427,9 @@ public class OwnedRecords implements AutoCloseable {
     Collections.reverse(reverse);
     for (var record : reverse) {
       try {
+        if (unresolvedWrites.contains(record))
+          throw new IllegalStateException(
+              "Unresolved write outcomes require manual reconciliation; journal retained");
         JsonNode value = read(record);
         if (value.isNull() && uncertain.contains(record))
           throw new IllegalStateException(

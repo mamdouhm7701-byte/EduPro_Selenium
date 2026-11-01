@@ -46,20 +46,16 @@ public class SessionContextPage {
     actions.waits.until.until(
         d -> !actions.waits.visible(By.cssSelector(".Vue-Toastification__toast")));
     WebElement oldRoot = driver.findElement(By.tagName("html"));
-    WebElement menu = dropdown(years);
-    menu.findElement(By.cssSelector("a.dropdown-toggle")).click();
-    actions.waits.until.until(
-        d ->
-            menu.findElements(By.cssSelector(".dropdown-item")).stream()
+    if (dropdown(years).findElements(By.cssSelector(".dropdown-item")).stream()
+        .noneMatch(WebElement::isDisplayed))
+      actions.click(() -> dropdown(years).findElement(By.cssSelector("a.dropdown-toggle")));
+    actions.click(
+        () ->
+            dropdown(years).findElements(By.cssSelector(".dropdown-item")).stream()
                 .filter(WebElement::isDisplayed)
                 .filter(e -> e.getText().trim().equals(value))
                 .findFirst()
-                .map(
-                    e -> {
-                      e.click();
-                      return true;
-                    })
-                .orElse(false));
+                .orElse(null));
     if (!years)
       actions.waits.until.until(
           org.openqa.selenium.support.ui.ExpectedConditions.stalenessOf(oldRoot));

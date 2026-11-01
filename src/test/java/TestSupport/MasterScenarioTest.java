@@ -30,15 +30,28 @@ public abstract class MasterScenarioTest extends BaseTest {
     var data = new MasterFixtures(fixtures, context).prepare(kind, record.name());
     page.open();
     page.beginAdd();
-    page.fill(data.ui());
-    page.closeWithoutSaving();
+    var observer = new SaveObserver(driver);
+    observer.watch(fixtures.saveIdentity(record));
+    fixtures.retainUncertainSave(record);
+    try {
+      page.fill(data.ui());
+      page.closeWithoutSaving();
+      observer.awaitUnwritten(settings.timeout());
+      Assert.assertTrue(
+          fixtures.read(record).isNull(),
+          "Cancelled input must be absent from the complete saved collection");
+    } finally {
+      // Cancellation can itself trigger a write. Only its post-action observer is evidence;
+      // missing hooks after navigation must leave the journal available for recovery.
+      if (observer.definitelyUnwritten()) fixtures.releaseUnwritten(record);
+      else fixtures.retainUnresolvedWrites(record);
+    }
     page.open();
     Assert.assertTrue(
         fixtures.read(record).isNull(),
         "Cancelled input must be absent from the complete saved collection");
     Assert.assertFalse(
         page.containsExact(record.name()), "Cancelled input must not appear in the refreshed list");
-    fixtures.releaseUnwritten(record);
   }
 
   protected void preserveBilingualAndVerify(MasterPage page, String kind, String endpoint) {
@@ -56,9 +69,10 @@ public abstract class MasterScenarioTest extends BaseTest {
       page.save();
     } catch (RuntimeException failure) {
       if (observer.definitelyUnwritten()) fixtures.releaseUnwritten(record);
+      else fixtures.retainUnresolvedWrites(record);
       throw failure;
     }
-    fixtures.captured(record, observer.savedId());
+    fixtures.captured(record, observer.savedId(fixtures, record));
     var saved = fixtures.read(record);
     Assert.assertEquals(
         saved.path("arabicName").asText(), arabic, "Arabic characters must persist independently");
@@ -83,9 +97,10 @@ public abstract class MasterScenarioTest extends BaseTest {
       page.save();
     } catch (RuntimeException failure) {
       if (observer.definitelyUnwritten()) fixtures.releaseUnwritten(record);
+      else fixtures.retainUnresolvedWrites(record);
       throw failure;
     }
-    fixtures.captured(record, observer.savedId());
+    fixtures.captured(record, observer.savedId(fixtures, record));
     var saved = fixtures.read(record);
     Assert.assertEquals(saved.path("arabicName").asText(), record.name());
     Assert.assertEquals(saved.path("englishName").asText(), record.name());
@@ -98,7 +113,12 @@ public abstract class MasterScenarioTest extends BaseTest {
     var record = fixtures.createMaster(endpoint, kind + "-edit", data.extras());
     String changed = record.name() + "_EDIT";
     page.open();
-    page.editExact(record.name(), MasterData.named(changed));
+    page.beginEdit(record.name());
+    var observer = new SaveObserver(driver);
+    observer.watch(fixtures.saveIdentity(record));
+    page.fill(MasterData.named(changed));
+    page.save();
+    observer.awaitSuccessfulResponse();
     Assert.assertEquals(fixtures.read(record).path("arabicName").asText(), changed);
     Assert.assertEquals(fixtures.read(record).path("englishName").asText(), changed);
     page.open();

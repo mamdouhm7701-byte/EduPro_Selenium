@@ -43,8 +43,21 @@ public final class WebDriverFactory {
       }
     } else if (options instanceof EdgeOptions edge) driver = new EdgeDriver(edge);
     else driver = new ChromeDriver((ChromeOptions) options);
-    driver.manage().window().setSize(new Dimension(1920, 1080));
-    driver.manage().timeouts().pageLoadTimeout(settings.timeout().multipliedBy(2));
-    return driver;
+    return configure(driver, settings);
+  }
+
+  static WebDriver configure(WebDriver driver, Settings settings) {
+    try {
+      driver.manage().window().setSize(new Dimension(1920, 1080));
+      driver.manage().timeouts().pageLoadTimeout(settings.timeout().multipliedBy(2));
+      return driver;
+    } catch (RuntimeException | Error failure) {
+      try {
+        driver.quit();
+      } catch (RuntimeException | Error closing) {
+        failure.addSuppressed(closing);
+      }
+      throw failure;
+    }
   }
 }

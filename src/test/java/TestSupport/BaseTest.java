@@ -62,20 +62,42 @@ public abstract class BaseTest {
   }
 
   private void captureFailure() {
+    var failures = new java.util.ArrayList<RuntimeException>();
     if (driver instanceof JavascriptExecutor script) {
-      Object fields = script.executeScript(BrowserScript.source("capture-field-locators.js"));
-      Allure.addAttachment("بيانات محددات الحقول", String.valueOf(fields));
-      Object buttons = script.executeScript(BrowserScript.source("capture-owned-row-actions.js"));
-      Allure.addAttachment("محددات إجراءات السجلات المملوكة", String.valueOf(buttons));
-      Object validation = script.executeScript(BrowserScript.source("capture-validation-state.js"));
-      Allure.addAttachment("تحقق النموذج ومراقب الحفظ", String.valueOf(validation));
+      captureScript(script, "capture-field-locators.js", "بيانات محددات الحقول", failures);
+      captureScript(
+          script, "capture-owned-row-actions.js", "محددات إجراءات السجلات المملوكة", failures);
+      captureScript(script, "capture-validation-state.js", "تحقق النموذج ومراقب الحفظ", failures);
     }
-    if (driver instanceof TakesScreenshot shot)
+    if (driver instanceof TakesScreenshot shot) {
+      try {
+        Allure.addAttachment(
+            "صورة الفشل",
+            "image/png",
+            new ByteArrayInputStream(shot.getScreenshotAs(OutputType.BYTES)),
+            "png");
+      } catch (RuntimeException failure) {
+        failures.add(failure);
+      }
+    }
+    if (!failures.isEmpty()) {
+      var failure = new IllegalStateException("Some failure evidence could not be captured");
+      failures.forEach(failure::addSuppressed);
+      throw failure;
+    }
+  }
+
+  private void captureScript(
+      JavascriptExecutor script,
+      String resource,
+      String title,
+      java.util.List<RuntimeException> failures) {
+    try {
       Allure.addAttachment(
-          "صورة الفشل",
-          "image/png",
-          new ByteArrayInputStream(shot.getScreenshotAs(OutputType.BYTES)),
-          "png");
+          title, String.valueOf(script.executeScript(BrowserScript.source(resource))));
+    } catch (RuntimeException failure) {
+      failures.add(failure);
+    }
   }
 
   @AfterClass(alwaysRun = true)

@@ -42,17 +42,24 @@ public class DeservedFeeFiltersTest extends MasterScenarioTest implements Runtim
   private DeservedFeeFiltersPage scoped(Data data) {
     var p = new DeservedFeeFiltersPage(driver, settings);
     p.open();
-    p.filters.show();
-    p.filters.text("studentName", data.a.studentName());
-    p.awaitExactCodes(data.codes());
+    var reads = new FilterReadObserver(driver, "DeservedFees");
+    try {
+      p.filters.show();
+      p.filters.text("studentName", data.a.studentName());
+      p.awaitExactCodes(data.codes());
+    } finally {
+      reads.attach();
+    }
     return p;
   }
 
   private void explain(String id, String title, String data, List<String> steps, String expected) {
     String prerequisites =
-        id.startsWith("IV03-FLT-EDU-")
-            ? "فرع محدد وأحدث سنة مالية؛ طالبان مستقلان ورسم100لكل طالب. المرحلة أو الصف أو الفصل مختلف حسب الحقل المختبر، مع أب مشترك عند اختبار القوائم التابعة."
-            : "فرع محدد وأحدث سنة مالية؛ طالب QA مستقل وثلاث رسوم أصل كل منها100 وبثلاثة تواريخ متتابعة. لا يوجد تحصيل.";
+        id.equals("IV03-FLT-CLOSED-POSITIVE")
+            ? "فرع محدد وأحدث سنة مالية؛ إعداد احتساب رصيد الطالب على الرسوم مفعل في الفرع وفق Vuex؛ طالب مستقل ورسمان بقيمة 100 غير محولين. يسجل غياب الإعداد كاختلاف فرع دون تغييره."
+            : id.startsWith("IV03-FLT-EDU-")
+                ? "فرع محدد وأحدث سنة مالية؛ طالبان مستقلان ورسم 100 لكل طالب. المرحلة أو الصف أو الفصل مختلف حسب الحقل المختبر، مع أب مشترك عند اختبار القوائم التابعة."
+                : "فرع محدد وأحدث سنة مالية؛ طالب QA مستقل وثلاث رسوم أصل كل منها 100 وبثلاثة تواريخ متتابعة. لا يوجد تحصيل.";
     var n =
         new CaseNarrative(
             id,
@@ -70,7 +77,19 @@ public class DeservedFeeFiltersTest extends MasterScenarioTest implements Runtim
 
   @DataProvider(name = "states")
   public Object[][] states() {
-    return new Object[][] {{Status.NEW}, {Status.PARTIAL}, {Status.FULL}, {Status.CLOSED}};
+    return selectedCases("IV03-FLT-", Status.NEW, Status.PARTIAL, Status.FULL, Status.CLOSED);
+  }
+
+  private Object[][] selectedCases(String prefix, Object... values) {
+    String selection = System.getProperty("edupro.caseIds", "");
+    var ids = selection.isBlank() ? Set.<String>of() : Set.of(selection.split(","));
+    var rows =
+        Arrays.stream(values)
+            .filter(value -> ids.isEmpty() || ids.contains(prefix + value))
+            .map(value -> new Object[] {value})
+            .toArray(Object[][]::new);
+    if (rows.length == 0) throw new IllegalArgumentException("No selected cases for " + prefix);
+    return rows;
   }
 
   @Test(
@@ -80,9 +99,9 @@ public class DeservedFeeFiltersTest extends MasterScenarioTest implements Runtim
     explain(
         "IV03-FLT-" + state,
         "فلتر حالة التحويل: " + state,
-        "Aجديد؛ Bمحول40ومتبقي60؛ Cمحول100ومتبقي0؛ لا يوجد رسم مغلق في هذه المجموعة.",
+        "A جديد؛ B محول 40 ومتبقي 60؛ C محول 100 ومتبقي 0؛ لا يوجد رسم مغلق في هذه المجموعة.",
         List.of(
-            "جهز ثلاث رسوم لنفس الطالب؛ حوّل Bجزئيًا وCكليًا",
+            "جهز ثلاث رسوم لنفس الطالب؛ حوّل B جزئيًا و C كليًا",
             "اعرض رسوم الطالب وتحقق من ظهور الثلاثة",
             "طبّق حالة التحويل المطلوبة",
             "قارن أكواد النتائج بالمجموعة المتوقعة"),
@@ -122,9 +141,57 @@ public class DeservedFeeFiltersTest extends MasterScenarioTest implements Runtim
     Assert.assertEquals(p.visibleCodes(), d.codes());
   }
 
+  @Test(groups = {"ui", "expanded", "filters"})
+  public void closedFilterIncludesClosedFeeAndExcludesOpenFee() {
+    explain(
+        "IV03-FLT-CLOSED-POSITIVE",
+        "فلتر المغلق يعرض رسمًا أُغلق فعليًا ويستبعد المفتوح",
+        "رسمان بقيمة 100 لنفس الطالب؛ إغلاق B من نموذج التعديل مع إبقاء A مفتوحًا.",
+        List.of(
+            "تحقق من ظهور الرسمين المفتوحين",
+            "افتح B للتعديل وأغلقه واحفظه",
+            "تحقق من isClosed في تفاصيل API",
+            "اختر المغلق وقارن الأكواد",
+            "اختر الكل"),
+        "المغلق يعرض B وحده؛ الكل يعيد A وB؛ تبقى المبالغ 100 بلا تحويل أو فواتير مرتبطة. الحقل مرتبط بإعداد الفرع في المصدر.");
+    var a = new FeeConversionFixture(fixtures, api, context);
+    var b =
+        new FeeConversionFixture(
+            fixtures, api, context, a.studentRecord(), context.startDate().plusDays(3));
+    var page = new DeservedFeeFiltersPage(driver, settings);
+    page.open();
+    page.filters.show();
+    page.filters.text("studentName", a.studentName());
+    page.awaitExactCodes(Set.of(a.feeCode(), b.feeCode()));
+    a.assertClosed(false);
+    b.assertClosed(false);
+    var edit = new EduPro.System_Modules.Invoices.DeservedFeePage(driver, settings);
+    edit.openExactFeeEdit(b.feeCode(), b.studentName());
+    edit.waitForNotes(b.feeMarker());
+    try {
+      edit.closeFee(context.branchId());
+    } catch (EduPro.Models.UnavailableUiOperation unavailable) {
+      throw new org.testng.SkipException(unavailable.getMessage(), unavailable);
+    }
+    edit.save();
+    b.assertClosed(true);
+    page.open();
+    page.filters.show();
+    page.filters.text("studentName", a.studentName());
+    page.status(Status.CLOSED);
+    page.awaitExactCodes(Set.of(b.feeCode()));
+    Assert.assertEquals(page.visibleCodes(), Set.of(b.feeCode()));
+    page.status(Status.ALL);
+    page.awaitExactCodes(Set.of(a.feeCode(), b.feeCode()));
+    a.assertClosed(false);
+    b.assertClosed(true);
+    a.assertAmounts("0", false, 0);
+    b.assertAmounts("0", false, 0);
+  }
+
   @DataProvider(name = "ranges")
   public Object[][] ranges() {
-    return new Object[][] {{"from"}, {"to"}, {"exact"}};
+    return selectedCases("IV03-FLT-DATE-", "from", "to", "exact");
   }
 
   @Test(
@@ -140,7 +207,7 @@ public class DeservedFeeFiltersTest extends MasterScenarioTest implements Runtim
             "اختر التاريخ من التقويم دون تعديل قيمة مخفية",
             "طبّق من D+1 أو إلى D+1 أو النطاق D+1إلىD+1",
             "قارن الأكواد واستبعاد الرسم خارج المدى"),
-        "من:D+1 يشمل BوC؛ إلى:D+1 يشمل AوB؛ المدى المطابق يشمل Bفقط، مع شمول يوم الحد.");
+        "من:D+1 يشمل BوC؛ إلى:D+1 يشمل A وB؛ المدى المطابق يشمل Bفقط، مع شمول يوم الحد.");
     var d = setup(false);
     var p = scoped(d);
     LocalDate middle = d.firstDate.plusDays(1);
@@ -222,7 +289,7 @@ public class DeservedFeeFiltersTest extends MasterScenarioTest implements Runtim
 
   @DataProvider(name = "education")
   public Object[][] education() {
-    return new Object[][] {{"stage"}, {"row"}, {"class"}};
+    return selectedCases("IV03-FLT-EDU-", "stage", "row", "class");
   }
 
   @Test(

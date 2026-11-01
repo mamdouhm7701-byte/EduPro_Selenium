@@ -41,7 +41,7 @@ public class RecordList {
               return null;
             });
     actions.type(search, text);
-    // The shared table debounces filtering for700ms; wait for a retained query, not a transient
+    // The shared table debounces filtering for 700 ms; wait for a retained query, not a transient
     // keystroke.
     long[] stableSince = {0};
     var repeatInput = new EduPro.Bots.RepeatAction(java.time.Duration.ofSeconds(1));

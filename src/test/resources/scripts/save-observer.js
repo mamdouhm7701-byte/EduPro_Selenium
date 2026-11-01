@@ -3,6 +3,7 @@ const identity = arguments[0];
 window.__eduproCapture = {
   ...identity,
   savedId: 0,
+  savedIds: [],
   status: 0,
   sent: false,
   anyWriteSent: false,
@@ -11,6 +12,7 @@ window.__eduproCapture = {
   errors: [],
   requests: [],
   formEvents: [],
+  initialFocus: { tag: document.activeElement?.tagName, field: document.activeElement?.name },
 };
 
 function fail(capture, stage) {
@@ -70,7 +72,11 @@ function finish(capture, request, status, responseText) {
           : response.id || response.data?.id || 0,
       );
       if (!Number.isInteger(id) || id <= 0) throw new Error("Missing owned id");
-      capture.savedId = id;
+      if (!capture.savedIds.includes(id)) capture.savedIds.push(id);
+      if (capture.savedIds.length > 1) {
+        capture.savedId = 0;
+        fail(capture, "multiple-owned-records");
+      } else capture.savedId = id;
     });
   }
 }
@@ -167,22 +173,24 @@ if (!window.__eduproCaptureHooks) {
     XMLHttpRequest.prototype.send = send;
     if (originalFetch) window.fetch = fetch;
     if (originalBeacon) navigator.sendBeacon = beacon;
-    for (const type of ["click", "submit", "invalid"]) {
+    for (const type of ["mousedown", "mouseup", "click", "submit", "invalid"]) {
       document.addEventListener(
         type,
         (event) => {
           const capture = window.__eduproCapture;
           guard(capture, "form-event", () => {
             if (!capture) return;
-            if (type === "click") {
+            if (["mousedown", "mouseup", "click"].includes(type)) {
               const button = event.target.closest?.(
                 'button[data-action-type="save"]',
               );
               if (button)
                 capture.formEvents.push({
-                  type: "save-click",
+                  type: "save-" + type,
                   disabled: button.disabled,
                 });
+              else if (type === "click" && event.target.closest?.("form"))
+                capture.formEvents.push({ type: "form-click", tag: event.target.tagName });
             } else if (type === "submit")
               capture.formEvents.push({ type: "form-submit" });
             else

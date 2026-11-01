@@ -40,7 +40,7 @@ public abstract class DocumentScenarioTest extends MasterScenarioTest {
     }
     fixtures.retainUncertainSave(pending);
     page.save();
-    fixtures.captured(pending, observer.savedId());
+    fixtures.captured(pending, observer.savedId(fixtures, pending));
     DocumentAssertions.verify(kind, data, fixtures.read(pending), fixtures);
     OwnedRecord completed = pending;
     pending = null;
@@ -136,7 +136,7 @@ public abstract class DocumentScenarioTest extends MasterScenarioTest {
       if (!observed) fixtures.releaseUnwritten(pending);
       else if (observer.peekId() > 0) fixtures.captured(pending, observer.peekId());
       else if (observer.definitelyUnwritten()) fixtures.releaseUnwritten(pending);
-      else fixtures.retainUncertainSave(pending);
+      else fixtures.retainUnresolvedWrites(pending);
     }
     pending = null;
     observer = null;

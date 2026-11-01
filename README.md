@@ -19,11 +19,14 @@ cd EduPro_Selenium
 .\scripts\Run-Tests.ps1 -Suite full -Headless -Workers 2
 # تشغيل حالات شاشة محددة
 .\scripts\Run-Tests.ps1 -Suite financial-movements -Test CollectionVoucherTest
+# حالة موسعة محددة، بما فيها الميثودات الموروثة
+.\scripts\Run-Tests.ps1 -Test 'SchoolDataCoverageTest#required' -CaseIds SC08-REQ-arabicName -Headless -Workers 1
 # توليد Allure من المسار الافتراضي
 mvn allure:report
 ```
 
 يحفظ مشغّل PowerShell نتائج كل تشغيل في مجلد منفصل داخل `target/runs`، ويعيد رمز فشل Maven عند وجود فشل. لتوليد تقرير تشغيل بعينه: `mvn "-Dallure.results.directory=target/runs/<run>/allure-results" allure:report`.
+يحفظ أيضًا `source-manifest.json` لبصمات ملفات النسخة المنفذة و`completion.json` لحالة الجولة. بقاء الحالة `running` بعد انتهاء العملية يعني أن الجولة انقطعت ولا تُعرض كتقرير كامل. اختيار الميثودات يولد ملف TestNG صريحًا ليشمل الميثودات الموروثة؛ يمكن فصل أكثر من ميثود بعلامة `+`.
 
 ## قواعد التنفيذ
 
@@ -53,6 +56,7 @@ mvn allure:report
 
 ## استرجاع تنظيف توقف سابق
 الاسترجاع اختياري بملفات محددة، ويتحقق من المضيف والفرع والفترة وعلامة الملكية قبل الحذف. مثال: `mvn -Dtest=FixtureRecoveryTest -Dtest.groups=recovery -Dedupro.recovery.journals=UUID.json test`. أسماء الملفات داخل `target/fixture-journals` فقط. لا تمسح هذا المجلد باستخدام `mvn clean` قبل إنهاء أي تنظيف معلق.
+يبحث الاسترجاع عن المعرفات المفقودة قبل حذف التبعيات. إذا انتهت الجلسة الأصلية وفُحص دليلها، يمكن تمرير علامات محددة في `edupro.recovery.reviewedAbsentMarkers` لحسم سجلات غائبة بعد قراءة كل صفحات القائمة. هذا لا يتجاوز `unresolvedWrites` ولا يعتمد على مرور الوقت وحده. احتفظ بنسخة السجل والأدلة قبل المصالحة؛ الاسترجاع العادي لا يسقط عدم اليقين تلقائيًا.
 
 
 لعرض التقرير في المتصفح بعد توليده، استخدم نفس أمر المسار المحدد مع `allure:serve` بدل `allure:report`.
@@ -88,7 +92,7 @@ mvn allure:report
 
 تشغيل Grid مؤجل حسب الأولوية الحالية؛ الإعداد موجود ولا توجد نتيجة تشغيل Grid موثقة.
 
-تستبعد إعدادات Maven افتراضيًا اختبارات المشتريات والمخازن والجرد. يرفض مشغل PowerShell اختيار كلاس خارج النطاق أو نمطًا عامًا فياسم الكلاس؛ استخدم `-Suite full` لتشغيل النطاق المصرح.
+يحدد full-testng.xml النطاق المصرح ويمنع حارس TestNG اختبارات الواجهة خارجه، بما فيها المشتريات والمخازن والجرد. يرفض مشغل PowerShell اختيار كلاس خارج النطاق أو نمطًا عامًا في اسم الكلاس؛ استخدم `-Suite full` لتشغيل النطاق المصرح.
 
 معيار التحقق من الحقول: منع الحفظ مع ظهور الحقل المحدد بالأحمر يكفي؛ الرسالة النصية اختيارية. يبقى التحقق المستقل من عدم إنشاء السجل إلزاميًا.
 
@@ -101,6 +105,8 @@ mvn -B -ntp spotless:check test
 mvn -B -ntp -Plive -Dedupro.browser=chrome -Dedupro.headless=true -Dsurefire.suiteXmlFiles=src/test/resources/full-testng.xml test
 mvn -B -ntp allure:report
 ```
+
+التشغيل المباشر بـ Maven يعزل نتائج Allure السابقة في `target/runs/previous-maven-*` قبل بدء الجولة الجديدة، ويحفظ معها ملف المؤشر السابق. لا يمس سجلات الاسترجاع. المسارات المخصصة عبر `allure.results.directory` يظل عزلها مسؤولية المشغل؛ استخدم مسارًا جديدًا لكل جولة.
 
 `mvn spotless:apply` يوحد تنسيق Java. السكريبتات الكبيرة في `src/main/resources/scripts` و`src/test/resources/scripts`.
 GitHub Actions يشغل الفحوص المحلية عند push/PR. تشغيل الواجهة يدوي عبر Run workflow مع live، ويتطلب Secrets باسم `EDUPRO_USERNAME` و`EDUPRO_PASSWORD`. يحفظ Allure والنتائج وسجلات الاسترجاع حتى عند الفشل؛ لا توجد بيانات دخول في المستودع.

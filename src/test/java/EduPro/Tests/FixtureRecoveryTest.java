@@ -17,9 +17,14 @@ public class FixtureRecoveryTest extends BaseTest {
       throw new IllegalArgumentException(
           "Specify edupro.recovery.journals as comma-separated journal filenames");
     var api = new ApiSession(driver, settings, context);
+    String reviewed = System.getProperty("edupro.recovery.reviewedAbsentMarkers", "");
+    var markers =
+        reviewed.isBlank() ? java.util.Set.<String>of() : java.util.Set.of(reviewed.split(","));
     var failures = new java.util.ArrayList<Throwable>();
     for (String filename : requested.split(",")) {
       var records = OwnedRecords.loadForRecovery(api, Path.of(filename.strip()));
+      Allure.addAttachment(
+          "Reconciliation " + filename, String.join("\n", records.reconcileForRecovery(markers)));
       Throwable last = null;
       for (int attempt = 0; attempt < 4 && records.remainingCount() > 0; attempt++) {
         int before = records.remainingCount();

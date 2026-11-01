@@ -53,6 +53,42 @@ public class FormFields {
   }
 
   public void select(String name, String exactText) {
+    select(name, exactText, false);
+  }
+
+  /** Explicit opt-in for a screen whose option label requires partial matching. */
+  public void selectContaining(String name, String text) {
+    select(name, text, true);
+  }
+
+  private static String normalized(String text) {
+    return text.replace('\u00a0', ' ').strip().replaceAll("\\s+", " ");
+  }
+
+  static boolean matchesLabel(String label, String expected, boolean partial) {
+    String actual = normalized(label);
+    if (partial) return actual.contains(expected);
+    if (actual.equals(expected)) return true;
+    // EduPro lookup labels decorate complete values with a code separated by " - ".
+    return java.util.Arrays.stream(actual.split(" - ", -1)).anyMatch(expected::equals);
+  }
+
+  private java.util.List<WebElement> optionsFor(WebElement field) {
+    String ids = field.getDomAttribute("aria-controls");
+    if (ids == null || ids.isBlank()) ids = field.getDomAttribute("aria-owns");
+    if (ids != null && !ids.isBlank()) {
+      var result = new java.util.ArrayList<WebElement>();
+      for (String id : ids.strip().split("\\s+"))
+        for (WebElement list : driver.findElements(By.id(id)))
+          result.addAll(list.findElements(By.cssSelector("[role='option']")));
+      return result;
+    }
+    return field
+        .findElement(By.xpath("./ancestor::div[contains(concat(' ',@class,' '),' v-select ')][1]"))
+        .findElements(By.cssSelector("[role='option']"));
+  }
+
+  private void select(String name, String exactText, boolean partial) {
     exactText = exactText.replace('\u00a0', ' ').strip().replaceAll("\\s+", " ");
     String literal = ElementActions.xpathLiteral(name);
     By control =
@@ -67,11 +103,8 @@ public class FormFields {
                 + literal
                 + "]/following-sibling::fieldset//div[contains(@class,'v-select')]//input[contains(@class,'vs__search')]");
     String selectedText = exactText;
-    By option =
-        By.xpath(
-            "//li[@role='option'][contains(normalize-space(.),"
-                + ElementActions.xpathLiteral(selectedText)
-                + ")]");
+    if (selectedText.isEmpty()) throw new IllegalArgumentException("An option label is required");
+    actions.click(control);
     actions.waits.until.until(
         d -> {
           try {
@@ -81,21 +114,23 @@ public class FormFields {
                     .findFirst()
                     .orElse(null);
             if (field == null || !field.isEnabled()) return false;
-            var options = d.findElements(option).stream().filter(WebElement::isDisplayed).toList();
-            var exact =
-                options.stream()
-                    .filter(e -> e.getText().strip().replaceAll("\\s+", " ").equals(selectedText))
+            var options =
+                optionsFor(field).stream()
+                    .filter(WebElement::isDisplayed)
+                    .filter(e -> matchesLabel(e.getText(), selectedText, partial))
                     .toList();
+            var exact =
+                options.stream().filter(e -> normalized(e.getText()).equals(selectedText)).toList();
             if (!exact.isEmpty()) options = exact;
             if (options.size() > 1)
               throw new IllegalStateException("Ambiguous option for field " + name);
             if (options.size() == 1) {
+              actions.scrollIntoView(options.getFirst());
               options.getFirst().click();
               return true;
             }
             if (!selectedText.equals(field.getDomProperty("value")))
               actions.type(control, selectedText);
-            else field.click();
             return false;
           } catch (StaleElementReferenceException | ElementNotInteractableException rendering) {
             return false;

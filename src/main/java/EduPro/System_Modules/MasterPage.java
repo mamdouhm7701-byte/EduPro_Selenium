@@ -17,7 +17,7 @@ public abstract class MasterPage {
   protected final FormFields fields;
   protected final RecordList records;
   private final Feedback feedback;
-  private final String route;
+  protected final String route;
   protected final String formRoot;
   protected final By formName;
   protected final By saveButton;
@@ -187,7 +187,7 @@ public abstract class MasterPage {
 
   @Step("محاولة حفظ بيانات غير صحيحة للتحقق من رسالة الرفض")
   public void submitForValidation() {
-    actions.click(saveButton);
+    actions.activateButton(saveButton);
   }
 
   public java.util.List<String> validationMessages() {
@@ -198,11 +198,31 @@ public abstract class MasterPage {
     long[] invalidSince = {0};
     return actions.waits.until.until(
         d -> {
+          java.util.List<WebElement> messageElements;
+          java.util.List<WebElement> inputs;
+          if (field == null) {
+            messageElements =
+                d.findElements(
+                    By.cssSelector(".text-danger,.invalid-feedback,.swal2-popup,.tooltip-inner"));
+            inputs = d.findElements(By.cssSelector("input:invalid"));
+          } else {
+            inputs = validationInputs(field);
+            messageElements = new java.util.ArrayList<>();
+            for (WebElement input : inputs) {
+              // g-field renders its error beside the input within q-mb-md. Other native
+              // form controls use their nearest form-group. Never accept another field's error.
+              var containers =
+                  input.findElements(
+                      By.xpath(
+                          "./ancestor::*[contains(concat(' ',normalize-space(@class),' '),' q-mb-md ') "
+                              + "or contains(concat(' ',normalize-space(@class),' '),' form-group ')][1]"));
+              for (WebElement container : containers)
+                messageElements.addAll(
+                    container.findElements(By.cssSelector(".text-danger,.invalid-feedback")));
+            }
+          }
           var messages =
-              d
-                  .findElements(
-                      By.cssSelector(".text-danger,.invalid-feedback,.swal2-popup,.tooltip-inner"))
-                  .stream()
+              messageElements.stream()
                   .filter(WebElement::isDisplayed)
                   .map(WebElement::getText)
                   .map(String::strip)
@@ -210,12 +230,21 @@ public abstract class MasterPage {
                   .toList();
           if (!messages.isEmpty()) return messages;
           var nativeMessages =
-              d.findElements(By.cssSelector("input:invalid")).stream()
+              inputs.stream()
                   .filter(WebElement::isDisplayed)
                   .map(e -> e.getDomProperty("validationMessage"))
                   .filter(s -> s != null && !s.isBlank())
                   .toList();
           if (!nativeMessages.isEmpty()) return nativeMessages;
+          if (field != null) {
+            if (hasInvalidField(field)) {
+              if (invalidSince[0] == 0) invalidSince[0] = System.nanoTime();
+              if (System.nanoTime() - invalidSince[0] >= java.time.Duration.ofSeconds(1).toNanos())
+                return java.util.List.of();
+            } else invalidSince[0] = 0;
+            return null;
+          }
+          /* Unscoped compatibility for callers that explicitly request any form error. */
           var invalid =
               d.findElements(By.cssSelector("input.is-invalid,[aria-invalid='true']")).stream()
                   .filter(WebElement::isDisplayed)
@@ -233,17 +262,7 @@ public abstract class MasterPage {
   }
 
   public boolean hasInvalidField(String field) {
-    String name = ElementActions.xpathLiteral(field);
-    return driver
-        .findElements(
-            By.xpath(
-                formRoot
-                    + "//*[self::input or self::textarea][@name="
-                    + name
-                    + " or @id="
-                    + name
-                    + "]"))
-        .stream()
+    return validationInputs(field).stream()
         .filter(WebElement::isDisplayed)
         .anyMatch(
             element ->
@@ -252,6 +271,18 @@ public abstract class MasterPage {
                         .executeScript(
                             "return arguments[0].matches('.is-invalid,[aria-invalid=true]') || !!arguments[0].closest('.is-invalid')",
                             element)));
+  }
+
+  private java.util.List<WebElement> validationInputs(String field) {
+    String name = ElementActions.xpathLiteral(field);
+    return driver.findElements(
+        By.xpath(
+            formRoot
+                + "//*[self::input or self::textarea][@name="
+                + name
+                + " or @id="
+                + name
+                + "]"));
   }
 
   @Step("حذف السجل المحدد من الواجهة")

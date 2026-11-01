@@ -51,18 +51,18 @@ public abstract class ExpandedDocumentScenarios extends DocumentScenarioTest {
     var observer = new SaveObserver(driver);
     observer.watch(fixtures.saveIdentity(record));
     fixtures.retainUncertainSave(record);
-    boolean leftPage = false;
     try {
       p.fill(data);
-      boolean unwrittenBeforeNavigation = observer.definitelyUnwritten();
       p.discardChanges();
-      leftPage = true;
+      observer.awaitUnwritten(settings.timeout());
       Assert.assertTrue(
           fixtures.read(record).isNull(),
           "Leaving the new form must not create a financial document");
-      if (unwrittenBeforeNavigation) fixtures.releaseUnwritten(record);
     } finally {
-      if (!leftPage && observer.definitelyUnwritten()) fixtures.releaseUnwritten(record);
+      // A discard/navigation handler can send a write after form filling. Check the observer
+      // after that action; if navigation lost its hooks, retain uncertainty for recovery.
+      if (observer.definitelyUnwritten()) fixtures.releaseUnwritten(record);
+      else fixtures.retainUnresolvedWrites(record);
     }
   }
 

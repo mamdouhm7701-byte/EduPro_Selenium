@@ -17,11 +17,21 @@ public class Feedback {
   /** Observe the actual UI notification before clicking, including short-lived toasts. */
   public void performAndAwaitSuccess(Runnable operation) {
     ((JavascriptExecutor) driver).executeScript(BrowserScript.source("observe-feedback.js"));
+    Throwable primary = null;
     try {
       operation.run();
       awaitSuccess();
+    } catch (RuntimeException | Error failure) {
+      primary = failure;
+      throw failure;
     } finally {
-      ((JavascriptExecutor) driver).executeScript("window.__eduproFeedbackObserver?.disconnect()");
+      try {
+        ((JavascriptExecutor) driver)
+            .executeScript("window.__eduproFeedbackObserver?.disconnect()");
+      } catch (RuntimeException | Error closing) {
+        if (primary != null) primary.addSuppressed(closing);
+        else throw closing;
+      }
     }
   }
 

@@ -48,6 +48,7 @@ public final class FeeConversionFixture {
                 "isTaxable",
                 false));
     serviceId = fixtures.read(service).path("id").asInt();
+    fee = fixtures.reserve("DeservedFees", "fee-conversion", "/invoiceLines/0/notes");
     var payload = new LinkedHashMap<String, Object>();
     payload.put("studentId", fixtures.read(student).path("id").asInt());
     payload.put("transactionDate", date.toString());
@@ -61,6 +62,8 @@ public final class FeeConversionFixture {
         "invoiceLines",
         List.of(
             Map.of(
+                "notes",
+                fee.name(),
                 "lineSerial",
                 1,
                 "serviceId",
@@ -77,7 +80,6 @@ public final class FeeConversionFixture {
                 0,
                 "discountValue",
                 0)));
-    fee = fixtures.reserve("DeservedFees", "fee-conversion");
     fixtures.bindOwner(fee, student, "studentId");
     payload.put("notes", fee.name());
     fixtures.retainUncertainSave(fee);
@@ -99,6 +101,16 @@ public final class FeeConversionFixture {
 
   public String feeCode() {
     return fixtures.read(fee).path("code").asText();
+  }
+
+  public String feeMarker() {
+    return fee.name();
+  }
+
+  public void assertClosed(boolean expected) {
+    var value = fixtures.read(fee).path("isClosed");
+    Assert.assertTrue(value.isBoolean(), "Fee closed flag must be present");
+    Assert.assertEquals(value.asBoolean(), expected, "Persisted closed flag");
   }
 
   private List<JsonNode> links() {

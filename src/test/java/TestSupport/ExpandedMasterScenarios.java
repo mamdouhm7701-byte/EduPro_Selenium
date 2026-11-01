@@ -94,7 +94,12 @@ public abstract class ExpandedMasterScenarios extends MasterScenarioTest {
     var p = page(c);
     String changed = first.name() + "_EDIT";
     p.open();
-    p.editExact(first.name(), EduPro.Models.MasterData.named(changed));
+    p.beginEdit(first.name());
+    var observer = new SaveObserver(driver);
+    observer.watch(fixtures.saveIdentity(first));
+    p.fill(EduPro.Models.MasterData.named(changed));
+    p.save();
+    observer.awaitSuccessfulResponse();
     Assert.assertEquals(
         fixtures.read(first).path("arabicName").asText(), changed, "Intended record updated");
     Assert.assertEquals(
@@ -117,10 +122,19 @@ public abstract class ExpandedMasterScenarios extends MasterScenarioTest {
     var record = existing(c, "search-reset");
     var p = page(c);
     p.open();
-    p.searchAndExpectEmpty("NOT_PRESENT_" + UUID.randomUUID().toString().replace("-", ""));
-    p.resetSearch();
-    Assert.assertTrue(p.waitForExact(record.name()), "Reset search must restore the owned record");
-    Assert.assertFalse(fixtures.read(record).isNull(), "Search must not modify persisted records");
+    var reads = new FilterReadObserver(driver, c.endpoint());
+    try {
+      p.searchAndExpectEmpty("NOT_PRESENT_" + UUID.randomUUID().toString().replace("-", ""));
+      p.resetSearch();
+      // Observe the reset result without issuing another search that could hide a broken reset.
+      p.awaitNamesVisible(Set.of(record.name()));
+      Assert.assertTrue(
+          p.containsExact(record.name()), "Reset search must restore the owned record");
+      Assert.assertFalse(
+          fixtures.read(record).isNull(), "Search must not modify persisted records");
+    } finally {
+      reads.attach();
+    }
   }
 
   @Test(
@@ -169,6 +183,13 @@ public abstract class ExpandedMasterScenarios extends MasterScenarioTest {
     io.qameta.allure.Allure.addAttachment(
         "القيمة الفعلية قبل محاولة الحفظ",
         c.field() + " = [" + p.fieldValue(c.field()) + "]؛ المدخل المطلوب=[" + invalid + "]");
+    Assert.assertTrue(
+        p.fieldValue(c.field()).isBlank(),
+        "Cannot exercise blank-field validation: the UI retained or normalized "
+            + c.field()
+            + " to ["
+            + p.fieldValue(c.field())
+            + "] after blur");
     var observer = new SaveObserver(driver);
     observer.watch(fixtures.saveIdentity(record));
     fixtures.retainUncertainSave(record);
@@ -205,6 +226,9 @@ public abstract class ExpandedMasterScenarios extends MasterScenarioTest {
                 + ": no target-field error, relevant message, or owned rejection was observed. Record absence alone is not a pass. Inspect save-click events and screenshot.",
             noFeedback);
       }
+      observer.awaitUnwritten(settings.timeout());
+      io.qameta.allure.Allure.addAttachment(
+          "Validation observer final state", observer.diagnostics());
       var saved = fixtures.read(record);
       if (!saved.isNull())
         io.qameta.allure.Allure.addAttachment(
@@ -224,6 +248,7 @@ public abstract class ExpandedMasterScenarios extends MasterScenarioTest {
           "يجب منع الحفظ مع تمييز الحقل بحالة خطأ أو إظهار رسالة تحقق؛ الرسالة النصية ليست شرطًا عند ظهور الحقل بالأحمر.");
     } finally {
       if (observer.definitelyUnwritten()) fixtures.releaseUnwritten(record);
+      else fixtures.retainUnresolvedWrites(record);
     }
   }
 }

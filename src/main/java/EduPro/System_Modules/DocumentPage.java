@@ -124,8 +124,10 @@ public abstract class DocumentPage {
 
   @Step("الرجوع إلى قائمة المستندات دون حفظ التغييرات")
   public void discardChanges() {
-    navigate(listRoute);
+    // Keep the same document so the observer can see writes triggered by route leave hooks.
+    driver.navigate().to(settings.baseUrl() + "/#/" + listRoute);
     actions.waits.visibleElement(By.cssSelector("table tbody"));
+    actions.waits.settled();
   }
 
   @Step("حذف المستند المحدد من قائمته")

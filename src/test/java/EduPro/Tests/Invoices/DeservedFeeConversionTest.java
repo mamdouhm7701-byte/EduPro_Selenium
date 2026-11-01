@@ -61,6 +61,9 @@ public class DeservedFeeConversionTest extends MasterScenarioTest {
     f.afterConversion("60");
     f.assertAmounts("100", true, 2);
     verifyOverview(page, f, "100", "100", "0", "كامل");
+    Assert.assertFalse(
+        page.canConvert(f.studentName()),
+        "Completed installments must not offer another conversion");
   }
 
   private void convert(FeeConversionFixture f, DeservedFeeConversionPage page, String amount) {
@@ -166,6 +169,8 @@ public class DeservedFeeConversionTest extends MasterScenarioTest {
     }
     f.assertAmounts("100", true, 3);
     verifyOverview(p, f, "100", "100", "0", "كامل");
+    Assert.assertFalse(
+        p.canConvert(f.studentName()), "Completed installments must not offer another conversion");
   }
 
   @org.testng.annotations.DataProvider(name = "invalidConversion")

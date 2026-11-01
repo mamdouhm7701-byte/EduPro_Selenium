@@ -90,7 +90,7 @@ public abstract class DocumentFilters extends DocumentScenarioTest {
         page.awaitTexts(Set.of(nameA), Set.of(nameB));
       } catch (org.openqa.selenium.TimeoutException failure) {
         Assert.fail(
-            "لم يطبّق بحث الموظف النتيجة المتوقعة: يجب ظهور موظف Aواستبعاد موظف B. راجع ثبات نص البحث والصورة؛ لا تعتبر ظهور النص نجاحًا للفلتر.",
+            "لم يطبّق بحث الموظف النتيجة المتوقعة: يجب ظهور موظف A واستبعاد موظف B. راجع ثبات نص البحث والصورة؛ لا تعتبر ظهور النص نجاحًا للفلتر.",
             failure);
       }
       Assert.assertEquals(fixtures.read(a), savedA);
@@ -100,11 +100,11 @@ public abstract class DocumentFilters extends DocumentScenarioTest {
     Assert.assertEquals(
         savedA.path("transactionDate").asText().substring(0, 10),
         day.toString(),
-        "Filter fixture Atransaction date must persist before testing its range");
+        "Filter fixture A transaction date must persist before testing its range");
     Assert.assertEquals(
         savedB.path("transactionDate").asText().substring(0, 10),
         day.plusDays(1).toString(),
-        "Filter fixture Btransaction date must persist before testing its range");
+        "Filter fixture B transaction date must persist before testing its range");
     String codeA = savedA.path("code").asText(), codeB = savedB.path("code").asText();
     Assert.assertFalse(codeA.isBlank());
     Assert.assertFalse(codeB.isBlank());
@@ -157,8 +157,8 @@ public abstract class DocumentFilters extends DocumentScenarioTest {
       default -> throw new IllegalArgumentException(c.operation());
     }
     Assert.assertEquals(
-        fixtures.read(a), savedA, "Filtering must preserve Aand all its lines/links");
+        fixtures.read(a), savedA, "Filtering must preserve A and all its lines/links");
     Assert.assertEquals(
-        fixtures.read(b), savedB, "Filtering must preserve Band all its lines/links");
+        fixtures.read(b), savedB, "Filtering must preserve B and all its lines/links");
   }
 }
